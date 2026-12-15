@@ -30,6 +30,7 @@ import Galeria from './views/Galeria.vue'
       <Contacto />
       <Historia />
       <Galeria />
+      
     </main>
 
     <PiePagina />
