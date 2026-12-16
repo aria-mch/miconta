@@ -111,12 +111,7 @@ onUnmounted(() => {
 
     </div>
 
-    <!-- INDICADOR INFERIOR -->
-    <div class="presentacion-indicador">
-      <span class="indicador-numero">01</span>
-      <span class="indicador-linea"></span>
-      <span class="indicador-texto">PRESENTACIÓN</span>
-    </div>
+
 
   </section>
 </template>
@@ -1059,4 +1054,5 @@ onUnmounted(() => {
     animation: none;
   }
 }
+
 </style>

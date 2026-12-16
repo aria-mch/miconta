@@ -1,5 +1,761 @@
-﻿<template>
-  <section id="perfil" class="seccion-perfil">
-    <h2>Perfil</h2>
+﻿
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import retrato from '../assets/images/prueba2.png'
+
+const perfilSeccion = ref(null)
+const animarTarjetas = ref(false)
+
+let observador = null
+
+onMounted(() => {
+  observador = new IntersectionObserver(
+    ([entrada]) => {
+      if (entrada.isIntersecting) {
+        animarTarjetas.value = false
+
+        requestAnimationFrame(() => {
+          animarTarjetas.value = true
+        })
+      } else {
+        animarTarjetas.value = false
+      }
+    },
+    {
+      threshold: 0.2
+    }
+  )
+
+  if (perfilSeccion.value) {
+    observador.observe(perfilSeccion.value)
+  }
+})
+
+onUnmounted(() => {
+  if (observador) {
+    observador.disconnect()
+  }
+})
+</script>
+
+<template>
+  <section
+    id="perfil"
+    ref="perfilSeccion"
+    class="seccion-perfil"
+  >
+    <div class="perfil-contenido">
+
+      <!-- ENCABEZADO -->
+      <header class="perfil-encabezado">
+        <div class="perfil-etiqueta">
+          <span></span>
+          CONOCE MI TRAYECTORIA
+          <span></span>
+        </div>
+
+        <h2>Perfil profesional</h2>
+
+        <p>
+          Preparación, experiencia y compromiso para ofrecer
+          soluciones contables y fiscales.
+        </p>
+      </header>
+
+      <!-- COMPOSICIÓN CENTRAL -->
+      <div class="perfil-escenario">
+
+        <!-- FOTOGRAFÍA -->
+        <div class="perfil-marco">
+          <div class="perfil-fotografia">
+            <img
+              :src="retrato"
+              alt="Fotografía profesional de Brenda García"
+            />
+          </div>
+        </div>
+
+        <!-- FORMACIÓN -->
+        <article
+          class="perfil-tarjeta tarjeta-formacion"
+          :class="{ 'tarjetas-animadas': animarTarjetas }"
+        >
+          <span class="tarjeta-numero">01 / FORMACIÓN</span>
+
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M3 17 24 6l21 11-21 11L3 17Z" />
+            <path d="M11 21v12c8 7 18 7 26 0V21" />
+            <path d="M45 18v15" />
+            <path d="M42 36h6" />
+          </svg>
+
+          <h3>Formación académica</h3>
+          <p>Licenciatura en Contaduría Pública.</p>
+
+          <span class="tarjeta-linea"></span>
+        </article>
+
+        <!-- EXPERIENCIA -->
+        <article
+          class="perfil-tarjeta tarjeta-experiencia"
+          :class="{ 'tarjetas-animadas': animarTarjetas }"
+        >
+          <span class="tarjeta-numero">02 / EXPERIENCIA</span>
+
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="5" y="15" width="38" height="27" rx="4" />
+            <path d="M17 15V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6" />
+            <path d="M5 25h38" />
+            <path d="M20 25v5h8v-5" />
+          </svg>
+
+          <h3>Experiencia profesional</h3>
+          <p>
+            Gestión contable, declaraciones fiscales y
+            atención a contribuyentes.
+          </p>
+
+          <span class="tarjeta-linea"></span>
+        </article>
+
+        <!-- ESPECIALIZACIÓN -->
+        <article
+          class="perfil-tarjeta tarjeta-especializacion"
+          :class="{ 'tarjetas-animadas': animarTarjetas }"
+        >
+          <span class="tarjeta-numero">03 / ESPECIALIZACIÓN</span>
+
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M5 42h38" />
+            <rect x="8" y="29" width="8" height="13" />
+            <rect x="21" y="21" width="8" height="21" />
+            <rect x="34" y="11" width="8" height="31" />
+            <path d="m7 23 13-9 9 2 12-11" />
+            <path d="M33 5h8v8" />
+          </svg>
+
+          <h3>Áreas de especialización</h3>
+          <p>
+            Contabilidad, obligaciones fiscales y trámites
+            ante instituciones.
+          </p>
+
+          <span class="tarjeta-linea"></span>
+        </article>
+
+        <!-- ENFOQUE -->
+        <article
+          class="perfil-tarjeta tarjeta-enfoque"
+          :class="{ 'tarjetas-animadas': animarTarjetas }"
+        >
+          <span class="tarjeta-numero">04 / ENFOQUE</span>
+
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="m5 20 8-10 8 5-7 12-9-7Z" />
+            <path d="m43 20-8-10-8 5 7 12 9-7Z" />
+            <path d="m14 27 10 10a4 4 0 0 0 6-5l-8-8" />
+            <path d="m20 23 12 12a4 4 0 0 0 6-5L27 19" />
+            <path d="m7 22-4 5 8 8 4-5" />
+            <path d="m41 22 4 5-8 8-4-5" />
+          </svg>
+
+          <h3>Enfoque profesional</h3>
+          <p>
+            Atención personalizada, comunicación clara y
+            soluciones adaptadas.
+          </p>
+
+          <span class="tarjeta-linea"></span>
+        </article>
+
+        <!-- IDENTIFICACIÓN -->
+        <div class="perfil-sello">
+          <span class="sello-nombre">Brenda García</span>
+
+          <span class="sello-profesion">
+            <i></i>
+            CONTADORA PÚBLICA
+            <i></i>
+          </span>
+        </div>
+
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+      <div class="perfil-descripcion">
+        <p>
+          Soy Brenda García, contadora pública con experiencia
+          en asesoría contable, fiscal y administrativa. Me
+          especializo en acompañar a personas físicas,
+          emprendedores y pequeños negocios en el cumplimiento
+          de sus obligaciones.
+        </p>
+
+        <p>
+          A lo largo de mi trayectoria he desarrollado
+          conocimientos en gestión contable, trámites ante
+          instituciones y orientación a contribuyentes,
+          procurando brindar siempre una atención clara,
+          cercana y profesional.
+        </p>
+      </div>
+
+    </div>
   </section>
 </template>
+
+<style scoped>
+/* ========================================
+   SECCIÓN GENERAL
+======================================== */
+
+.seccion-perfil {
+  position: relative;
+  padding: 85px 5% 100px;
+  overflow: hidden;
+  background: #fbf7f2;
+}
+
+.perfil-contenido {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.perfil-encabezado {
+  max-width: 850px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.perfil-etiqueta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--color-principal);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.perfil-etiqueta span {
+  display: block;
+  width: 55px;
+  height: 1px;
+  background: #a67c43;
+}
+
+.perfil-encabezado h2 {
+  margin: 10px 0 5px;
+  color: #211719;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(43px, 5vw, 64px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.perfil-encabezado p {
+  max-width: 650px;
+  margin: 8px auto 0;
+  color: #382b2b;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* ========================================
+   ESCENARIO CENTRAL
+======================================== */
+
+.perfil-escenario {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  height: 680px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   FOTOGRAFÍA
+======================================== */
+
+.perfil-marco {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 440px;
+  height: 650px;
+  padding: 10px;
+  transform: translateX(-50%);
+  border: 2px solid #b9955e;
+  border-radius: 225px 225px 0 0;
+}
+
+.perfil-fotografia {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 215px 215px 0 0;
+  background: #e8ded3;
+}
+
+.perfil-fotografia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform .8s ease;
+}
+
+.perfil-marco:hover .perfil-fotografia img {
+  transform: scale(1.035);
+}
+
+/* ========================================
+   TARJETAS
+======================================== */
+
+.perfil-tarjeta {
+  position: absolute;
+  z-index: 3;
+  width: 230px;
+  min-height: 285px;
+  padding: 25px 19px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fffaf5;
+  border: 1px solid rgba(105, 48, 57, .12);
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgba(54, 30, 28, .13);
+  opacity: 0;
+  transform: translateY(45px);
+  transition: box-shadow .4s ease;
+}
+
+/* ANIMACIÓN ACTIVADA POR VISIBILIDAD */
+
+.perfil-tarjeta.tarjetas-animadas {
+  animation: aparecerTarjeta .9s ease both;
+}
+
+/* RETRASOS ENTRE TARJETAS */
+
+.tarjeta-formacion.tarjetas-animadas {
+  animation-delay: .15s;
+}
+
+.tarjeta-experiencia.tarjetas-animadas {
+  animation-delay: .3s;
+}
+
+.tarjeta-especializacion.tarjetas-animadas {
+  animation-delay: .45s;
+}
+
+.tarjeta-enfoque.tarjetas-animadas {
+  animation-delay: .6s;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.perfil-tarjeta:hover {
+  box-shadow: 0 12px 28px rgba(54, 30, 28, .18);
+  z-index: 5;
+}
+
+.tarjeta-numero {
+  width: 100%;
+  color: var(--color-principal);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.perfil-tarjeta svg {
+  width: 48px;
+  height: 48px;
+  margin: 17px 0 12px;
+  fill: none;
+  stroke: var(--color-principal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.perfil-tarjeta h3 {
+  margin: 0 0 13px;
+  color: #211719;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.perfil-tarjeta p {
+  margin: 0;
+  color: #382b2b;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.tarjeta-linea {
+  width: 70px;
+  height: 2px;
+  margin-top: auto;
+  background: var(--color-principal);
+}
+
+/* ========================================
+   POSICIONES DE TARJETAS
+======================================== */
+
+.tarjeta-formacion {
+  top: 75px;
+  left: 0;
+}
+
+.tarjeta-experiencia {
+  top: 75px;
+  right: 0;
+}
+
+.tarjeta-especializacion {
+  top: 390px;
+  left: 0;
+}
+
+.tarjeta-enfoque {
+  top: 390px;
+  right: 0;
+}
+
+/* ========================================
+   IDENTIFICACIÓN
+======================================== */
+
+.perfil-sello {
+  position: absolute;
+  z-index: 4;
+  bottom: -12px;
+  left: 50%;
+  width: fit-content;
+  min-width: 0;
+  padding: 10px 24px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  background: var(--color-principal);
+  border: 2px solid #c6a36d;
+  border-radius: 45px;
+  box-shadow: 0 7px 20px rgba(52, 20, 29, .22);
+}
+
+.sello-nombre {
+  color: #fff8f0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 32px;
+  font-style: italic;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.sello-profesion {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff8f0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.sello-profesion i {
+  width: 20px;
+  height: 1px;
+  background: #d5b47d;
+}
+
+/* ========================================
+   DESCRIPCIÓN
+======================================== */
+
+.perfil-descripcion {
+  max-width: 850px;
+  margin: 85px auto 0;
+  padding: 8px 0 8px 30px;
+  border-left: 3px solid var(--color-principal);
+}
+
+.perfil-descripcion p {
+  margin: 0 0 22px;
+  color: #292020;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.perfil-descripcion p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   ANIMACIÓN DE ENTRADA
+======================================== */
+
+@keyframes aparecerTarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 950px) {
+
+  .seccion-perfil {
+    padding: 75px 25px 85px;
+  }
+
+  .perfil-escenario {
+    max-width: 820px;
+    height: 640px;
+  }
+
+  .perfil-marco {
+    width: 380px;
+    height: 600px;
+    border-radius: 195px 195px 0 0;
+  }
+
+  .perfil-fotografia {
+    border-radius: 185px 185px 0 0;
+  }
+
+  .perfil-tarjeta {
+    width: 195px;
+    min-height: 265px;
+    padding: 20px 14px;
+  }
+
+  .perfil-tarjeta h3 {
+    font-size: 19px;
+  }
+
+  .perfil-tarjeta p {
+    font-size: 15px;
+  }
+
+  .tarjeta-formacion,
+  .tarjeta-experiencia {
+    top: 65px;
+  }
+
+  .tarjeta-especializacion,
+  .tarjeta-enfoque {
+    top: 350px;
+  }
+
+  .perfil-sello {
+    bottom: -12px;
+  }
+
+  .perfil-descripcion {
+    margin-top: 75px;
+  }
+}
+
+/* ========================================
+   MÓVIL
+======================================== */
+
+@media (max-width: 650px) {
+
+  .seccion-perfil {
+    padding: 65px 20px 75px;
+  }
+
+  .perfil-encabezado {
+    margin-bottom: 28px;
+  }
+
+  .perfil-etiqueta {
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .perfil-etiqueta span {
+    width: 30px;
+  }
+
+  .perfil-encabezado h2 {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  .perfil-encabezado p {
+    font-size: 17px;
+  }
+
+  .perfil-escenario {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* FOTOGRAFÍA */
+
+  .perfil-marco {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(100%, 260px);
+    height: 390px;
+    margin-bottom: 0;
+    transform: none;
+    border-radius: 135px 135px 0 0;
+  }
+
+  .perfil-fotografia {
+    border-radius: 125px 125px 0 0;
+  }
+
+  .perfil-fotografia img {
+    object-position: center 35%;
+  }
+
+  /* IDENTIFICACIÓN */
+
+  .perfil-sello {
+    position: relative;
+    order: 1;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    margin: -5px 0 12px;
+    padding: 9px 17px 10px;
+    border-radius: 35px;
+  }
+
+  .sello-nombre {
+    font-size: 27px;
+  }
+
+  .sello-profesion {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .sello-profesion i {
+    width: 14px;
+  }
+
+  /* TARJETAS */
+
+  .perfil-tarjeta {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 100%;
+    max-width: 380px;
+    min-height: 235px;
+    padding: 23px 20px;
+  }
+
+  .tarjeta-formacion {
+    order: 2;
+  }
+
+  .tarjeta-experiencia {
+    order: 3;
+  }
+
+  .tarjeta-especializacion {
+    order: 4;
+  }
+
+  .tarjeta-enfoque {
+    order: 5;
+  }
+
+  .perfil-tarjeta svg {
+    margin: 14px 0 10px;
+  }
+
+  .perfil-tarjeta h3 {
+    font-size: 22px;
+  }
+
+  .perfil-tarjeta p {
+    font-size: 17px;
+  }
+
+  .tarjeta-linea {
+    margin-top: 18px;
+  }
+
+  /* DESCRIPCIÓN */
+
+  .perfil-descripcion {
+    margin-top: 40px;
+    padding-left: 18px;
+  }
+
+  .perfil-descripcion p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+/* ========================================
+   MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .perfil-tarjeta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .perfil-tarjeta.tarjetas-animadas {
+    animation: none !important;
+  }
+
+  .perfil-escenario *,
+  .perfil-escenario *::before,
+  .perfil-escenario *::after {
+    transition: none !important;
+  }
+}
+</style>
