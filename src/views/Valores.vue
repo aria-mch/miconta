@@ -1,16 +1,81 @@
 ﻿
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+import { gsap } from 'gsap'
+
+const seccionValores = ref(null)
+
+let observador = null
+let animacionActiva = false
+
+onMounted(() => {
+  const seccion = seccionValores.value
+
+  if (!seccion) return
+
+  const elementos = seccion.querySelectorAll('.revelar')
+
+  const movimientoReducido = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+
+  if (movimientoReducido) return
+
+  gsap.set(elementos, {
+    autoAlpha: 0,
+    y: 35
+  })
+
+  observador = new IntersectionObserver(
+    ([entrada]) => {
+      if (entrada.isIntersecting && !animacionActiva) {
+        animacionActiva = true
+
+        gsap.to(elementos, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,visibility'
+        })
+
+        observador.disconnect()
+      }
+    },
+    { threshold: 0.08 }
+  )
+
+  observador.observe(seccion)
+})
+
+onUnmounted(() => {
+  if (observador) observador.disconnect()
+
+  gsap.killTweensOf(
+    seccionValores.value?.querySelectorAll('.revelar')
+  )
+})
+</script>
+
 <template>
-  <section id="valores" class="seccion-valores">
+  <section
+    id="valores"
+    ref="seccionValores"
+    class="seccion-valores"
+  >
     <div class="contenedor-valores">
 
       <!-- ENCABEZADO -->
-      <header class="encabezado-valores">
-        <span class="etiqueta-valores">Nuestra esencia</span>
+      <header class="encabezado-valores revelar">
+        <div class="intro-encabezado">
+          <span class="etiqueta-valores">Nuestra esencia / 01</span>
 
-        <h2>
-          Más que números,
-          <span>confianza.</span>
-        </h2>
+          <h2>
+            Lo que nos
+            <span>define.</span>
+          </h2>
+        </div>
 
         <p>
           Creemos que detrás de cada cifra hay personas, proyectos y metas.
@@ -19,168 +84,186 @@
         </p>
       </header>
 
-      <!-- BLOQUES PRINCIPALES -->
-      <div class="contenido-valores">
+      <!-- VALORES -->
+      <div class="bloque-valores revelar">
 
-        <!-- NUESTROS VALORES -->
-        <article class="bloque-valores bloque-rojo">
+        <div class="decoracion-valores" aria-hidden="true">
+          <span>01</span>
+          <div class="linea-decorativa"></div>
+        </div>
 
-          <header class="titulo-bloque">
-            <span class="numero-bloque">01</span>
-
-            <div>
-              <small>Lo que nos representa</small>
-              <h3>Nuestros valores</h3>
-            </div>
-
-            <span class="icono-bloque">✦</span>
-          </header>
-
-          <div class="linea-bloque"></div>
-
-          <div class="lista-elementos">
-
-            <div class="elemento">
-              <span class="numero-elemento">01</span>
-              <div>
-                <h4>Honestidad</h4>
-                <p>
-                  Actuamos con transparencia e integridad, brindando
-                  información clara y soluciones acordes con cada situación.
-                </p>
-              </div>
-            </div>
-
-            <div class="elemento">
-              <span class="numero-elemento">02</span>
-              <div>
-                <h4>Compromiso</h4>
-                <p>
-                  Nos involucramos en cada asunto con dedicación,
-                  procurando responder a las necesidades de nuestros clientes.
-                </p>
-              </div>
-            </div>
-
-            <div class="elemento">
-              <span class="numero-elemento">03</span>
-              <div>
-                <h4>Responsabilidad</h4>
-                <p>
-                  Asumimos nuestro trabajo con seriedad, cuidado y atención
-                  a los detalles, reconociendo la importancia de cada gestión.
-                </p>
-              </div>
-            </div>
-
-            <div class="elemento">
-              <span class="numero-elemento">04</span>
-              <div>
-                <h4>Confianza</h4>
-                <p>
-                  Fomentamos relaciones profesionales basadas en la
-                  comunicación, la discreción y el trato cercano.
-                </p>
-              </div>
-            </div>
-
+        <div class="encabezado-bloque">
+          <span class="numero-seccion">01</span>
+          <div>
+            <span class="sobrelinea">Lo que nos representa</span>
+            <h3>Nuestros valores</h3>
           </div>
-        </article>
+        </div>
 
-        <!-- NUESTROS PRINCIPIOS -->
-        <article class="bloque-valores bloque-claro">
+        <div class="lista-valores">
 
-          <header class="titulo-bloque">
-            <span class="numero-bloque">02</span>
-
+          <article class="valor-item">
+            <span class="numero-item">01</span>
             <div>
-              <small>Cómo llevamos nuestra esencia a la práctica</small>
-              <h3>Nuestros principios</h3>
+              <h4>Honestidad</h4>
+              <p>
+                Actuamos con transparencia e integridad, brindando
+                información clara y soluciones acordes con cada situación.
+              </p>
             </div>
+            <span class="simbolo-item" aria-hidden="true">↗</span>
+          </article>
 
-            <span class="icono-bloque">✧</span>
-          </header>
-
-          <div class="linea-bloque"></div>
-
-          <div class="lista-elementos">
-
-            <div class="elemento">
-              <span class="numero-elemento">01</span>
-              <div>
-                <h4>Atención personalizada</h4>
-                <p>
-                  Escuchamos y comprendemos las necesidades de cada cliente
-                  para ofrecer una atención acorde con su situación.
-                </p>
-              </div>
+          <article class="valor-item">
+            <span class="numero-item">02</span>
+            <div>
+              <h4>Compromiso</h4>
+              <p>
+                Nos involucramos en cada asunto con dedicación,
+                procurando responder a las necesidades de nuestros clientes.
+              </p>
             </div>
+            <span class="simbolo-item" aria-hidden="true">↗</span>
+          </article>
 
-            <div class="elemento">
-              <span class="numero-elemento">02</span>
-              <div>
-                <h4>Claridad en cada proceso</h4>
-                <p>
-                  Explicamos la información y los procedimientos de manera
-                  sencilla, para que cada persona conozca sus opciones
-                  y responsabilidades.
-                </p>
-              </div>
+          <article class="valor-item">
+            <span class="numero-item">03</span>
+            <div>
+              <h4>Responsabilidad</h4>
+              <p>
+                Asumimos nuestro trabajo con seriedad, cuidado y atención
+                a los detalles, reconociendo la importancia de cada gestión.
+              </p>
             </div>
+            <span class="simbolo-item" aria-hidden="true">↗</span>
+          </article>
 
-            <div class="elemento">
-              <span class="numero-elemento">03</span>
-              <div>
-                <h4>Actualización constante</h4>
-                <p>
-                  Procuramos mantenernos al día en materia fiscal y contable
-                  para ofrecer orientación conforme a las disposiciones
-                  aplicables.
-                </p>
-              </div>
+          <article class="valor-item">
+            <span class="numero-item">04</span>
+            <div>
+              <h4>Confianza</h4>
+              <p>
+                Fomentamos relaciones profesionales basadas en la
+                comunicación, la discreción y el trato cercano.
+              </p>
             </div>
+            <span class="simbolo-item" aria-hidden="true">↗</span>
+          </article>
 
-            <div class="elemento">
-              <span class="numero-elemento">04</span>
-              <div>
-                <h4>Confidencialidad</h4>
-                <p>
-                  Tratamos la información de nuestros clientes con discreción
-                  y cuidado, respetando la privacidad de cada asunto.
-                </p>
-              </div>
+        </div>
+
+        <div class="pie-bloque-valores">
+          <span>MI CONTA BRENDA</span>
+          <span>TRANSPARENCIA · COMPROMISO · CONFIANZA</span>
+        </div>
+
+      </div>
+
+      <!-- PRINCIPIOS -->
+      <div class="bloque-principios revelar">
+
+        <div class="intro-principios">
+          <span class="etiqueta-principios">02 / Nuestra forma de trabajar</span>
+
+          <h3>
+            Principios que se convierten
+            <span>en acciones.</span>
+          </h3>
+
+          <p>
+            Nuestra esencia se refleja en la manera en que escuchamos,
+            orientamos y acompañamos a cada cliente.
+          </p>
+        </div>
+
+        <div class="lista-principios">
+
+          <article class="principio-item">
+            <span class="numero-principio">01</span>
+            <div class="contenido-principio">
+              <h4>Atención personalizada</h4>
+              <p>
+                Escuchamos y comprendemos las necesidades de cada cliente
+                para ofrecer una atención acorde con su situación.
+              </p>
             </div>
+            <span class="flecha-principio" aria-hidden="true">↗</span>
+          </article>
 
-          </div>
-        </article>
+          <article class="principio-item">
+            <span class="numero-principio">02</span>
+            <div class="contenido-principio">
+              <h4>Claridad en cada proceso</h4>
+              <p>
+                Explicamos la información y los procedimientos de manera
+                sencilla, para que cada persona conozca sus opciones
+                y responsabilidades.
+              </p>
+            </div>
+            <span class="flecha-principio" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="principio-item">
+            <span class="numero-principio">03</span>
+            <div class="contenido-principio">
+              <h4>Actualización constante</h4>
+              <p>
+                Procuramos mantenernos al día en materia fiscal y contable
+                para ofrecer orientación conforme a las disposiciones
+                aplicables.
+              </p>
+            </div>
+            <span class="flecha-principio" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="principio-item">
+            <span class="numero-principio">04</span>
+            <div class="contenido-principio">
+              <h4>Confidencialidad</h4>
+              <p>
+                Tratamos la información de nuestros clientes con discreción
+                y cuidado, respetando la privacidad de cada asunto.
+              </p>
+            </div>
+            <span class="flecha-principio" aria-hidden="true">↗</span>
+          </article>
+
+        </div>
 
       </div>
 
       <!-- CIERRE -->
-      <div class="frase-valores">
-        <span></span>
-        <p>Tu tranquilidad también es parte de nuestro trabajo.</p>
-        <span></span>
-      </div>
+      <footer class="cierre-valores revelar">
+        <span class="linea-cierre"></span>
+
+        <p>
+          Tu tranquilidad también es parte
+          <span>de nuestro trabajo.</span>
+        </p>
+
+        <span class="marca-cierre">M · B</span>
+      </footer>
 
     </div>
   </section>
 </template>
 
 <style scoped>
-
 /* ========================================
    SECCIÓN GENERAL
 ======================================== */
 
 .seccion-valores {
+  position: relative;
   width: 100%;
+  padding: 85px 24px;
+  overflow: hidden;
   background: #FFFFFF;
 }
 
 .contenedor-valores {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -189,281 +272,368 @@
 ======================================== */
 
 .encabezado-valores {
-  max-width: 720px;
-  margin: 0 auto 55px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 55px;
+  margin-bottom: 50px;
 }
 
-.etiqueta-valores {
+.etiqueta-valores,
+.etiqueta-principios {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 17px;
   color: var(--color-principal);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
 }
 
 .encabezado-valores h2 {
   margin: 0;
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
+  color: var(--color-texto);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
 }
 
 .encabezado-valores h2 span {
+  display: block;
   color: var(--color-principal);
   font-family: var(--fuente-marca);
   font-weight: 600;
+  font-style: italic;
 }
 
 .encabezado-valores > p {
-  max-width: 610px;
-  margin: 19px auto 0;
+  max-width: 430px;
+  margin: 0 0 5px;
   color: var(--color-texto-secundario);
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 /* ========================================
-   CONTENIDO
-======================================== */
-
-.contenido-valores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-
-/* ========================================
-   BLOQUES PRINCIPALES
+   BLOQUE DE VALORES
 ======================================== */
 
 .bloque-valores {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 30px;
-  border-radius: 20px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 42px 55px 22px;
   overflow: hidden;
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-.bloque-valores:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 35px rgba(80, 0, 0, 0.10);
-}
-
-/* BLOQUE ROJO */
-
-.bloque-rojo {
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(255, 255, 255, 0.12),
-      transparent 42%
-    ),
-    #BF0000;
-  border: 1px solid #BF0000;
+  border-radius: 3px;
+  background: var(--color-principal);
   color: #FFFFFF;
 }
 
-/* BLOQUE CLARO */
-
-.bloque-claro {
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(191, 0, 0, 0.045),
-      transparent 42%
-    ),
-    #FFF1F1;
-  border: 1px solid #E8CACA;
-  color: #252525;
-}
-
-/* ========================================
-   TÍTULOS DE BLOQUE
-======================================== */
-
-.titulo-bloque {
+.decoracion-valores {
+  position: absolute;
+  top: -60px;
+  right: 20px;
   display: flex;
   align-items: center;
   gap: 15px;
-  min-height: 65px;
+  pointer-events: none;
 }
 
-.numero-bloque {
-  color: rgba(255, 255, 255, 0.75);
+.decoracion-valores > span {
+  color: rgba(255, 255, 255, 0.075);
   font-family: var(--fuente-marca);
-  font-size: 39px;
+  font-size: 230px;
   font-weight: 600;
   line-height: 1;
 }
 
-.bloque-claro .numero-bloque {
-  color: var(--color-principal);
+.linea-decorativa {
+  width: 100px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(-45deg);
 }
 
-.titulo-bloque small {
+.encabezado-bloque {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.numero-seccion {
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--fuente-marca);
+  font-size: 42px;
+  line-height: 1;
+}
+
+.sobrelinea {
   display: block;
   margin-bottom: 5px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 1.3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.bloque-claro .titulo-bloque small {
-  color: var(--color-texto-secundario);
-}
-
-.titulo-bloque h3 {
+.encabezado-bloque h3 {
   margin: 0;
   color: #FFFFFF;
-  font-size: 21px;
-  font-weight: 700;
-}
-
-.bloque-claro .titulo-bloque h3 {
-  color: var(--color-principal);
-}
-
-.icono-bloque {
-  margin-left: auto;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 30px;
-}
-
-.bloque-claro .icono-bloque {
-  color: rgba(191, 0, 0, 0.45);
+  font-size: 25px;
+  font-weight: 600;
 }
 
 /* ========================================
-   DIVISOR
+   LISTA DE VALORES
 ======================================== */
 
-.linea-bloque {
-  width: 100%;
-  height: 1px;
-  margin: 22px 0 8px;
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.bloque-claro .linea-bloque {
-  background: rgba(191, 0, 0, 0.18);
-}
-
-/* ========================================
-   ELEMENTOS INTERNOS
-======================================== */
-
-.lista-elementos {
+.lista-valores {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 22px;
-  row-gap: 26px;
-  padding-top: 15px;
+  column-gap: 65px;
+  row-gap: 0;
 }
 
-.elemento {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.valor-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr 20px;
+  align-items: start;
+  gap: 13px;
   min-width: 0;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  transition: padding 0.3s ease;
 }
 
-.numero-elemento {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+.valor-item:hover {
+  padding-left: 8px;
+}
+
+.numero-item {
+  padding-top: 4px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--fuente-marca);
+  font-size: 16px;
+}
+
+.valor-item h4 {
+  margin: 0 0 9px;
   color: #FFFFFF;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 600;
 }
 
-.bloque-claro .numero-elemento {
-  background: rgba(191, 0, 0, 0.10);
-  color: var(--color-principal);
-}
-
-.elemento h4 {
-  margin: 2px 0 8px;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.bloque-claro .elemento h4 {
-  color: var(--color-principal);
-}
-
-.elemento p {
+.valor-item p {
+  max-width: 350px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.87);
-  font-size: 11px;
-  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-.bloque-claro .elemento p {
-  color: var(--color-texto-secundario);
+.simbolo-item {
+  padding-top: 3px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.valor-item:hover .simbolo-item {
+  transform: translate(3px, -3px);
+}
+
+.pie-bloque-valores {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
 }
 
 /* ========================================
-   FRASE FINAL
+   BLOQUE DE PRINCIPIOS
 ======================================== */
 
-.frase-valores {
+.bloque-principios {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: start;
+  gap: 65px;
+  margin-top: 45px;
+  padding: 0 20px;
+}
+
+.intro-principios {
+  position: sticky;
+  top: 100px;
+}
+
+.intro-principios h3 {
+  max-width: 350px;
+  margin: 0;
+  color: var(--color-texto);
+  font-size: clamp(28px, 3vw, 37px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.intro-principios h3 span {
+  display: block;
+  color: var(--color-principal);
+  font-family: var(--fuente-marca);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.intro-principios > p {
+  max-width: 330px;
+  margin: 20px 0 0;
+  color: var(--color-texto-secundario);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* ========================================
+   LISTA DE PRINCIPIOS
+======================================== */
+
+.lista-principios {
+  display: flex;
+  flex-direction: column;
+}
+
+.principio-item {
+  display: grid;
+  grid-template-columns: 43px 1fr 20px;
+  align-items: start;
+  gap: 17px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--color-borde);
+  transition: padding 0.3s ease;
+}
+
+.principio-item:first-child {
+  border-top: 1px solid var(--color-borde);
+}
+
+.principio-item:hover {
+  padding-left: 9px;
+}
+
+.numero-principio {
+  color: var(--color-principal);
+  font-family: var(--fuente-marca);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.contenido-principio h4 {
+  margin: 0 0 8px;
+  color: var(--color-texto);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contenido-principio p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.flecha-principio {
+  color: var(--color-principal);
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.principio-item:hover .flecha-principio {
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   CIERRE
+======================================== */
+
+.cierre-valores {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  margin-top: 55px;
+  gap: 25px;
+  margin-top: 60px;
 }
 
-.frase-valores p {
+.linea-cierre {
+  width: 55px;
+  height: 1px;
+  background: var(--color-secundario);
+}
+
+.cierre-valores p {
   margin: 0;
   color: var(--color-principal);
   font-family: var(--fuente-marca);
-  font-size: 23px;
+  font-size: clamp(20px, 3vw, 27px);
   font-weight: 600;
   font-style: italic;
   text-align: center;
 }
 
-.frase-valores span {
-  width: 45px;
-  height: 1px;
-  background: var(--color-secundario);
+.cierre-valores p span {
+  color: var(--color-texto);
+}
+
+.marca-cierre {
+  color: var(--color-principal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
 /* ========================================
    TABLET
 ======================================== */
 
-@media (min-width: 600px) and (max-width: 950px) {
-  .contenido-valores {
-    grid-template-columns: 1fr;
-    gap: 20px;
+@media (max-width: 900px) {
+  .encabezado-valores {
+    gap: 30px;
   }
 
   .bloque-valores {
-    padding: 30px;
+    padding: 38px 35px 20px;
   }
 
-  .lista-elementos {
+  .lista-valores {
     column-gap: 35px;
-    row-gap: 25px;
+  }
+
+  .bloque-principios {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 35px;
+    margin-top: 40px;
+    padding: 0 5px;
+  }
+
+  .intro-principios {
+    position: static;
   }
 }
 
@@ -471,107 +641,157 @@
    CELULAR
 ======================================== */
 
-@media (max-width: 599px) {
+@media (max-width: 600px) {
+  .seccion-valores {
+    padding: 60px 17px;
+  }
+
   .encabezado-valores {
-    margin-bottom: 38px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 35px;
+  }
+
+  .encabezado-valores h2 {
+    font-size: 42px;
   }
 
   .encabezado-valores > p {
     font-size: 13px;
   }
 
-  .contenido-valores {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-
   .bloque-valores {
-    padding: 23px 19px;
-    border-radius: 17px;
+    padding: 30px 22px 20px;
   }
 
-  .titulo-bloque {
-    gap: 12px;
+  .decoracion-valores {
+    top: -20px;
+    right: -15px;
   }
 
-  .numero-bloque {
+  .decoracion-valores > span {
+    font-size: 150px;
+  }
+
+  .encabezado-bloque {
+    gap: 13px;
+    margin-bottom: 23px;
+  }
+
+  .numero-seccion {
     font-size: 34px;
   }
 
-  .titulo-bloque h3 {
-    font-size: 19px;
+  .encabezado-bloque h3 {
+    font-size: 22px;
   }
 
-  .titulo-bloque small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .icono-bloque {
-    font-size: 25px;
-  }
-
-  .linea-bloque {
-    margin: 17px 0 5px;
-  }
-
-  .lista-elementos {
+  .lista-valores {
     grid-template-columns: 1fr;
-    row-gap: 22px;
-    padding-top: 13px;
   }
 
-  .elemento {
-    gap: 12px;
+  .valor-item {
+    padding: 20px 0;
   }
 
-  .elemento h4 {
-    font-size: 13px;
-    margin-bottom: 5px;
-  }
-
-  .elemento p {
-    font-size: 11px;
-    line-height: 1.7;
-  }
-
-  .frase-valores {
-    gap: 10px;
-    margin-top: 38px;
-  }
-
-  .frase-valores p {
-    font-size: 19px;
-  }
-
-  .frase-valores span {
-    width: 20px;
-    flex-shrink: 0;
-  }
-}
-
-/* ========================================
-   PANTALLAS MUY PEQUEÑAS
-======================================== */
-
-@media (max-width: 360px) {
-  .bloque-valores {
-    padding: 20px 15px;
-  }
-
-  .titulo-bloque h3 {
+  .valor-item h4 {
     font-size: 17px;
   }
+
+  .valor-item p {
+    font-size: 11px;
+  }
+
+  .pie-bloque-valores {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 7px;
+  }
+
+  .bloque-principios {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 40px;
+    padding: 0 5px;
+  }
+
+  .intro-principios h3 {
+    max-width: 320px;
+    font-size: 32px;
+  }
+
+  .intro-principios > p {
+    margin-top: 13px;
+    font-size: 12px;
+  }
+
+  .principio-item {
+    grid-template-columns: 35px 1fr 16px;
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  .numero-principio {
+    font-size: 22px;
+  }
+
+  .contenido-principio h4 {
+    font-size: 14px;
+  }
+
+  .contenido-principio p {
+    font-size: 11px;
+  }
+
+  .cierre-valores {
+    gap: 12px;
+    margin-top: 45px;
+  }
+
+  .cierre-valores p {
+    font-size: 19px;
+  }
+
+  .linea-cierre {
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  .marca-cierre {
+    display: none;
+  }
 }
 
 /* ========================================
-   ACCESIBILIDAD
+   MOVIMIENTO REDUCIDO
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .bloque-valores {
+  .valor-item,
+  .principio-item,
+  .simbolo-item,
+  .flecha-principio {
     transition: none;
   }
 }
+/* Valores: brillo blanco sobre fondo rojo */
+.valor-item:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+}
 
+/* Principios: fondo rosa suave */
+.principio-item:hover {
+  background-color: #FCEEEE;
+}
+
+/* Ajuste de los textos en principios */
+.principio-item:hover h4 {
+  color: var(--color-principal);
+}
+
+/* Flechas */
+.valor-item:hover .simbolo-item,
+.principio-item:hover .flecha-principio {
+  transform: translate(3px, -3px);
+}
 </style>
