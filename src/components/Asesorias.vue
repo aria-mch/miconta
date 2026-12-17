@@ -287,9 +287,9 @@ onBeforeUnmount(() => {
 
           <div class="centro-contenido">
             <span class="centro-monograma">B</span>
-            <span class="centro-nombre">MI CONTA BRENDA</span>
+            <span class="centro-nombre">ASESORÍAS</span>
             <span class="centro-descripcion">
-              Asesoría personalizada
+              Presenciales y en línea
             </span>
           </div>
 
