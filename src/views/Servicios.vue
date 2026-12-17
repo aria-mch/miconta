@@ -6,6 +6,7 @@ import imagenCOFEPRIS from '../assets/images/cofepris.png'
 import imagenAsesoria from '../assets/images/asesoria.png'
 import imagenSAT from '../assets/images/sat.png'
 import imagenSEFIN from '../assets/images/sefin.png'
+import Asesorias from '../components/Asesorias.vue'
 
 const servicios = [
   {
@@ -232,6 +233,7 @@ onUnmounted(() => {
     </p>
 
   </section>
+   <Asesorias />
 </template>
 
 <style scoped>
