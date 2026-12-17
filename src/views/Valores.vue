@@ -19,116 +19,140 @@
         </p>
       </header>
 
-      <!-- VALORES Y PRINCIPIOS -->
+      <!-- BLOQUES PRINCIPALES -->
       <div class="contenido-valores">
 
-        <!-- VALORES -->
-        <div class="grupo-valores">
-          <div class="titulo-grupo">
-            <span>01</span>
+        <!-- NUESTROS VALORES -->
+        <article class="bloque-valores bloque-rojo">
+
+          <header class="titulo-bloque">
+            <span class="numero-bloque">01</span>
+
             <div>
               <small>Lo que nos representa</small>
               <h3>Nuestros valores</h3>
             </div>
+
+            <span class="icono-bloque">✦</span>
+          </header>
+
+          <div class="linea-bloque"></div>
+
+          <div class="lista-elementos">
+
+            <div class="elemento">
+              <span class="numero-elemento">01</span>
+              <div>
+                <h4>Honestidad</h4>
+                <p>
+                  Actuamos con transparencia e integridad, brindando
+                  información clara y soluciones acordes con cada situación.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">02</span>
+              <div>
+                <h4>Compromiso</h4>
+                <p>
+                  Nos involucramos en cada asunto con dedicación,
+                  procurando responder a las necesidades de nuestros clientes.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">03</span>
+              <div>
+                <h4>Responsabilidad</h4>
+                <p>
+                  Asumimos nuestro trabajo con seriedad, cuidado y atención
+                  a los detalles, reconociendo la importancia de cada gestión.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">04</span>
+              <div>
+                <h4>Confianza</h4>
+                <p>
+                  Fomentamos relaciones profesionales basadas en la
+                  comunicación, la discreción y el trato cercano.
+                </p>
+              </div>
+            </div>
+
           </div>
+        </article>
 
-          <div class="rejilla-bloques">
-            <article class="tarjeta tarjeta-valor movimiento-1">
-              <span class="numero-tarjeta">01</span>
-              <h4>Honestidad</h4>
-              <p>
-                Actuamos con transparencia e integridad, brindando
-                información clara y soluciones acordes con cada situación.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
+        <!-- NUESTROS PRINCIPIOS -->
+        <article class="bloque-valores bloque-claro">
 
-            <article class="tarjeta tarjeta-valor movimiento-2">
-              <span class="numero-tarjeta">02</span>
-              <h4>Compromiso</h4>
-              <p>
-                Nos involucramos en cada asunto con dedicación,
-                procurando responder a las necesidades de nuestros clientes.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
+          <header class="titulo-bloque">
+            <span class="numero-bloque">02</span>
 
-            <article class="tarjeta tarjeta-valor movimiento-3">
-              <span class="numero-tarjeta">03</span>
-              <h4>Responsabilidad</h4>
-              <p>
-                Asumimos nuestro trabajo con seriedad, cuidado y atención
-                a los detalles, reconociendo la importancia de cada gestión.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-
-            <article class="tarjeta tarjeta-valor movimiento-4">
-              <span class="numero-tarjeta">04</span>
-              <h4>Confianza</h4>
-              <p>
-                Fomentamos relaciones profesionales basadas en la
-                comunicación, la discreción y el trato cercano.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-          </div>
-        </div>
-
-        <!-- PRINCIPIOS -->
-        <div class="grupo-principios">
-          <div class="titulo-grupo">
-            <span>02</span>
             <div>
               <small>Cómo llevamos nuestra esencia a la práctica</small>
               <h3>Nuestros principios</h3>
             </div>
+
+            <span class="icono-bloque">✧</span>
+          </header>
+
+          <div class="linea-bloque"></div>
+
+          <div class="lista-elementos">
+
+            <div class="elemento">
+              <span class="numero-elemento">01</span>
+              <div>
+                <h4>Atención personalizada</h4>
+                <p>
+                  Escuchamos y comprendemos las necesidades de cada cliente
+                  para ofrecer una atención acorde con su situación.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">02</span>
+              <div>
+                <h4>Claridad en cada proceso</h4>
+                <p>
+                  Explicamos la información y los procedimientos de manera
+                  sencilla, para que cada persona conozca sus opciones
+                  y responsabilidades.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">03</span>
+              <div>
+                <h4>Actualización constante</h4>
+                <p>
+                  Procuramos mantenernos al día en materia fiscal y contable
+                  para ofrecer orientación conforme a las disposiciones
+                  aplicables.
+                </p>
+              </div>
+            </div>
+
+            <div class="elemento">
+              <span class="numero-elemento">04</span>
+              <div>
+                <h4>Confidencialidad</h4>
+                <p>
+                  Tratamos la información de nuestros clientes con discreción
+                  y cuidado, respetando la privacidad de cada asunto.
+                </p>
+              </div>
+            </div>
+
           </div>
-
-          <div class="rejilla-bloques">
-            <article class="tarjeta tarjeta-principio movimiento-2">
-              <span class="numero-tarjeta">01</span>
-              <h4>Atención personalizada</h4>
-              <p>
-                Escuchamos y comprendemos las necesidades de cada cliente
-                para ofrecer una atención acorde con su situación.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-
-            <article class="tarjeta tarjeta-principio movimiento-3">
-              <span class="numero-tarjeta">02</span>
-              <h4>Claridad en cada proceso</h4>
-              <p>
-                Explicamos la información y los procedimientos de manera
-                sencilla, para que cada persona conozca sus opciones
-                y responsabilidades.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-
-            <article class="tarjeta tarjeta-principio movimiento-4">
-              <span class="numero-tarjeta">03</span>
-              <h4>Actualización constante</h4>
-              <p>
-                Procuramos mantenernos al día en materia fiscal y contable
-                para ofrecer orientación conforme a las disposiciones
-                aplicables.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-
-            <article class="tarjeta tarjeta-principio movimiento-1">
-              <span class="numero-tarjeta">04</span>
-              <h4>Confidencialidad</h4>
-              <p>
-                Tratamos la información de nuestros clientes con discreción
-                y cuidado, respetando la privacidad de cada asunto.
-              </p>
-              <span class="detalle-tarjeta"></span>
-            </article>
-          </div>
-        </div>
+        </article>
 
       </div>
 
@@ -144,11 +168,13 @@
 </template>
 
 <style scoped>
+
 /* ========================================
    SECCIÓN GENERAL
 ======================================== */
 
 .seccion-valores {
+  width: 100%;
   background: #FFFFFF;
 }
 
@@ -179,6 +205,7 @@
 }
 
 .encabezado-valores h2 {
+  margin: 0;
   font-size: clamp(30px, 4vw, 43px);
   line-height: 1.2;
 }
@@ -192,197 +219,204 @@
 .encabezado-valores > p {
   max-width: 610px;
   margin: 19px auto 0;
+  color: var(--color-texto-secundario);
   font-size: 14px;
   line-height: 1.8;
 }
 
 /* ========================================
-   GRUPOS
+   CONTENIDO
 ======================================== */
 
 .contenido-valores {
-  display: flex;
-  flex-direction: column;
-  gap: 55px;
-}
-
-.grupo-valores,
-.grupo-principios {
-  width: 100%;
-}
-
-.titulo-grupo {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 27px;
-}
-
-.titulo-grupo > span {
-  color: var(--color-principal);
-  font-family: var(--fuente-marca);
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.titulo-grupo small {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--color-texto-secundario);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.titulo-grupo h3 {
-  margin: 0;
-  font-size: 21px;
-}
-
-/* ========================================
-   REJILLA DE TARJETAS
-======================================== */
-
-.rejilla-bloques {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
 /* ========================================
-   TARJETAS
+   BLOQUES PRINCIPALES
 ======================================== */
 
-.tarjeta {
+.bloque-valores {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 235px;
-  padding: 23px 19px;
+  padding: 30px;
+  border-radius: 20px;
   overflow: hidden;
-  border-radius: 15px;
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.tarjeta-valor {
-  background: #FFF5F5;
-  border: 1px solid #F0D5D5;
+.bloque-valores:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(80, 0, 0, 0.10);
 }
 
-.tarjeta-principio {
-  background: #BF0000;
+/* BLOQUE ROJO */
+
+.bloque-rojo {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 255, 255, 0.12),
+      transparent 42%
+    ),
+    #BF0000;
   border: 1px solid #BF0000;
   color: #FFFFFF;
 }
 
-.numero-tarjeta {
+/* BLOQUE CLARO */
+
+.bloque-claro {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(191, 0, 0, 0.045),
+      transparent 42%
+    ),
+    #FFF1F1;
+  border: 1px solid #E8CACA;
+  color: #252525;
+}
+
+/* ========================================
+   TÍTULOS DE BLOQUE
+======================================== */
+
+.titulo-bloque {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 22px;
-  border-radius: 50%;
-  background: rgba(191, 0, 0, 0.10);
+  gap: 15px;
+  min-height: 65px;
+}
+
+.numero-bloque {
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--fuente-marca);
+  font-size: 39px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.bloque-claro .numero-bloque {
   color: var(--color-principal);
-  font-size: 10px;
+}
+
+.titulo-bloque small {
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.bloque-claro .titulo-bloque small {
+  color: var(--color-texto-secundario);
+}
+
+.titulo-bloque h3 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 21px;
   font-weight: 700;
 }
 
-.tarjeta-principio .numero-tarjeta {
-  background: rgba(255, 255, 255, 0.17);
-  color: #FFFFFF;
+.bloque-claro .titulo-bloque h3 {
+  color: var(--color-principal);
 }
 
-.tarjeta h4 {
-  margin: 0 0 11px;
+.icono-bloque {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 30px;
+}
+
+.bloque-claro .icono-bloque {
+  color: rgba(191, 0, 0, 0.45);
+}
+
+/* ========================================
+   DIVISOR
+======================================== */
+
+.linea-bloque {
+  width: 100%;
+  height: 1px;
+  margin: 22px 0 8px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.bloque-claro .linea-bloque {
+  background: rgba(191, 0, 0, 0.18);
+}
+
+/* ========================================
+   ELEMENTOS INTERNOS
+======================================== */
+
+.lista-elementos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 26px;
+  padding-top: 15px;
+}
+
+.elemento {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.numero-elemento {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.bloque-claro .numero-elemento {
+  background: rgba(191, 0, 0, 0.10);
   color: var(--color-principal);
-  font-size: 14px;
+}
+
+.elemento h4 {
+  margin: 2px 0 8px;
+  color: #FFFFFF;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.4;
 }
 
-.tarjeta-principio h4 {
-  color: #FFFFFF;
+.bloque-claro .elemento h4 {
+  color: var(--color-principal);
 }
 
-.tarjeta p {
+.elemento p {
   margin: 0;
-  color: var(--color-texto-secundario);
+  color: rgba(255, 255, 255, 0.87);
   font-size: 11px;
   line-height: 1.75;
 }
 
-.tarjeta-principio p {
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.detalle-tarjeta {
-  position: absolute;
-  right: -22px;
-  bottom: -22px;
-  width: 75px;
-  height: 75px;
-  border: 1px solid rgba(191, 0, 0, 0.15);
-  border-radius: 50%;
-  transition: transform 0.4s ease;
-}
-
-.tarjeta-principio .detalle-tarjeta {
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-/* ========================================
-   MOVIMIENTO CONSTANTE
-======================================== */
-
-.movimiento-1 {
-  animation: flotar 5s ease-in-out infinite;
-}
-
-.movimiento-2 {
-  animation: flotar 5.8s ease-in-out infinite;
-  animation-delay: -1.5s;
-}
-
-.movimiento-3 {
-  animation: flotar 6.2s ease-in-out infinite;
-  animation-delay: -2.5s;
-}
-
-.movimiento-4 {
-  animation: flotar 5.5s ease-in-out infinite;
-  animation-delay: -3.5s;
-}
-
-@keyframes flotar {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-/* ========================================
-   INTERACCIÓN
-======================================== */
-
-.tarjeta:hover {
-  animation-play-state: paused;
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 15px 30px rgba(80, 0, 0, 0.12);
-  z-index: 2;
-}
-
-.tarjeta:hover .detalle-tarjeta {
-  transform: scale(1.5);
+.bloque-claro .elemento p {
+  color: var(--color-texto-secundario);
 }
 
 /* ========================================
@@ -417,14 +451,19 @@
    TABLET
 ======================================== */
 
-@media (min-width: 600px) and (max-width: 1100px) {
-  .rejilla-bloques {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+@media (min-width: 600px) and (max-width: 950px) {
+  .contenido-valores {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .tarjeta {
-    min-height: 210px;
+  .bloque-valores {
+    padding: 30px;
+  }
+
+  .lista-elementos {
+    column-gap: 35px;
+    row-gap: 25px;
   }
 }
 
@@ -442,37 +481,58 @@
   }
 
   .contenido-valores {
-    gap: 38px;
+    grid-template-columns: 1fr;
+    gap: 17px;
   }
 
-  .titulo-grupo {
-    margin-bottom: 20px;
+  .bloque-valores {
+    padding: 23px 19px;
+    border-radius: 17px;
   }
 
-  .titulo-grupo h3 {
+  .titulo-bloque {
+    gap: 12px;
+  }
+
+  .numero-bloque {
+    font-size: 34px;
+  }
+
+  .titulo-bloque h3 {
     font-size: 19px;
   }
 
-  .rejilla-bloques {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+  .titulo-bloque small {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
-  .tarjeta {
-    min-height: 225px;
-    padding: 18px 14px;
+  .icono-bloque {
+    font-size: 25px;
   }
 
-  .numero-tarjeta {
-    margin-bottom: 17px;
+  .linea-bloque {
+    margin: 17px 0 5px;
   }
 
-  .tarjeta h4 {
+  .lista-elementos {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+    padding-top: 13px;
+  }
+
+  .elemento {
+    gap: 12px;
+  }
+
+  .elemento h4 {
     font-size: 13px;
+    margin-bottom: 5px;
   }
 
-  .tarjeta p {
+  .elemento p {
     font-size: 11px;
+    line-height: 1.7;
   }
 
   .frase-valores {
@@ -495,12 +555,12 @@
 ======================================== */
 
 @media (max-width: 360px) {
-  .rejilla-bloques {
-    grid-template-columns: 1fr;
+  .bloque-valores {
+    padding: 20px 15px;
   }
 
-  .tarjeta {
-    min-height: 185px;
+  .titulo-bloque h3 {
+    font-size: 17px;
   }
 }
 
@@ -509,9 +569,9 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .tarjeta {
-    animation: none !important;
+  .bloque-valores {
     transition: none;
   }
 }
+
 </style>
