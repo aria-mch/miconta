@@ -1,7 +1,7 @@
 ﻿
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import retrato from '../assets/images/prueba2.png'
+import retrato from '../assets/images/cuadro.jpg'
 
 const perfilSeccion = ref(null)
 const animarTarjetas = ref(false)
