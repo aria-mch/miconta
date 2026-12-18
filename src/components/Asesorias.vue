@@ -26,6 +26,11 @@ let inicioX = 0
 let inicioY = 0
 let animacionConexion = null
 
+// Detectar dispositivos móviles
+function esMovil() {
+  return window.matchMedia('(max-width: 650px)').matches
+}
+
 function asignarNodo(elemento, id) {
   if (elemento) {
     nodosRefs[id] = elemento
@@ -39,11 +44,9 @@ function actualizarConexiones() {
   if (!universo || !centro) return
 
   const svg = universo.querySelector('.conexiones')
-
   if (!svg) return
 
   const svgRect = svg.getBoundingClientRect()
-
   if (!svgRect.width || !svgRect.height) return
 
   const centroRect = centro.getBoundingClientRect()
@@ -57,7 +60,6 @@ function actualizarConexiones() {
 
   idsNodos.forEach((id) => {
     const nodo = nodosRefs[id]
-
     if (!nodo) return
 
     const rect = nodo.getBoundingClientRect()
@@ -96,6 +98,9 @@ function programarActualizacion() {
 }
 
 async function iniciarArrastre(evento, id) {
+  // No permitir arrastrar en dispositivos móviles
+  if (esMovil()) return
+
   if (evento.button !== undefined && evento.button !== 0) return
 
   evento.preventDefault()
@@ -113,6 +118,7 @@ async function iniciarArrastre(evento, id) {
 }
 
 function moverNodo(evento, id) {
+  if (esMovil()) return
   if (nodoActivo.value !== id) return
 
   posiciones.value[id] = {
@@ -124,6 +130,7 @@ function moverNodo(evento, id) {
 }
 
 async function soltarNodo(evento, id) {
+  if (esMovil()) return
   if (nodoActivo.value !== id) return
 
   nodoActivo.value = null
@@ -214,69 +221,30 @@ onBeforeUnmount(() => {
             </linearGradient>
           </defs>
 
-          <path
-            class="conexion"
-            :d="conexiones.sat || 'M500 300 Q380 180 280 115'"
-          />
-
-          <path
-            class="conexion"
-            :d="conexiones.imss || 'M500 300 Q620 180 720 115'"
-          />
-
-          <path
-            class="conexion"
-            :d="conexiones.cofepris || 'M500 300 Q760 300 850 365'"
-          />
-
-          <path
-            class="conexion"
-            :d="conexiones.sefin || 'M500 300 Q380 440 280 490'"
-          />
-
-          <path
-            class="conexion"
-            :d="conexiones.otros || 'M500 300 Q240 300 150 365'"
-          />
+          <path class="conexion" :d="conexiones.sat || 'M500 300 Q380 180 280 115'"/>
+          <path class="conexion" :d="conexiones.imss || 'M500 300 Q620 180 720 115'"/>
+          <path class="conexion" :d="conexiones.cofepris || 'M500 300 Q760 300 850 365'"/>
+          <path class="conexion" :d="conexiones.sefin || 'M500 300 Q380 440 280 490'"/>
+          <path class="conexion" :d="conexiones.otros || 'M500 300 Q240 300 150 365'"/>
 
           <circle class="pulso pulso-uno" r="5">
-            <animateMotion
-              dur="4s"
-              repeatCount="indefinite"
-              :path="conexiones.sat || 'M500 300 Q380 180 280 115'"
-            />
+            <animateMotion dur="4s" repeatCount="indefinite" :path="conexiones.sat || 'M500 300 Q380 180 280 115'"/>
           </circle>
 
           <circle class="pulso pulso-dos" r="5">
-            <animateMotion
-              dur="4.8s"
-              repeatCount="indefinite"
-              :path="conexiones.imss || 'M500 300 Q620 180 720 115'"
-            />
+            <animateMotion dur="4.8s" repeatCount="indefinite" :path="conexiones.imss || 'M500 300 Q620 180 720 115'"/>
           </circle>
 
           <circle class="pulso pulso-tres" r="5">
-            <animateMotion
-              dur="4.4s"
-              repeatCount="indefinite"
-              :path="conexiones.cofepris || 'M500 300 Q760 300 850 365'"
-            />
+            <animateMotion dur="4.4s" repeatCount="indefinite" :path="conexiones.cofepris || 'M500 300 Q760 300 850 365'"/>
           </circle>
 
           <circle class="pulso pulso-cuatro" r="5">
-            <animateMotion
-              dur="5s"
-              repeatCount="indefinite"
-              :path="conexiones.sefin || 'M500 300 Q380 440 280 490'"
-            />
+            <animateMotion dur="5s" repeatCount="indefinite" :path="conexiones.sefin || 'M500 300 Q380 440 280 490'"/>
           </circle>
 
           <circle class="pulso pulso-cinco" r="5">
-            <animateMotion
-              dur="4.6s"
-              repeatCount="indefinite"
-              :path="conexiones.otros || 'M500 300 Q240 300 150 365'"
-            />
+            <animateMotion dur="4.6s" repeatCount="indefinite" :path="conexiones.otros || 'M500 300 Q240 300 150 365'"/>
           </circle>
         </svg>
 
@@ -288,9 +256,7 @@ onBeforeUnmount(() => {
           <div class="centro-contenido">
             <span class="centro-monograma">B</span>
             <span class="centro-nombre">ASESORÍAS</span>
-            <span class="centro-descripcion">
-              Presenciales y en línea
-            </span>
+            <span class="centro-descripcion">Presenciales y en línea</span>
           </div>
 
           <span class="centro-punto"></span>
@@ -300,13 +266,8 @@ onBeforeUnmount(() => {
         <article
           :ref="(elemento) => asignarNodo(elemento, 'sat')"
           class="nodo nodo-sat"
-          :class="{
-            arrastrando: nodoActivo === 'sat',
-            regresando: nodoRegresando === 'sat'
-          }"
-          :style="{
-            transform: `translate(${posiciones.sat.x}px, ${posiciones.sat.y}px)`
-          }"
+          :class="{ arrastrando: nodoActivo === 'sat', regresando: nodoRegresando === 'sat' }"
+          :style="{ transform: `translate(${posiciones.sat.x}px, ${posiciones.sat.y}px)` }"
           @pointerdown="iniciarArrastre($event, 'sat')"
           @pointermove="moverNodo($event, 'sat')"
           @pointerup="soltarNodo($event, 'sat')"
@@ -314,20 +275,17 @@ onBeforeUnmount(() => {
           @transitionend="terminarRegreso($event, 'sat')"
         >
           <span class="nodo-numero">01</span>
-
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/>
               <path d="M14 3.5v5h5M8 13h8M8 16h6"/>
             </svg>
           </div>
-
           <div class="nodo-texto">
             <span class="nodo-categoria">ASESORÍA FISCAL</span>
             <h3>SAT</h3>
             <p>Obligaciones y consultas fiscales.</p>
           </div>
-
           <span class="nodo-indicador"></span>
         </article>
 
@@ -335,13 +293,8 @@ onBeforeUnmount(() => {
         <article
           :ref="(elemento) => asignarNodo(elemento, 'imss')"
           class="nodo nodo-imss"
-          :class="{
-            arrastrando: nodoActivo === 'imss',
-            regresando: nodoRegresando === 'imss'
-          }"
-          :style="{
-            transform: `translate(${posiciones.imss.x}px, ${posiciones.imss.y}px)`
-          }"
+          :class="{ arrastrando: nodoActivo === 'imss', regresando: nodoRegresando === 'imss' }"
+          :style="{ transform: `translate(${posiciones.imss.x}px, ${posiciones.imss.y}px)` }"
           @pointerdown="iniciarArrastre($event, 'imss')"
           @pointermove="moverNodo($event, 'imss')"
           @pointerup="soltarNodo($event, 'imss')"
@@ -349,20 +302,17 @@ onBeforeUnmount(() => {
           @transitionend="terminarRegreso($event, 'imss')"
         >
           <span class="nodo-numero">02</span>
-
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/>
               <path d="m8.5 12 2.2 2.2 4.8-5"/>
             </svg>
           </div>
-
           <div class="nodo-texto">
             <span class="nodo-categoria">SEGURIDAD SOCIAL</span>
             <h3>IMSS</h3>
             <p>Orientación en asuntos de seguridad social.</p>
           </div>
-
           <span class="nodo-indicador"></span>
         </article>
 
@@ -370,13 +320,8 @@ onBeforeUnmount(() => {
         <article
           :ref="(elemento) => asignarNodo(elemento, 'cofepris')"
           class="nodo nodo-cofepris"
-          :class="{
-            arrastrando: nodoActivo === 'cofepris',
-            regresando: nodoRegresando === 'cofepris'
-          }"
-          :style="{
-            transform: `translate(${posiciones.cofepris.x}px, ${posiciones.cofepris.y}px)`
-          }"
+          :class="{ arrastrando: nodoActivo === 'cofepris', regresando: nodoRegresando === 'cofepris' }"
+          :style="{ transform: `translate(${posiciones.cofepris.x}px, ${posiciones.cofepris.y}px)` }"
           @pointerdown="iniciarArrastre($event, 'cofepris')"
           @pointermove="moverNodo($event, 'cofepris')"
           @pointerup="soltarNodo($event, 'cofepris')"
@@ -384,20 +329,17 @@ onBeforeUnmount(() => {
           @transitionend="terminarRegreso($event, 'cofepris')"
         >
           <span class="nodo-numero">03</span>
-
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M5 4h14v16H5z"/>
               <path d="M8 8h8M8 12h8M8 16h5"/>
             </svg>
           </div>
-
           <div class="nodo-texto">
             <span class="nodo-categoria">GESTIÓN ADMINISTRATIVA</span>
             <h3>COFEPRIS</h3>
             <p>Orientación sobre gestiones y procedimientos.</p>
           </div>
-
           <span class="nodo-indicador"></span>
         </article>
 
@@ -405,13 +347,8 @@ onBeforeUnmount(() => {
         <article
           :ref="(elemento) => asignarNodo(elemento, 'sefin')"
           class="nodo nodo-sefin"
-          :class="{
-            arrastrando: nodoActivo === 'sefin',
-            regresando: nodoRegresando === 'sefin'
-          }"
-          :style="{
-            transform: `translate(${posiciones.sefin.x}px, ${posiciones.sefin.y}px)`
-          }"
+          :class="{ arrastrando: nodoActivo === 'sefin', regresando: nodoRegresando === 'sefin' }"
+          :style="{ transform: `translate(${posiciones.sefin.x}px, ${posiciones.sefin.y}px)` }"
           @pointerdown="iniciarArrastre($event, 'sefin')"
           @pointermove="moverNodo($event, 'sefin')"
           @pointerup="soltarNodo($event, 'sefin')"
@@ -419,20 +356,17 @@ onBeforeUnmount(() => {
           @transitionend="terminarRegreso($event, 'sefin')"
         >
           <span class="nodo-numero">04</span>
-
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M3 9h18L12 4 3 9Z"/>
               <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>
             </svg>
           </div>
-
           <div class="nodo-texto">
             <span class="nodo-categoria">OBLIGACIONES ESTATALES</span>
             <h3>SEFIN</h3>
             <p>Orientación sobre obligaciones estatales.</p>
           </div>
-
           <span class="nodo-indicador"></span>
         </article>
 
@@ -440,13 +374,8 @@ onBeforeUnmount(() => {
         <article
           :ref="(elemento) => asignarNodo(elemento, 'otros')"
           class="nodo nodo-otros"
-          :class="{
-            arrastrando: nodoActivo === 'otros',
-            regresando: nodoRegresando === 'otros'
-          }"
-          :style="{
-            transform: `translate(${posiciones.otros.x}px, ${posiciones.otros.y}px)`
-          }"
+          :class="{ arrastrando: nodoActivo === 'otros', regresando: nodoRegresando === 'otros' }"
+          :style="{ transform: `translate(${posiciones.otros.x}px, ${posiciones.otros.y}px)` }"
           @pointerdown="iniciarArrastre($event, 'otros')"
           @pointermove="moverNodo($event, 'otros')"
           @pointerup="soltarNodo($event, 'otros')"
@@ -454,20 +383,17 @@ onBeforeUnmount(() => {
           @transitionend="terminarRegreso($event, 'otros')"
         >
           <span class="nodo-numero">05</span>
-
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4 5h16v11H9l-5 4V5Z"/>
               <path d="M8 9h8M8 12.5h5"/>
             </svg>
           </div>
-
           <div class="nodo-texto">
             <span class="nodo-categoria">OTRAS CONSULTAS</span>
             <h3>Otros asuntos</h3>
             <p>AFORE, constancias, adeudos y consultas.</p>
           </div>
-
           <span class="nodo-indicador"></span>
         </article>
 
@@ -476,12 +402,10 @@ onBeforeUnmount(() => {
       <!-- CIERRE -->
       <footer class="pie-asesorias">
         <span class="pie-linea"></span>
-
         <p>
           Cada situación es diferente.
           <strong>Encuentra orientación para tu caso.</strong>
         </p>
-
         <span class="pie-linea"></span>
       </footer>
 
@@ -507,7 +431,6 @@ onBeforeUnmount(() => {
 }
 
 /* ENCABEZADO */
-
 .intro-asesorias {
   max-width: 700px;
   margin: 0 auto 35px;
@@ -557,7 +480,6 @@ onBeforeUnmount(() => {
 }
 
 /* UNIVERSO */
-
 .universo-asesorias {
   position: relative;
   width: 100%;
@@ -566,7 +488,6 @@ onBeforeUnmount(() => {
 }
 
 /* ÓRBITAS */
-
 .orbita {
   position: absolute;
   top: 50%;
@@ -612,7 +533,6 @@ onBeforeUnmount(() => {
 }
 
 /* DESTELLOS */
-
 .destello {
   position: absolute;
   width: 8px;
@@ -647,7 +567,6 @@ onBeforeUnmount(() => {
     transform: scale(.7);
     opacity: .45;
   }
-
   50% {
     transform: scale(1.4);
     opacity: 1;
@@ -687,14 +606,12 @@ onBeforeUnmount(() => {
   0%, 100% {
     transform: translateY(0) rotate(0);
   }
-
   50% {
     transform: translateY(-12px) rotate(8deg);
   }
 }
 
 /* LÍNEAS */
-
 .conexiones {
   position: absolute;
   inset: 0;
@@ -725,7 +642,6 @@ onBeforeUnmount(() => {
 }
 
 /* CENTRO */
-
 .centro-asesorias {
   position: absolute;
   top: 50%;
@@ -805,7 +721,6 @@ onBeforeUnmount(() => {
 }
 
 /* NODOS */
-
 .nodo {
   position: absolute;
   z-index: 4;
@@ -855,7 +770,6 @@ onBeforeUnmount(() => {
   0%, 100% {
     translate: 0 0;
   }
-
   50% {
     translate: 0 -8px;
   }
@@ -923,6 +837,7 @@ onBeforeUnmount(() => {
   line-height: 1.5;
 }
 
+/* INDICADOR */
 .nodo-indicador {
   position: absolute;
   right: 15px;
@@ -936,7 +851,6 @@ onBeforeUnmount(() => {
 }
 
 /* POSICIONES */
-
 .nodo-sat {
   top: 4%;
   left: 10%;
@@ -968,7 +882,6 @@ onBeforeUnmount(() => {
 }
 
 /* PIE */
-
 .pie-asesorias {
   display: flex;
   justify-content: center;
@@ -998,7 +911,6 @@ onBeforeUnmount(() => {
 }
 
 /* TABLET */
-
 @media (max-width: 950px) {
   .universo-asesorias {
     height: 650px;
@@ -1029,7 +941,6 @@ onBeforeUnmount(() => {
 }
 
 /* CELULAR */
-
 @media (max-width: 650px) {
   .asesorias {
     padding: 65px 20px 55px;
@@ -1083,21 +994,22 @@ onBeforeUnmount(() => {
     left: auto;
     width: min(100%, 340px);
     min-height: 82px;
-    animation: flotar-movil 4s ease-in-out infinite;
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    transform: none !important;
+    cursor: default;
+    touch-action: pan-y;
   }
 
-  .nodo:nth-of-type(odd) {
-    animation-delay: -1.5s;
-  }
-
-  @keyframes flotar-movil {
-    0%, 100% {
-      translate: 0 0;
-    }
-
-    50% {
-      translate: 0 -4px;
-    }
+  .nodo:hover,
+  .nodo.arrastrando,
+  .nodo.regresando {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    cursor: default;
   }
 
   .nodo-cofepris,
@@ -1122,7 +1034,6 @@ onBeforeUnmount(() => {
 }
 
 /* ELEMENTOS DECORATIVOS */
-
 .orbita,
 .centro-anillo {
   animation: none !important;
@@ -1138,7 +1049,6 @@ onBeforeUnmount(() => {
 }
 
 /* ACCESIBILIDAD */
-
 @media (prefers-reduced-motion: reduce) {
   .asesorias *,
   .asesorias *::before,
