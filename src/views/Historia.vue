@@ -1,4 +1,55 @@
 ﻿
+<script setup>
+import despacho1 from '../assets/images/despacho1.png'
+import despacho2 from '../assets/images/despacho2.png'
+import despacho3 from '../assets/images/despacho3.png'
+import despacho4 from '../assets/images/despacho4.png'
+import despacho5 from '../assets/images/despacho5.png'
+
+const etapas = [
+  {
+    anio: '2022',
+    etiqueta: 'LOS PRIMEROS PASOS',
+    titulo: 'El comienzo',
+    descripcion:
+      'Comienza una nueva etapa profesional con la apertura del despacho y el compromiso de ofrecer servicios contables.',
+    imagen: despacho1
+  },
+  {
+    anio: '2023',
+    etiqueta: 'APRENDIZAJE Y EXPERIENCIA',
+    titulo: 'Construyendo experiencia',
+    descripcion:
+      'Un año de aprendizaje, nuevos retos y experiencias que contribuyen al fortalecimiento del despacho.',
+    imagen: despacho2
+  },
+  {
+    anio: '2024',
+    etiqueta: 'NUEVAS OPORTUNIDADES',
+    titulo: 'Creciendo juntos',
+    descripcion:
+      'Nuevas oportunidades y experiencias forman parte del crecimiento y desarrollo de este proyecto.',
+    imagen: despacho3
+  },
+  {
+    anio: '2025',
+    etiqueta: 'TRABAJO Y CONSTANCIA',
+    titulo: 'Consolidando el camino',
+    descripcion:
+      'El trabajo constante y la confianza de los clientes continúan impulsando esta trayectoria.',
+    imagen: despacho4
+  },
+  {
+    anio: '2026',
+    etiqueta: 'CINCO AÑOS DE HISTORIA',
+    titulo: 'Una historia que continúa',
+    descripcion:
+      'Cinco años de esfuerzo, aprendizaje y evolución que representan una etapa importante en la historia del despacho.',
+    imagen: despacho5
+  }
+]
+</script>
+
 <template>
   <section id="historia" class="seccion-historia">
     <div class="historia-contenedor">
@@ -55,27 +106,25 @@
 
             <!-- FOTOGRAFÍA -->
             <div class="etapa-visual">
+
               <div class="etapa-fotografia">
-                <div
-                  class="fotografia-fondo"
-                  :class="etapa.estilo"
-                  :style="etapa.imagen
-                    ? { backgroundImage: `url(${etapa.imagen})` }
-                    : {}"
-                >
-                  <span v-if="!etapa.imagen" class="fotografia-placeholder">
-                    FOTOGRAFÍA {{ etapa.anio }}
-                  </span>
-                </div>
+                <img
+                  :src="etapa.imagen"
+                  :alt="`Fotografía del despacho correspondiente a ${etapa.anio}`"
+                  class="fotografia-imagen"
+                  loading="lazy"
+                />
               </div>
 
               <span class="fotografia-marco"></span>
+
               <span class="fotografia-numero">
                 {{ String(index + 1).padStart(2, '0') }}
               </span>
+
             </div>
 
-            <!-- TEXTO -->
+            <!-- INFORMACIÓN -->
             <div class="etapa-informacion">
 
               <div class="etapa-indicador">
@@ -112,56 +161,6 @@
     </div>
   </section>
 </template>
-
-<script setup>
-const etapas = [
-  {
-    anio: '2022',
-    etiqueta: 'LOS PRIMEROS PASOS',
-    titulo: 'El comienzo',
-    descripcion:
-      'Comienza una nueva etapa profesional con la apertura del despacho y el compromiso de ofrecer servicios contables.',
-    imagen: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85',
-    estilo: 'fondo-inicio'
-  },
-  {
-    anio: '2023',
-    etiqueta: 'APRENDIZAJE Y EXPERIENCIA',
-    titulo: 'Construyendo experiencia',
-    descripcion:
-      'Un año de aprendizaje, nuevos retos y experiencias que contribuyen al fortalecimiento del despacho.',
-    imagen: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85',
-    estilo: 'fondo-experiencia'
-  },
-  {
-    anio: '2024',
-    etiqueta: 'NUEVAS OPORTUNIDADES',
-    titulo: 'Creciendo juntos',
-    descripcion:
-      'Nuevas oportunidades y experiencias forman parte del crecimiento y desarrollo de este proyecto.',
-    imagen: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85',
-    estilo: 'fondo-crecimiento'
-  },
-  {
-    anio: '2025',
-    etiqueta: 'TRABAJO Y CONSTANCIA',
-    titulo: 'Consolidando el camino',
-    descripcion:
-      'El trabajo constante y la confianza de los clientes continúan impulsando esta trayectoria.',
-    imagen: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85',
-    estilo: 'fondo-consolidacion'
-  },
-  {
-    anio: '2026',
-    etiqueta: 'CINCO AÑOS DE HISTORIA',
-    titulo: 'Una historia que continúa',
-    descripcion:
-      'Cinco años de esfuerzo, aprendizaje y evolución que representan una etapa importante en la historia del despacho.',
-    imagen: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85',
-    estilo: 'fondo-actualidad'
-  }
-]
-</script>
 
 <style scoped>
 /* ========================================
@@ -333,8 +332,6 @@ const etapas = [
   gap: 75px;
 }
 
-/* Cada etapa ocupa una fila visual */
-
 .etapa {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -366,69 +363,52 @@ const etapas = [
   isolation: isolate;
 }
 
+/* Contenedor de la fotografía */
+
 .etapa-fotografia {
   position: absolute;
-  inset: 0 22px 18px 0;
-  overflow: hidden;
-  background: #F1E8E8;
+  inset: 0 18% 18px 18%;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #FFFFFF;
 }
 
-.fotografia-fondo {
-  position: absolute;
-  inset: 0;
-  background-position: center;
-  background-size: cover;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Imagen completa con efecto de zoom */
+
+.fotografia-imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.5s ease;
 }
 
-.etapa-visual:hover .fotografia-fondo {
-  transform: scale(1.035);
+/* Zoom al pasar el cursor */
+
+.etapa-visual:hover .fotografia-imagen {
+  transform: scale(1.08);
 }
 
-.fondo-inicio {
-  background: linear-gradient(135deg, #7B0018, #C83242);
-}
-
-.fondo-experiencia {
-  background: linear-gradient(135deg, #D7A0A0, #8F2635);
-}
-
-.fondo-crecimiento {
-  background: linear-gradient(135deg, #6E1725, #B94C59);
-}
-
-.fondo-consolidacion {
-  background: linear-gradient(135deg, #B56C70, #6F1523);
-}
-
-.fondo-actualidad {
-  background: linear-gradient(135deg, #8F001B, #3B2025);
-}
-
-.fotografia-placeholder {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  white-space: nowrap;
-  transform: translate(-50%, -50%);
-}
+/* Marco decorativo */
 
 .fotografia-marco {
   position: absolute;
   z-index: 0;
-  inset: 17px 0 0 18px;
+  inset: 17px 18% 0 18%;
   border: 2px solid #BF0000;
+  pointer-events: none;
 }
+
+/* Número de fotografía */
 
 .fotografia-numero {
   position: absolute;
   z-index: 2;
-  right: 5px;
+  right: 18%;
   bottom: 0;
   color: #BF0000;
   font-family: 'Cormorant Garamond', serif;
@@ -436,7 +416,7 @@ const etapas = [
   font-weight: 600;
 }
 
-/* Variación de tamaños para evitar una cuadrícula repetitiva */
+/* Variación de tamaños */
 
 .etapa-1 .etapa-visual {
   height: 310px;
@@ -458,19 +438,21 @@ const etapas = [
   height: 300px;
 }
 
-/* Invertir el desplazamiento del marco */
+/* ========================================
+   ETAPAS INVERTIDAS
+======================================== */
 
 .etapa-invertida .etapa-fotografia {
-  inset: 0 0 18px 22px;
+  inset: 0 18% 18px 18%;
 }
 
 .etapa-invertida .fotografia-marco {
-  inset: 17px 18px 0 0;
+  inset: 17px 18% 0 18%;
 }
 
 .etapa-invertida .fotografia-numero {
-  right: auto;
-  left: 5px;
+  right: 18%;
+  left: auto;
 }
 
 /* ========================================
@@ -552,27 +534,22 @@ const etapas = [
    DIFERENCIAS ENTRE ETAPAS
 ======================================== */
 
-/* Primera etapa: imagen protagonista */
 .etapa-1 {
   padding-right: 35px;
 }
 
-/* Segunda etapa: composición más compacta */
 .etapa-2 {
   padding-left: 45px;
 }
 
-/* Tercera etapa */
 .etapa-3 {
   padding-right: 20px;
 }
 
-/* Cuarta etapa */
 .etapa-4 {
   padding-left: 55px;
 }
 
-/* Quinta etapa: cierre visual */
 .etapa-5 {
   padding-right: 30px;
 }
@@ -738,6 +715,33 @@ const etapas = [
     height: 215px;
   }
 
+  /* Marco compacto para móvil */
+
+  .etapa-fotografia {
+    inset: 0 10% 18px 10%;
+  }
+
+  .fotografia-marco {
+    inset: 17px 10% 0 10%;
+  }
+
+  .fotografia-numero {
+    right: 10%;
+  }
+
+  .etapa-invertida .etapa-fotografia {
+    inset: 0 10% 18px 10%;
+  }
+
+  .etapa-invertida .fotografia-marco {
+    inset: 17px 10% 0 10%;
+  }
+
+  .etapa-invertida .fotografia-numero {
+    right: 10%;
+    left: auto;
+  }
+
   .etapa:nth-child(even) .etapa-visual {
     align-self: flex-end;
   }
@@ -784,7 +788,7 @@ const etapas = [
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .fotografia-fondo {
+  .fotografia-imagen {
     transition: none;
   }
 }
