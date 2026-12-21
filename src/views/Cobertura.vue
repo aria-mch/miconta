@@ -227,6 +227,14 @@ onMounted(async () => {
         ease: 'power2.out'
       })
 
+      gsap.from('.nota-estadisticas', {
+        opacity: 0,
+        y: 20,
+        duration: 0.7,
+        delay: 0.45,
+        ease: 'power2.out'
+      })
+
       gsap.from('.contenedor-mapa', {
         opacity: 0,
         y: 35,
@@ -421,7 +429,10 @@ onUnmounted(() => {
 
             <span class="detalle-directorio">
               <small>{{ ubicacionesFiltradas.length }} ubicaciones</small>
-              <span class="flecha-directorio" :class="{ abierto: directorioAbierto }">⌄</span>
+              <span
+                class="flecha-directorio"
+                :class="{ abierto: directorioAbierto }"
+              >⌄</span>
             </span>
 
           </button>
@@ -515,7 +526,7 @@ onUnmounted(() => {
   margin-bottom: 20px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 4px;
 }
@@ -539,7 +550,7 @@ onUnmounted(() => {
   margin: 25px auto 0;
   color: #666;
   font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.9;
 }
 
@@ -549,10 +560,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 55px;
-  max-width: 900px;
+  gap: 45px;
+  max-width: 1050px;
   margin: 0 auto 55px;
-  padding: 25px 35px;
+  padding: 32px 35px;
   border-top: 1px solid #E8DADA;
   border-bottom: 1px solid #E8DADA;
 }
@@ -560,13 +571,13 @@ onUnmounted(() => {
 .estadistica-cobertura {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 20px;
 }
 
 .numero-estadistica {
   color: #BF0000;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 57px;
+  font-size: 76px;
   font-weight: 600;
   line-height: 1;
 }
@@ -578,31 +589,32 @@ onUnmounted(() => {
 .texto-estadistica {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .texto-estadistica div {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .texto-estadistica strong {
   font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .texto-estadistica small {
   color: #777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .indicador-activo,
 .indicador-anterior {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
   flex-shrink: 0;
   border-radius: 50%;
 }
@@ -617,28 +629,28 @@ onUnmounted(() => {
 
 .separador-estadisticas {
   width: 1px;
-  height: 45px;
+  height: 60px;
   background: #E8DADA;
 }
 
 .nota-estadisticas {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-left: 10px;
+  gap: 5px;
+  padding-left: 5px;
 }
 
 .nota-estadisticas strong {
   color: #252525;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
+  font-size: 48px;
   line-height: 1;
 }
 
 .nota-estadisticas span {
   color: #777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 /* CONTENEDOR DEL MAPA */
@@ -663,7 +675,7 @@ onUnmounted(() => {
 .etiqueta-mapa {
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -671,7 +683,7 @@ onUnmounted(() => {
 .cabecera-mapa h3 {
   margin: 7px 0 0;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 31px;
+  font-size: 36px;
   font-weight: 600;
 }
 
@@ -681,7 +693,7 @@ onUnmounted(() => {
   gap: 8px;
   color: #777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .estado-mapa span {
@@ -706,13 +718,13 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 11px 15px;
   color: #666;
   background: #FAF7F7;
   border: 1px solid transparent;
   border-radius: 4px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
   transition: all .25s ease;
 }
@@ -743,12 +755,12 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
   background: rgba(191, 0, 0, .08);
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .punto-filtro {
@@ -815,7 +827,7 @@ onUnmounted(() => {
   margin: 0;
   color: #777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
@@ -841,7 +853,7 @@ onUnmounted(() => {
 .titulo-directorio > span {
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -849,7 +861,7 @@ onUnmounted(() => {
 .titulo-directorio strong {
   color: #252525;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 600;
 }
 
@@ -862,7 +874,7 @@ onUnmounted(() => {
 .detalle-directorio small {
   color: #888;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .flecha-directorio {
@@ -927,8 +939,8 @@ onUnmounted(() => {
 }
 
 .punto-localidad {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   border-radius: 50%;
 }
@@ -945,7 +957,7 @@ onUnmounted(() => {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -953,7 +965,7 @@ onUnmounted(() => {
   overflow: hidden;
   color: #333;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -962,7 +974,7 @@ onUnmounted(() => {
   overflow: hidden;
   color: #888;
   font-family: 'Montserrat', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -981,7 +993,7 @@ onUnmounted(() => {
 
 .flecha-localidad {
   color: #BF0000;
-  font-size: 13px;
+  font-size: 15px;
   opacity: 0;
   transition: opacity .2s ease;
 }
@@ -1009,7 +1021,7 @@ onUnmounted(() => {
 .cierre-cobertura p {
   color: #777;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
+  font-size: 25px;
   text-align: center;
 }
 
@@ -1024,11 +1036,28 @@ onUnmounted(() => {
   background: #D9BDBD;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .estadisticas-cobertura {
     gap: 25px;
+    padding: 25px 15px;
+  }
+
+  .numero-estadistica {
+    font-size: 60px;
+  }
+
+  .texto-estadistica strong {
+    font-size: 13px;
+  }
+
+  .texto-estadistica small {
+    font-size: 12px;
+  }
+
+  .nota-estadisticas strong {
+    font-size: 40px;
   }
 
   .pie-mapa {
@@ -1041,6 +1070,8 @@ onUnmounted(() => {
   }
 }
 
+/* CELULAR */
+
 @media (max-width: 600px) {
   .seccion-cobertura {
     padding: 80px 5%;
@@ -1050,8 +1081,17 @@ onUnmounted(() => {
     margin-bottom: 45px;
   }
 
+  .sobrelinea-cobertura {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
   .intro-cobertura h2 {
     font-size: 46px;
+  }
+
+  .intro-cobertura p {
+    font-size: 14px;
   }
 
   .estadisticas-cobertura {
@@ -1095,6 +1135,10 @@ onUnmounted(() => {
     padding: 22px 17px 17px;
   }
 
+  .etiqueta-mapa {
+    font-size: 9px;
+  }
+
   .cabecera-mapa h3 {
     font-size: 26px;
   }
@@ -1126,8 +1170,32 @@ onUnmounted(() => {
     padding: 23px 15px;
   }
 
+  .instruccion-mapa p {
+    font-size: 12px;
+  }
+
+  .titulo-directorio strong {
+    font-size: 25px;
+  }
+
+  .titulo-directorio > span {
+    font-size: 9px;
+  }
+
+  .detalle-directorio small {
+    font-size: 10px;
+  }
+
   .lista-localidades {
     grid-template-columns: 1fr;
+  }
+
+  .nombre-localidad strong {
+    font-size: 11px;
+  }
+
+  .nombre-localidad small {
+    font-size: 9px;
   }
 
   .cierre-cobertura {
@@ -1190,7 +1258,7 @@ onUnmounted(() => {
 
 .popup-etiqueta {
   color: #BF0000;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -1205,7 +1273,7 @@ onUnmounted(() => {
   margin-top: 3px;
   padding: 6px 9px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -1221,12 +1289,12 @@ onUnmounted(() => {
 
 .popup-ubicacion strong {
   color: #252525;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .popup-ubicacion > span:nth-of-type(2) {
   color: #777;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .leaflet-popup-content {

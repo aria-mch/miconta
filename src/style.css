@@ -21,6 +21,7 @@
 
 :root {
   font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 17px;
 
   --fuente-principal: 'Montserrat', Arial, sans-serif;
   --fuente-marca: 'Cormorant Garamond', Georgia, serif;
@@ -71,6 +72,7 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--fuente-principal);
+  font-size: 1rem;
   color: var(--color-texto);
   background: var(--color-fondo);
 }
@@ -128,8 +130,9 @@ select {
 
 .sitio-web h2 {
   margin: 0;
-  font-size: 30px;
+  font-size: 38px;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 /* ========================================
@@ -137,8 +140,9 @@ select {
 ======================================== */
 
 .sitio-web p {
+  font-size: 1rem;
   color: var(--color-texto-secundario);
-  line-height: 1.7;
+  line-height: 1.75;
   overflow-wrap: break-word;
 }
 
@@ -169,6 +173,10 @@ select {
 ======================================== */
 
 @media (min-width: 600px) and (max-width: 1100px) {
+  :root {
+    font-size: 16px;
+  }
+
   html {
     scroll-padding-top: 185px;
   }
@@ -186,7 +194,7 @@ select {
   }
 
   .sitio-web h2 {
-    font-size: 28px;
+    font-size: 32px;
   }
 }
 
@@ -195,6 +203,10 @@ select {
 ======================================== */
 
 @media (max-width: 599px) {
+  :root {
+    font-size: 15px;
+  }
+
   html {
     width: 100%;
     scroll-padding-top: var(--alto-indice-movil);
@@ -232,7 +244,6 @@ select {
     font-size: 26px;
   }
 
-  /* Evita que imágenes amplíen el documento */
   .sitio-web img,
   .sitio-web video,
   .sitio-web iframe {
@@ -243,7 +254,6 @@ select {
     height: auto;
   }
 
-  /* Permite que textos largos se ajusten */
   .sitio-web p,
   .sitio-web h1,
   .sitio-web h2,
