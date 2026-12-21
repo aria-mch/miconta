@@ -123,7 +123,11 @@ function navegarSiguiente() {
 }
 
 onMounted(() => {
-  reiniciarIntervalo()
+  indiceActual.value = 0
+
+  intervalo = setInterval(() => {
+    avanzarServicio()
+  }, 5000)
 })
 
 onUnmounted(() => {
