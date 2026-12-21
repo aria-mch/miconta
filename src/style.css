@@ -115,6 +115,17 @@ select {
 }
 
 /* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+.sitio-web > .pie-pagina {
+  display: block;
+  width: calc(100% - var(--ancho-indice));
+  margin-left: var(--ancho-indice);
+  box-sizing: border-box;
+}
+
+/* ========================================
    ENCABEZADOS
 ======================================== */
 
@@ -187,6 +198,11 @@ select {
     padding-top: 185px;
   }
 
+  .sitio-web > .pie-pagina {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .sitio-web main section {
     min-height: 75vh;
     padding: 55px 6%;
@@ -229,6 +245,12 @@ select {
     min-width: 0;
     margin-left: 0;
     padding-top: var(--alto-indice-movil);
+  }
+
+  .sitio-web > .pie-pagina {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
   }
 
   .sitio-web main section {

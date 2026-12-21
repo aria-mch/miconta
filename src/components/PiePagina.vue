@@ -1,15 +1,16 @@
 ﻿
 <template>
   <footer class="pie-pagina">
-
     <div class="pie-contenido">
 
       <!-- LOGOTIPO -->
-      <img
-        src="/logo-sitio2.png"
-        alt="Mi Conta Brenda"
-        class="pie-logo"
-      />
+      <div class="pie-logo-contenedor">
+        <img
+          src="/logo-sitio2.png"
+          alt="Mi Conta Brenda"
+          class="pie-logo"
+        />
+      </div>
 
       <!-- REDES SOCIALES -->
       <div class="pie-redes">
@@ -61,16 +62,21 @@
       </div>
 
     </div>
-
   </footer>
 </template>
 
 <style scoped>
+/* PIE DE PÁGINA */
+
 .pie-pagina {
+  display: block;
   width: 100%;
   max-width: 100%;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
   overflow: hidden;
+
   background: #BF0000;
   color: #fff;
   font-family: 'Montserrat', sans-serif;
@@ -79,26 +85,47 @@
 /* CONTENIDO */
 
 .pie-contenido {
-  width: 100%;
-  max-width: 1200px;
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 18px 20px 12px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 18px 20px 12px;
+  box-sizing: border-box;
+
+  text-align: center;
   gap: 10px;
 }
 
 /* LOGOTIPO */
 
+.pie-logo-contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 .pie-logo {
   display: block;
+
   width: 190px;
   height: 190px;
   max-width: 65vw;
+
+  margin: 0;
+  padding: 0;
+
   object-fit: contain;
+  object-position: center;
+  flex-shrink: 0;
 }
 
 /* REDES SOCIALES */
@@ -107,18 +134,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 100%;
+  margin: 0;
   gap: 16px;
 }
 
 .red-social {
-  width: 39px;
-  height: 39px;
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 39px;
+  height: 39px;
+  box-sizing: border-box;
+
   border: 1px solid rgba(255,255,255,.55);
   border-radius: 50%;
+
   color: #fff;
+  text-decoration: none;
+
   transition:
     background .3s ease,
     color .3s ease,
@@ -143,13 +179,16 @@
   transform: translateY(-3px);
 }
 
-/* DERECHOS */
+/* DERECHOS RESERVADOS */
 
 .pie-copyright {
   width: 100%;
+  margin: 0;
+  padding: 12px 0 0;
   box-sizing: border-box;
-  padding-top: 12px;
+
   border-top: 1px solid rgba(255,255,255,.22);
+
   text-align: center;
   font-size: 11px;
   line-height: 1.6;
