@@ -1,6 +1,7 @@
 ﻿
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import logoSitio from '../assets/images/logo-sitioB.png'
 
 const conceptos = [
   'Claridad para tus decisiones.',
@@ -85,9 +86,14 @@ onUnmounted(() => {
         <div class="grafico-orbita orbita-media"></div>
         <div class="grafico-orbita orbita-interna"></div>
 
-        <div class="grafico-monograma">B</div>
+        <!-- LOGOTIPO EN LUGAR DE LA B -->
+        <img
+          :src="logoSitio"
+          alt=""
+          class="grafico-logo"
+        />
 
-        <!-- RAYO DE IDENTIDAD -->
+        <!-- RAYO DE IDENTIDAD: CONSERVADO -->
         <div class="grafico-rayo">
           <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -110,8 +116,6 @@ onUnmounted(() => {
       </div>
 
     </div>
-
-
 
   </section>
 </template>
@@ -204,8 +208,6 @@ onUnmounted(() => {
   pointer-events: none;
 }
 
-/* CINTA SUPERIOR */
-
 .cinta-superior {
   width: 115%;
   height: 30%;
@@ -226,8 +228,6 @@ onUnmounted(() => {
   border-bottom: 1px solid rgba(255,170,170,.17);
 }
 
-/* CINTA INFERIOR */
-
 .cinta-inferior {
   width: 120%;
   height: 25%;
@@ -247,8 +247,6 @@ onUnmounted(() => {
 
   border-top: 1px solid rgba(255,170,170,.18);
 }
-
-/* BRILLO SUTIL EN LAS CINTAS */
 
 .cinta-superior::after,
 .cinta-inferior::after {
@@ -464,18 +462,16 @@ onUnmounted(() => {
   animation: orbita-brillo 4s ease-in-out infinite;
 }
 
-/* MONOGRAMA */
+/* LOGOTIPO: REEMPLAZA ÚNICAMENTE LA B */
 
-.grafico-monograma {
+.grafico-logo {
   position: relative;
   z-index: 1;
 
-  color: rgba(255,255,255,.95);
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 260px;
-  font-weight: 400;
-  line-height: 1;
+  display: block;
+  width: 220px;
+  height: 260px;
+  object-fit: contain;
 
   animation: monograma-luminoso 5s ease-in-out infinite;
 }
@@ -717,15 +713,14 @@ onUnmounted(() => {
 @keyframes monograma-luminoso {
   0%, 100% {
     transform: translateY(0) scale(1);
-    text-shadow: 0 0 20px rgba(255,255,255,.12);
+    filter: drop-shadow(0 0 8px rgba(255,255,255,.12));
   }
 
   50% {
     transform: translateY(-12px) scale(1.04);
-    text-shadow:
-      0 0 20px rgba(255,255,255,.3),
-      0 0 55px rgba(255,255,255,.35),
-      0 0 90px rgba(255,255,255,.15);
+    filter:
+      drop-shadow(0 0 20px rgba(255,255,255,.3))
+      drop-shadow(0 0 45px rgba(255,255,255,.2));
   }
 }
 
@@ -771,8 +766,9 @@ onUnmounted(() => {
     gap: 10px;
   }
 
-  .grafico-monograma {
-    font-size: 210px;
+  .grafico-logo {
+    width: 190px;
+    height: 220px;
   }
 
   .grafico-rayo {
@@ -876,8 +872,9 @@ onUnmounted(() => {
     height: 135px;
   }
 
-  .grafico-monograma {
-    font-size: 155px;
+  .grafico-logo {
+    width: 145px;
+    height: 170px;
   }
 
   .grafico-rayo {
@@ -976,6 +973,11 @@ onUnmounted(() => {
 
   .presentacion-grafico {
     min-height: 210px;
+  }
+
+  .grafico-logo {
+    width: 130px;
+    height: 150px;
   }
 
   .grafico-rayo {
