@@ -7,18 +7,16 @@ const centroRef = ref(null)
 
 const nodosRefs = {}
 
-const idsNodos = ['sat', 'imss', 'cofepris', 'sefin', 'otros']
+const idsNodos = ['personalizada', 'grupales', 'institucionales', 'actualizacion']
 
 const posiciones = ref({
-  sat: { x: 0, y: 0 },
-  imss: { x: 0, y: 0 },
-  cofepris: { x: 0, y: 0 },
-  sefin: { x: 0, y: 0 },
-  otros: { x: 0, y: 0 }
+  personalizada: { x: 0, y: 0 },
+  grupales: { x: 0, y: 0 },
+  institucionales: { x: 0, y: 0 },
+  actualizacion: { x: 0, y: 0 }
 })
 
 const conexiones = ref({})
-
 const nodoActivo = ref(null)
 const nodoRegresando = ref(null)
 
@@ -26,15 +24,12 @@ let inicioX = 0
 let inicioY = 0
 let animacionConexion = null
 
-// Detectar dispositivos móviles
 function esMovil() {
   return window.matchMedia('(max-width: 650px)').matches
 }
 
 function asignarNodo(elemento, id) {
-  if (elemento) {
-    nodosRefs[id] = elemento
-  }
+  if (elemento) nodosRefs[id] = elemento
 }
 
 function actualizarConexiones() {
@@ -87,9 +82,7 @@ function actualizarConexiones() {
 }
 
 function programarActualizacion() {
-  if (animacionConexion) {
-    cancelAnimationFrame(animacionConexion)
-  }
+  if (animacionConexion) cancelAnimationFrame(animacionConexion)
 
   animacionConexion = requestAnimationFrame(() => {
     actualizarConexiones()
@@ -98,9 +91,7 @@ function programarActualizacion() {
 }
 
 async function iniciarArrastre(evento, id) {
-  // No permitir arrastrar en dispositivos móviles
   if (esMovil()) return
-
   if (evento.button !== undefined && evento.button !== 0) return
 
   evento.preventDefault()
@@ -118,8 +109,7 @@ async function iniciarArrastre(evento, id) {
 }
 
 function moverNodo(evento, id) {
-  if (esMovil()) return
-  if (nodoActivo.value !== id) return
+  if (esMovil() || nodoActivo.value !== id) return
 
   posiciones.value[id] = {
     x: evento.clientX - inicioX,
@@ -130,12 +120,10 @@ function moverNodo(evento, id) {
 }
 
 async function soltarNodo(evento, id) {
-  if (esMovil()) return
-  if (nodoActivo.value !== id) return
+  if (esMovil() || nodoActivo.value !== id) return
 
   nodoActivo.value = null
   nodoRegresando.value = id
-
   posiciones.value[id] = { x: 0, y: 0 }
 
   await nextTick()
@@ -152,9 +140,7 @@ function terminarRegreso(evento, id) {
 
 onMounted(async () => {
   await nextTick()
-
   actualizarConexiones()
-
   window.addEventListener('resize', programarActualizacion)
 })
 
@@ -171,7 +157,6 @@ onBeforeUnmount(() => {
   <section class="asesorias">
     <div class="contenido-asesorias">
 
-      <!-- ENCABEZADO -->
       <header class="intro-asesorias">
         <span class="sobrelinea">
           <i></i>
@@ -190,10 +175,8 @@ onBeforeUnmount(() => {
         </p>
       </header>
 
-      <!-- MAPA DE ASESORÍAS -->
       <div ref="universoRef" class="universo-asesorias">
 
-        <!-- DECORACIÓN -->
         <div class="orbita orbita-externa"></div>
         <div class="orbita orbita-media"></div>
         <div class="orbita orbita-interna"></div>
@@ -206,7 +189,6 @@ onBeforeUnmount(() => {
         <span class="decoracion decoracion-b">+</span>
         <span class="decoracion decoracion-c">✳</span>
 
-        <!-- CONEXIONES -->
         <svg
           class="conexiones"
           viewBox="0 0 1000 600"
@@ -221,34 +203,28 @@ onBeforeUnmount(() => {
             </linearGradient>
           </defs>
 
-          <path class="conexion" :d="conexiones.sat || 'M500 300 Q380 180 280 115'"/>
-          <path class="conexion" :d="conexiones.imss || 'M500 300 Q620 180 720 115'"/>
-          <path class="conexion" :d="conexiones.cofepris || 'M500 300 Q760 300 850 365'"/>
-          <path class="conexion" :d="conexiones.sefin || 'M500 300 Q380 440 280 490'"/>
-          <path class="conexion" :d="conexiones.otros || 'M500 300 Q240 300 150 365'"/>
+          <path class="conexion" :d="conexiones.personalizada || 'M500 300 Q380 180 280 115'"/>
+          <path class="conexion" :d="conexiones.grupales || 'M500 300 Q620 180 720 115'"/>
+          <path class="conexion" :d="conexiones.institucionales || 'M500 300 Q760 420 720 490'"/>
+          <path class="conexion" :d="conexiones.actualizacion || 'M500 300 Q240 420 280 490'"/>
 
           <circle class="pulso pulso-uno" r="5">
-            <animateMotion dur="4s" repeatCount="indefinite" :path="conexiones.sat || 'M500 300 Q380 180 280 115'"/>
+            <animateMotion dur="4s" repeatCount="indefinite" :path="conexiones.personalizada || 'M500 300 Q380 180 280 115'"/>
           </circle>
 
           <circle class="pulso pulso-dos" r="5">
-            <animateMotion dur="4.8s" repeatCount="indefinite" :path="conexiones.imss || 'M500 300 Q620 180 720 115'"/>
+            <animateMotion dur="4.8s" repeatCount="indefinite" :path="conexiones.grupales || 'M500 300 Q620 180 720 115'"/>
           </circle>
 
           <circle class="pulso pulso-tres" r="5">
-            <animateMotion dur="4.4s" repeatCount="indefinite" :path="conexiones.cofepris || 'M500 300 Q760 300 850 365'"/>
+            <animateMotion dur="4.4s" repeatCount="indefinite" :path="conexiones.institucionales || 'M500 300 Q760 420 720 490'"/>
           </circle>
 
           <circle class="pulso pulso-cuatro" r="5">
-            <animateMotion dur="5s" repeatCount="indefinite" :path="conexiones.sefin || 'M500 300 Q380 440 280 490'"/>
-          </circle>
-
-          <circle class="pulso pulso-cinco" r="5">
-            <animateMotion dur="4.6s" repeatCount="indefinite" :path="conexiones.otros || 'M500 300 Q240 300 150 365'"/>
+            <animateMotion dur="5s" repeatCount="indefinite" :path="conexiones.actualizacion || 'M500 300 Q240 420 280 490'"/>
           </circle>
         </svg>
 
-        <!-- CENTRO -->
         <div ref="centroRef" class="centro-asesorias">
           <div class="centro-anillo"></div>
           <div class="centro-anillo centro-anillo-dos"></div>
@@ -262,144 +238,116 @@ onBeforeUnmount(() => {
           <span class="centro-punto"></span>
         </div>
 
-        <!-- SAT -->
         <article
-          :ref="(elemento) => asignarNodo(elemento, 'sat')"
-          class="nodo nodo-sat"
-          :class="{ arrastrando: nodoActivo === 'sat', regresando: nodoRegresando === 'sat' }"
-          :style="{ transform: `translate(${posiciones.sat.x}px, ${posiciones.sat.y}px)` }"
-          @pointerdown="iniciarArrastre($event, 'sat')"
-          @pointermove="moverNodo($event, 'sat')"
-          @pointerup="soltarNodo($event, 'sat')"
-          @pointercancel="soltarNodo($event, 'sat')"
-          @transitionend="terminarRegreso($event, 'sat')"
+          :ref="(elemento) => asignarNodo(elemento, 'personalizada')"
+          class="nodo nodo-personalizada"
+          :class="{ arrastrando: nodoActivo === 'personalizada', regresando: nodoRegresando === 'personalizada' }"
+          :style="{ transform: `translate(${posiciones.personalizada.x}px, ${posiciones.personalizada.y}px)` }"
+          @pointerdown="iniciarArrastre($event, 'personalizada')"
+          @pointermove="moverNodo($event, 'personalizada')"
+          @pointerup="soltarNodo($event, 'personalizada')"
+          @pointercancel="soltarNodo($event, 'personalizada')"
+          @transitionend="terminarRegreso($event, 'personalizada')"
         >
           <span class="nodo-numero">01</span>
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M6 3.5h8l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/>
-              <path d="M14 3.5v5h5M8 13h8M8 16h6"/>
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M5 20c.5-3.5 2.8-5.5 7-5.5s6.5 2 7 5.5"/>
+              <path d="M18 5v5M15.5 7.5h5"/>
             </svg>
           </div>
           <div class="nodo-texto">
-            <span class="nodo-categoria">ASESORÍA FISCAL</span>
-            <h3>SAT</h3>
-            <p>Obligaciones y consultas fiscales.</p>
+            <span class="nodo-categoria">ATENCIÓN INDIVIDUAL</span>
+            <h3>Asesoría personalizada 1:1</h3>
+            <p>Orientación individual de acuerdo con cada necesidad.</p>
           </div>
           <span class="nodo-indicador"></span>
         </article>
 
-        <!-- IMSS -->
         <article
-          :ref="(elemento) => asignarNodo(elemento, 'imss')"
-          class="nodo nodo-imss"
-          :class="{ arrastrando: nodoActivo === 'imss', regresando: nodoRegresando === 'imss' }"
-          :style="{ transform: `translate(${posiciones.imss.x}px, ${posiciones.imss.y}px)` }"
-          @pointerdown="iniciarArrastre($event, 'imss')"
-          @pointermove="moverNodo($event, 'imss')"
-          @pointerup="soltarNodo($event, 'imss')"
-          @pointercancel="soltarNodo($event, 'imss')"
-          @transitionend="terminarRegreso($event, 'imss')"
+          :ref="(elemento) => asignarNodo(elemento, 'grupales')"
+          class="nodo nodo-grupales"
+          :class="{ arrastrando: nodoActivo === 'grupales', regresando: nodoRegresando === 'grupales' }"
+          :style="{ transform: `translate(${posiciones.grupales.x}px, ${posiciones.grupales.y}px)` }"
+          @pointerdown="iniciarArrastre($event, 'grupales')"
+          @pointermove="moverNodo($event, 'grupales')"
+          @pointerup="soltarNodo($event, 'grupales')"
+          @pointercancel="soltarNodo($event, 'grupales')"
+          @transitionend="terminarRegreso($event, 'grupales')"
         >
           <span class="nodo-numero">02</span>
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/>
-              <path d="m8.5 12 2.2 2.2 4.8-5"/>
+              <circle cx="9" cy="8" r="3"/>
+              <circle cx="17" cy="9" r="2.5"/>
+              <path d="M2.5 20c.4-3.5 2.5-5.5 6.5-5.5s6.1 2 6.5 5.5"/>
+              <path d="M15 14c3.8-.3 5.8 1.6 6.2 4.5"/>
             </svg>
           </div>
           <div class="nodo-texto">
-            <span class="nodo-categoria">SEGURIDAD SOCIAL</span>
-            <h3>IMSS</h3>
-            <p>Orientación en asuntos de seguridad social.</p>
+            <span class="nodo-categoria">APRENDIZAJE COMPARTIDO</span>
+            <h3>Asesorías grupales</h3>
+            <p>Espacios de orientación e intercambio de conocimientos.</p>
           </div>
           <span class="nodo-indicador"></span>
         </article>
 
-        <!-- COFEPRIS -->
         <article
-          :ref="(elemento) => asignarNodo(elemento, 'cofepris')"
-          class="nodo nodo-cofepris"
-          :class="{ arrastrando: nodoActivo === 'cofepris', regresando: nodoRegresando === 'cofepris' }"
-          :style="{ transform: `translate(${posiciones.cofepris.x}px, ${posiciones.cofepris.y}px)` }"
-          @pointerdown="iniciarArrastre($event, 'cofepris')"
-          @pointermove="moverNodo($event, 'cofepris')"
-          @pointerup="soltarNodo($event, 'cofepris')"
-          @pointercancel="soltarNodo($event, 'cofepris')"
-          @transitionend="terminarRegreso($event, 'cofepris')"
+          :ref="(elemento) => asignarNodo(elemento, 'institucionales')"
+          class="nodo nodo-institucionales"
+          :class="{ arrastrando: nodoActivo === 'institucionales', regresando: nodoRegresando === 'institucionales' }"
+          :style="{ transform: `translate(${posiciones.institucionales.x}px, ${posiciones.institucionales.y}px)` }"
+          @pointerdown="iniciarArrastre($event, 'institucionales')"
+          @pointermove="moverNodo($event, 'institucionales')"
+          @pointerup="soltarNodo($event, 'institucionales')"
+          @pointercancel="soltarNodo($event, 'institucionales')"
+          @transitionend="terminarRegreso($event, 'institucionales')"
         >
           <span class="nodo-numero">03</span>
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M5 4h14v16H5z"/>
-              <path d="M8 8h8M8 12h8M8 16h5"/>
+              <path d="M3 21h18M5 21V8l7-4 7 4v13"/>
+              <path d="M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/>
             </svg>
           </div>
           <div class="nodo-texto">
-            <span class="nodo-categoria">GESTIÓN ADMINISTRATIVA</span>
-            <h3>COFEPRIS</h3>
-            <p>Orientación sobre gestiones y procedimientos.</p>
+            <span class="nodo-categoria">ACOMPAÑAMIENTO ORGANIZACIONAL</span>
+            <h3>Asesorías institucionales</h3>
+            <p>Orientación dirigida a instituciones y organizaciones.</p>
           </div>
           <span class="nodo-indicador"></span>
         </article>
 
-        <!-- SEFIN -->
         <article
-          :ref="(elemento) => asignarNodo(elemento, 'sefin')"
-          class="nodo nodo-sefin"
-          :class="{ arrastrando: nodoActivo === 'sefin', regresando: nodoRegresando === 'sefin' }"
-          :style="{ transform: `translate(${posiciones.sefin.x}px, ${posiciones.sefin.y}px)` }"
-          @pointerdown="iniciarArrastre($event, 'sefin')"
-          @pointermove="moverNodo($event, 'sefin')"
-          @pointerup="soltarNodo($event, 'sefin')"
-          @pointercancel="soltarNodo($event, 'sefin')"
-          @transitionend="terminarRegreso($event, 'sefin')"
+          :ref="(elemento) => asignarNodo(elemento, 'actualizacion')"
+          class="nodo nodo-actualizacion"
+          :class="{ arrastrando: nodoActivo === 'actualizacion', regresando: nodoRegresando === 'actualizacion' }"
+          :style="{ transform: `translate(${posiciones.actualizacion.x}px, ${posiciones.actualizacion.y}px)` }"
+          @pointerdown="iniciarArrastre($event, 'actualizacion')"
+          @pointermove="moverNodo($event, 'actualizacion')"
+          @pointerup="soltarNodo($event, 'actualizacion')"
+          @pointercancel="soltarNodo($event, 'actualizacion')"
+          @transitionend="terminarRegreso($event, 'actualizacion')"
         >
           <span class="nodo-numero">04</span>
           <div class="nodo-icono">
             <svg viewBox="0 0 24 24" fill="none">
-              <path d="M3 9h18L12 4 3 9Z"/>
-              <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>
+              <path d="M5 4h14v16H5z"/>
+              <path d="M8 8h8M8 12h5M8 16h3"/>
+              <path d="m15 15 2 2 4-4"/>
             </svg>
           </div>
           <div class="nodo-texto">
-            <span class="nodo-categoria">OBLIGACIONES ESTATALES</span>
-            <h3>SEFIN</h3>
-            <p>Orientación sobre obligaciones estatales.</p>
-          </div>
-          <span class="nodo-indicador"></span>
-        </article>
-
-        <!-- OTROS -->
-        <article
-          :ref="(elemento) => asignarNodo(elemento, 'otros')"
-          class="nodo nodo-otros"
-          :class="{ arrastrando: nodoActivo === 'otros', regresando: nodoRegresando === 'otros' }"
-          :style="{ transform: `translate(${posiciones.otros.x}px, ${posiciones.otros.y}px)` }"
-          @pointerdown="iniciarArrastre($event, 'otros')"
-          @pointermove="moverNodo($event, 'otros')"
-          @pointerup="soltarNodo($event, 'otros')"
-          @pointercancel="soltarNodo($event, 'otros')"
-          @transitionend="terminarRegreso($event, 'otros')"
-        >
-          <span class="nodo-numero">05</span>
-          <div class="nodo-icono">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 5h16v11H9l-5 4V5Z"/>
-              <path d="M8 9h8M8 12.5h5"/>
-            </svg>
-          </div>
-          <div class="nodo-texto">
-            <span class="nodo-categoria">OTRAS CONSULTAS</span>
-            <h3>Otros asuntos</h3>
-            <p>AFORE, constancias, adeudos y consultas.</p>
+            <span class="nodo-categoria">ACTUALIZACIÓN PROFESIONAL</span>
+            <h3>Actualización y revisión</h3>
+            <p>Revisión y actualización de conocimientos para contadores.</p>
           </div>
           <span class="nodo-indicador"></span>
         </article>
 
       </div>
 
-      <!-- CIERRE -->
       <footer class="pie-asesorias">
         <span class="pie-linea"></span>
         <p>
@@ -445,7 +393,7 @@ onBeforeUnmount(() => {
   margin-bottom: 18px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2.5px;
 }
@@ -460,7 +408,7 @@ onBeforeUnmount(() => {
   margin: 0;
   color: #252525;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(30px, 4vw, 43px);
+  font-size: clamp(32px, 4vw, 46px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -475,7 +423,7 @@ onBeforeUnmount(() => {
   margin: 17px auto 0;
   color: #777777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -502,14 +450,12 @@ onBeforeUnmount(() => {
   width: 530px;
   height: 530px;
   border-style: dashed;
-  animation: girar 55s linear infinite;
 }
 
 .orbita-media {
   width: 410px;
   height: 410px;
   border-color: rgba(191, 0, 0, .14);
-  animation: girar-inverso 40s linear infinite;
 }
 
 .orbita-interna {
@@ -517,19 +463,6 @@ onBeforeUnmount(() => {
   height: 285px;
   border-style: dashed;
   border-color: rgba(191, 0, 0, .12);
-  animation: girar 30s linear infinite;
-}
-
-@keyframes girar {
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes girar-inverso {
-  to {
-    transform: translate(-50%, -50%) rotate(-360deg);
-  }
 }
 
 /* DESTELLOS */
@@ -545,32 +478,13 @@ onBeforeUnmount(() => {
   animation: latido 2.5s ease-in-out infinite;
 }
 
-.destello-uno {
-  top: 17%;
-  left: 22%;
-}
-
-.destello-dos {
-  top: 70%;
-  right: 17%;
-  animation-delay: .8s;
-}
-
-.destello-tres {
-  top: 20%;
-  right: 27%;
-  animation-delay: 1.5s;
-}
+.destello-uno { top: 17%; left: 22%; }
+.destello-dos { top: 70%; right: 17%; animation-delay: .8s; }
+.destello-tres { top: 20%; right: 27%; animation-delay: 1.5s; }
 
 @keyframes latido {
-  0%, 100% {
-    transform: scale(.7);
-    opacity: .45;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 1;
-  }
+  0%, 100% { transform: scale(.7); opacity: .45; }
+  50% { transform: scale(1.4); opacity: 1; }
 }
 
 .decoracion {
@@ -578,7 +492,6 @@ onBeforeUnmount(() => {
   color: rgba(191, 0, 0, .18);
   font-family: 'Cormorant Garamond', serif;
   pointer-events: none;
-  animation: flotar 5s ease-in-out infinite;
 }
 
 .decoracion-a {
@@ -592,23 +505,12 @@ onBeforeUnmount(() => {
   top: 12%;
   right: 10%;
   font-size: 35px;
-  animation-delay: 1s;
 }
 
 .decoracion-c {
   bottom: 8%;
   left: 30%;
   font-size: 30px;
-  animation-delay: 2s;
-}
-
-@keyframes flotar {
-  0%, 100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-12px) rotate(8deg);
-  }
 }
 
 /* LÍNEAS */
@@ -631,9 +533,7 @@ onBeforeUnmount(() => {
 }
 
 @keyframes recorrer-linea {
-  to {
-    stroke-dashoffset: -130;
-  }
+  to { stroke-dashoffset: -130; }
 }
 
 .pulso {
@@ -666,15 +566,12 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(191, 0, 0, .35);
   border-top-color: transparent;
   border-radius: 50%;
-  animation: girar 9s linear infinite;
 }
 
 .centro-anillo-dos {
   inset: -19px;
   border-color: rgba(191, 0, 0, .12);
   border-bottom-color: transparent;
-  animation-duration: 15s;
-  animation-direction: reverse;
 }
 
 .centro-contenido {
@@ -696,7 +593,7 @@ onBeforeUnmount(() => {
   margin-top: 9px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
@@ -705,7 +602,7 @@ onBeforeUnmount(() => {
   margin-top: 7px;
   color: #666666;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .centro-punto {
@@ -726,11 +623,11 @@ onBeforeUnmount(() => {
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 13px;
-  width: 250px;
-  min-height: 90px;
-  padding: 12px 15px;
-  background: rgba(255, 255, 255, .88);
+  gap: 14px;
+  width: 290px;
+  min-height: 110px;
+  padding: 16px 19px;
+  background: rgba(255, 255, 255, .92);
   border: 1px solid rgba(191, 0, 0, .13);
   border-radius: 60px;
   box-shadow: 0 8px 25px rgba(80, 0, 0, .055);
@@ -767,21 +664,17 @@ onBeforeUnmount(() => {
 }
 
 @keyframes flotar-nodo {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -8px;
-  }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 .nodo-numero {
   position: absolute;
-  top: -7px;
-  left: 48px;
+  top: -8px;
+  left: 55px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -791,16 +684,16 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   color: #BF0000;
   background: #FCEEEE;
   border-radius: 50%;
 }
 
 .nodo-icono svg {
-  width: 23px;
-  height: 23px;
+  width: 27px;
+  height: 27px;
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
@@ -809,41 +702,43 @@ onBeforeUnmount(() => {
 
 .nodo-texto {
   min-width: 0;
+  padding-right: 7px;
 }
 
 .nodo-categoria {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 5px;
   color: #999999;
   font-family: 'Montserrat', sans-serif;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: .8px;
+  line-height: 1.4;
 }
 
 .nodo h3 {
   margin: 0;
   color: #252525;
   font-family: 'Montserrat', sans-serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 800;
+  line-height: 1.3;
 }
 
 .nodo p {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   color: #777777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
-/* INDICADOR */
 .nodo-indicador {
   position: absolute;
   right: 15px;
   top: 50%;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   background: #BF0000;
   border-radius: 50%;
   transform: translateY(-50%);
@@ -851,34 +746,28 @@ onBeforeUnmount(() => {
 }
 
 /* POSICIONES */
-.nodo-sat {
+.nodo-personalizada {
   top: 4%;
-  left: 10%;
+  left: 5%;
   animation-delay: -.5s;
 }
 
-.nodo-imss {
+.nodo-grupales {
   top: 4%;
-  right: 10%;
+  right: 5%;
   animation-delay: -1.5s;
 }
 
-.nodo-cofepris {
-  top: 54%;
-  right: 0;
+.nodo-institucionales {
+  bottom: 1%;
+  right: 5%;
   animation-delay: -2.5s;
 }
 
-.nodo-sefin {
+.nodo-actualizacion {
   bottom: 1%;
-  left: 10%;
+  left: 5%;
   animation-delay: -1s;
-}
-
-.nodo-otros {
-  top: 54%;
-  left: 0;
-  animation-delay: -3s;
 }
 
 /* PIE */
@@ -894,7 +783,7 @@ onBeforeUnmount(() => {
   margin: 0;
   color: #777777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -911,7 +800,7 @@ onBeforeUnmount(() => {
 }
 
 /* TABLET */
-@media (max-width: 950px) {
+@media (max-width: 950px) and (min-width: 651px) {
   .universo-asesorias {
     height: 650px;
     transform: scale(.9);
@@ -920,23 +809,28 @@ onBeforeUnmount(() => {
   }
 
   .nodo {
-    width: 225px;
+    width: 255px;
+    min-height: 105px;
+    padding: 13px 15px;
+    gap: 11px;
   }
 
-  .nodo-sat {
+  .nodo h3 {
+    font-size: 17px;
+  }
+
+  .nodo p {
+    font-size: 11px;
+  }
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
     left: 2%;
   }
 
-  .nodo-imss {
+  .nodo-grupales,
+  .nodo-institucionales {
     right: 2%;
-  }
-
-  .nodo-sefin {
-    left: 2%;
-  }
-
-  .nodo-cofepris {
-    right: 0;
   }
 }
 
@@ -993,13 +887,37 @@ onBeforeUnmount(() => {
     bottom: auto;
     left: auto;
     width: min(100%, 340px);
-    min-height: 82px;
+    min-height: 90px;
+    padding: 12px 15px;
+    gap: 12px;
     animation: none !important;
     transition: none !important;
     translate: none !important;
     transform: none !important;
     cursor: default;
     touch-action: pan-y;
+  }
+
+  .nodo-icono {
+    width: 46px;
+    height: 46px;
+  }
+
+  .nodo-icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .nodo-categoria {
+    font-size: 8px;
+  }
+
+  .nodo h3 {
+    font-size: 15px;
+  }
+
+  .nodo p {
+    font-size: 10px;
   }
 
   .nodo:hover,
@@ -1010,11 +928,6 @@ onBeforeUnmount(() => {
     transition: none !important;
     translate: none !important;
     cursor: default;
-  }
-
-  .nodo-cofepris,
-  .nodo-otros {
-    align-self: center;
   }
 
   .pie-asesorias {
