@@ -241,7 +241,7 @@ onUnmounted(() => {
           <span>de nuestro trabajo.</span>
         </p>
 
-        <span class="marca-cierre">M · B</span>
+        <span class="marca-cierre"></span>
       </footer>
 
     </div>
