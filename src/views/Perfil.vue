@@ -1,7 +1,7 @@
 ﻿
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import retrato from '../assets/images/cuadro.jpg'
+import retrato from '../assets/images/foto1.png'
 
 const perfilSeccion = ref(null)
 const animarTarjetas = ref(false)
@@ -134,10 +134,9 @@ onUnmounted(() => {
             <path d="M33 5h8v8" />
           </svg>
 
-          <h3>Áreas de especialización</h3>
+          <h3>Especialidad</h3>
           <p>
-            Contabilidad, obligaciones fiscales y trámites
-            ante instituciones.
+            Contabilidad Gubernamental
           </p>
 
           <span class="tarjeta-linea"></span>
