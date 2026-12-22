@@ -73,7 +73,7 @@ onUnmounted(() => {
 
         <div class="presentacion-firma">
           <span class="firma-linea"></span>
-          <span>BRENDA GARCÍA</span>
+          <span>C.P. BRENDA GARCÍA</span>
           <span class="firma-linea"></span>
         </div>
 
@@ -398,6 +398,7 @@ onUnmounted(() => {
   color: var(--blanco-suave);
   font-size: 14px;
   line-height: 1.95;
+  text-align: justify;
 }
 
 /* FIRMA */
@@ -796,6 +797,88 @@ onUnmounted(() => {
     font-size: clamp(48px, 6vw, 68px);
   }
 
+}
+
+
+/* ========================================
+   IPAD PRO Y TABLETS GRANDES
+======================================== */
+
+@media (min-width: 1001px) and (max-width: 1100px) {
+
+  .presentacion {
+    min-height: calc(100svh - 185px);
+  }
+
+  .presentacion-contenido {
+    grid-template-columns: 1fr 0.95fr;
+    padding: 35px 5%;
+    gap: 15px;
+  }
+
+  /* TEXTO MÁS GRANDE */
+
+  .presentacion-texto {
+    max-width: 100%;
+  }
+
+  .presentacion-texto h1 {
+    margin: 15px 0 20px;
+    font-size: 68px;
+    line-height: 1;
+  }
+
+  .concepto-animado {
+    font-size: 25px;
+    min-height: 38px;
+  }
+
+  .presentacion-texto p {
+    max-width: 100%;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .presentacion-firma {
+    margin-top: 28px;
+  }
+
+  /* GRÁFICO MÁS GRANDE */
+
+  .presentacion-grafico {
+    min-height: 430px;
+  }
+
+  .orbita-externa {
+    width: 360px;
+    height: 360px;
+  }
+
+  .orbita-media {
+    width: 300px;
+    height: 300px;
+  }
+
+  .orbita-interna {
+    width: 225px;
+    height: 225px;
+  }
+
+  .grafico-logo {
+    width: 215px;
+    height: 250px;
+  }
+
+  .grafico-rayo {
+    width: 52px;
+    height: 85px;
+    left: calc(50% + 78px);
+  }
+
+  .grafico-iniciales span:first-child {
+    font-size: 24px;
+  }
 }
 
 /* ========================================
