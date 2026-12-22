@@ -267,6 +267,7 @@ onUnmounted(() => {
   font-size: clamp(17px, 1.8vw, 22px);
   font-style: italic;
   line-height: 1.3;
+  
 }
 
 /* ========================================

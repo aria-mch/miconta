@@ -112,7 +112,7 @@ onUnmounted(() => {
     <aside class="indice-lateral">
       <div class="marca">
         <img :src="logo" alt="Mi Conta Brenda" class="logo" />
-        <span class="marca-descripcion">MI CONTA BRENDA</span>
+        <span class="marca-descripcion">C.P. BRENDA GARCÍA</span>
       </div>
 
       <div class="marca-separador"></div>
@@ -140,7 +140,7 @@ onUnmounted(() => {
         <div class="progreso-fondo">
           <div class="progreso-relleno" :style="{ width: `${progreso}%` }"></div>
         </div>
-        <span class="lateral-pie">MI CONTA BRENDA</span>
+        <span class="lateral-pie">C.P. BRENDA GARCÍA</span>
       </div>
     </aside>
 
@@ -150,7 +150,7 @@ onUnmounted(() => {
         <div class="tablet-marca">
           <img :src="logo" alt="Mi Conta Brenda" class="tablet-logo" />
           <div class="tablet-identidad">
-            <span class="tablet-nombre">MI CONTA BRENDA</span>
+            <span class="tablet-nombre">C.P. BRENDA GARCÍA</span>
             <span class="tablet-descripcion">ASESORÍA CONTABLE</span>
           </div>
         </div>
@@ -190,7 +190,7 @@ onUnmounted(() => {
         <div class="movil-marca">
           <img :src="logo" alt="Mi Conta Brenda" class="movil-logo" />
           <div class="movil-identidad">
-            <span class="movil-titulo">MI CONTA BRENDA</span>
+            <span class="movil-titulo">C.P. BRENDA GARCÍA</span>
             <span class="movil-subtitulo">ASESORÍA CONTABLE</span>
           </div>
         </div>
