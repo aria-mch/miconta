@@ -15,18 +15,85 @@ import gsap from 'gsap'
 
 import { ubicaciones } from '../data/ubicaciones'
 
+// ==========================================
 // ESTADO
+// ==========================================
+
 const mapa = ref(null)
 const filtro = ref('todos')
 const ubicacionSeleccionada = ref(null)
-const directorioAbierto = ref(false)
+const directorioAbierto = ref(true)
+const cargandoMapa = ref(true)
+const errorMapa = ref(false)
 
 let instanciaMapa = null
-let grupoMarcadores = null
-let marcadores = new Map()
+let grupoEstados = null
+let capasEstados = new Map()
 let contextoAnimacion = null
 
+const COLOR_ACTIVO = '#BF0000'
+const COLOR_ANTERIOR = '#64748B'
+
+// ==========================================
+// NORMALIZACIÓN
+// ==========================================
+
+const normalizar = (texto = '') => {
+  return String(texto)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
+const estadosEstadosUnidos = [
+  'colorado',
+  'nebraska',
+  'nevada'
+]
+
+const obtenerPais = (ubicacion) => {
+  const pais = normalizar(ubicacion.pais)
+  const estado = normalizar(ubicacion.estado)
+
+  if (
+    pais.includes('estados unidos') ||
+    pais.includes('united states') ||
+    pais === 'usa' ||
+    pais === 'eua' ||
+    estadosEstadosUnidos.includes(estado)
+  ) {
+    return 'eua'
+  }
+
+  return 'mexico'
+}
+
+const normalizarEstado = (estado) => {
+  const nombre = normalizar(estado)
+
+  const equivalencias = {
+    'cdmx': 'distrito federal',
+    'ciudad de mexico': 'distrito federal',
+    'mexico': 'mexico',
+    'estado de mexico': 'mexico',
+    'coahuila': 'coahuila',
+    'michoacan': 'michoacan',
+    'veracruz': 'veracruz',
+    'queretaro': 'queretaro'
+  }
+
+  return equivalencias[nombre] || nombre
+}
+
+const obtenerClave = (ubicacion) => {
+  return `${obtenerPais(ubicacion)}-${normalizarEstado(ubicacion.estado)}`
+}
+
+// ==========================================
 // FILTROS Y TOTALES
+// ==========================================
+
 const ubicacionesFiltradas = computed(() => {
   if (filtro.value === 'todos') return ubicaciones
 
@@ -45,8 +112,12 @@ const totalAnteriores = computed(() =>
 
 const totalGeneral = computed(() => ubicaciones.length)
 
-// ESTADÍSTICA DE TRÁMITES MENSUALES
+// ==========================================
+// ESTADÍSTICA
+// ==========================================
+
 const tramitesMensuales = ref(0)
+
 let observadorEstadistica = null
 let animacionContador = null
 
@@ -57,140 +128,431 @@ const iniciarAnimacionContador = () => {
     valor: 345,
     duration: 2.5,
     ease: 'power3.out',
+
     onUpdate: () => {
       tramitesMensuales.value = Math.round(contador.valor)
     },
+
     onComplete: () => {
       tramitesMensuales.value = 345
     }
   })
 }
 
-// ICONOS PERSONALIZADOS
-const crearIcono = (tipo) => {
-  const color = tipo === 'activa' ? '#BF0000' : '#64748B'
+// ==========================================
+// INFORMACIÓN DE ESTADOS
+// ==========================================
 
-  return L.divIcon({
-    className: 'icono-ubicacion',
-    html: `
-      <div class="pin-ubicacion ${tipo}"
-           style="--pin-color:${color}">
-        <span></span>
+const obtenerUbicacionesEstado = (clave) => {
+  return ubicaciones.filter(
+    ubicacion => obtenerClave(ubicacion) === clave
+  )
+}
+
+const obtenerUbicacionesVisibles = (clave) => {
+  const registros = obtenerUbicacionesEstado(clave)
+
+  if (filtro.value === 'todos') return registros
+
+  return registros.filter(
+    ubicacion => ubicacion.tipo === filtro.value
+  )
+}
+
+// ==========================================
+// ESTILOS DE POLÍGONOS
+// ==========================================
+
+const obtenerEstiloEstado = (clave) => {
+  const registros = obtenerUbicacionesVisibles(clave)
+
+  if (!registros.length) {
+    return {
+      color: '#D4D0D0',
+      weight: 0.8,
+      opacity: 0.7,
+      fillColor: '#FFFFFF',
+      fillOpacity: 0.01
+    }
+  }
+
+  const tieneActivas = registros.some(
+    ubicacion => ubicacion.tipo === 'activa'
+  )
+
+  const color = tieneActivas
+    ? COLOR_ACTIVO
+    : COLOR_ANTERIOR
+
+  return {
+    color,
+    weight: 1.4,
+    opacity: 0.95,
+    fillColor: color,
+    fillOpacity: 0.24
+  }
+}
+
+// ==========================================
+// SEGURIDAD HTML
+// ==========================================
+
+const escaparHTML = (texto = '') => {
+  return String(texto).replace(/[&<>"']/g, caracter => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[caracter])
+}
+
+// ==========================================
+// POPUPS
+// ==========================================
+
+const contenidoPopup = (nombre, clave) => {
+  const registros = obtenerUbicacionesVisibles(clave)
+
+  const activas = registros.filter(
+    ubicacion => ubicacion.tipo === 'activa'
+  )
+
+  const anteriores = registros.filter(
+    ubicacion => ubicacion.tipo === 'anterior'
+  )
+
+  const tipo = activas.length ? 'activa' : 'anterior'
+
+  const localidades = registros.map(ubicacion => `
+    <div class="popup-localidad">
+      <strong>${escaparHTML(ubicacion.nombre)}</strong>
+    </div>
+  `).join('')
+
+  return `
+    <div class="popup-estado">
+
+      <span class="popup-estado-etiqueta ${tipo}">
+        ${activas.length
+          ? 'CARTERA ACTIVA'
+          : 'ATENDIDO ANTERIORMENTE'}
+      </span>
+
+      <strong class="popup-estado-nombre">
+        ${escaparHTML(nombre)}
+      </strong>
+
+      <span class="popup-estado-resumen">
+        ${registros.length} localidades registradas
+      </span>
+
+      ${activas.length ? `
+        <span class="popup-estado-dato activa">
+          ${activas.length} localidades activas
+        </span>
+      ` : ''}
+
+      ${anteriores.length ? `
+        <span class="popup-estado-dato anterior">
+          ${anteriores.length} localidades anteriores
+        </span>
+      ` : ''}
+
+      <div class="popup-estado-lista">
+        ${localidades}
       </div>
-    `,
-    iconSize: [34, 42],
-    iconAnchor: [17, 36],
-    popupAnchor: [0, -35]
-  })
+
+    </div>
+  `
 }
 
-// CONTENIDO DE MARCADORES
-const contenidoPopup = (ubicacion) => `
-  <div class="popup-ubicacion">
-    <span class="popup-etiqueta ${ubicacion.tipo}">
-      ${ubicacion.tipo === 'activa'
-        ? 'CARTERA ACTIVA'
-        : 'ATENDIDO ANTERIORMENTE'}
-    </span>
-    <strong>${ubicacion.nombre}</strong>
-    <span>${ubicacion.estado}, ${ubicacion.pais}</span>
-    <span class="popup-personas ${ubicacion.tipo}">
-      ${ubicacion.personas ?? 'Pendiente'} personas
-    </span>
-  </div>
-`
+// ==========================================
+// NOMBRE GEOGRÁFICO
+// ==========================================
 
-// CREAR MARCADORES
-const crearMarcadores = () => {
-  if (!grupoMarcadores) return
+const obtenerNombreGeografico = (feature, pais) => {
+  const propiedades = feature.properties || {}
 
-  grupoMarcadores.clearLayers()
-  marcadores.clear()
-
-  ubicacionesFiltradas.value.forEach(ubicacion => {
-    const marcador = L.marker(
-      [ubicacion.lat, ubicacion.lng],
-      {
-        icon: crearIcono(ubicacion.tipo),
-        riseOnHover: true
-      }
+  if (pais === 'mexico') {
+    return (
+      propiedades.state_name ||
+      propiedades.nom_agee ||
+      propiedades.nom_ent ||
+      propiedades.NOM_ENT ||
+      propiedades.NOMGEO ||
+      propiedades.name ||
+      ''
     )
+  }
 
-    marcador.bindPopup(contenidoPopup(ubicacion), {
-      closeButton: false,
-      offset: [0, -5]
+  return (
+    propiedades.name ||
+    propiedades.NAME ||
+    propiedades.state_name ||
+    ''
+  )
+}
+
+// ==========================================
+// CREAR POLÍGONOS
+// ==========================================
+
+const crearCapasEstados = (features) => {
+  if (!grupoEstados) return
+
+  grupoEstados.clearLayers()
+  capasEstados.clear()
+
+  features.forEach(({ feature, pais }) => {
+    const nombre = obtenerNombreGeografico(feature, pais)
+
+    if (!nombre) return
+
+    const clave = `${pais}-${normalizarEstado(nombre)}`
+
+    const capa = L.geoJSON(feature, {
+      style: () => obtenerEstiloEstado(clave),
+
+      onEachFeature: (datos, layer) => {
+        const registros = obtenerUbicacionesEstado(clave)
+
+        if (registros.length) {
+          layer.bindPopup(
+            contenidoPopup(nombre, clave),
+            {
+              closeButton: false,
+              maxWidth: 280,
+              className: 'popup-cobertura'
+            }
+          )
+
+          layer.on('click', () => {
+            const visibles = obtenerUbicacionesVisibles(clave)
+            ubicacionSeleccionada.value = visibles[0] || null
+          })
+        }
+
+        layer.on('mouseover', () => {
+          if (registros.length) {
+            layer.setStyle({
+              weight: 2,
+              fillOpacity: 0.38
+            })
+
+            layer.bringToFront()
+          }
+        })
+
+        layer.on('mouseout', () => {
+          layer.setStyle(obtenerEstiloEstado(clave))
+        })
+      }
     })
 
-    marcador.on('click', () => {
-      ubicacionSeleccionada.value = ubicacion
-    })
+    capa.addTo(grupoEstados)
 
-    marcador.addTo(grupoMarcadores)
-    marcadores.set(ubicacion.id, marcador)
+    if (obtenerUbicacionesEstado(clave).length) {
+      capasEstados.set(clave, capa)
+    }
   })
 }
 
-// ENCUADRE DEL MAPA
-const ajustarMapa = () => {
-  if (!instanciaMapa || !grupoMarcadores) return
+// ==========================================
+// CARGAR GEOGRAFÍA
+// ==========================================
 
-  const limites = grupoMarcadores.getBounds()
+const cargarGeografia = async () => {
+  cargandoMapa.value = true
+  errorMapa.value = false
+
+  const fuentes = [
+    {
+      pais: 'mexico',
+      url: 'https://raw.githubusercontent.com/strotgen/mexico-leaflet/master/states.geojson'
+    },
+    {
+      pais: 'eua',
+      url: 'https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json'
+    }
+  ]
+
+  const resultados = await Promise.allSettled(
+    fuentes.map(async fuente => {
+      const respuesta = await fetch(fuente.url)
+
+      if (!respuesta.ok) {
+        throw new Error(`Error HTTP ${respuesta.status}`)
+      }
+
+      const datos = await respuesta.json()
+
+      if (
+        datos.type !== 'FeatureCollection' ||
+        !Array.isArray(datos.features)
+      ) {
+        throw new Error('GeoJSON no válido.')
+      }
+
+      return {
+        pais: fuente.pais,
+        features: datos.features
+      }
+    })
+  )
+
+  const features = []
+
+  resultados.forEach((resultado, indice) => {
+    if (resultado.status === 'fulfilled') {
+      resultado.value.features.forEach(feature => {
+        features.push({
+          feature,
+          pais: resultado.value.pais
+        })
+      })
+    } else {
+      console.error(
+        `No se pudieron cargar los límites de ${fuentes[indice].pais}:`,
+        resultado.reason
+      )
+    }
+  })
+
+  if (!features.length) {
+    errorMapa.value = true
+    cargandoMapa.value = false
+    console.error('No se pudo cargar ninguna fuente geográfica.')
+    return
+  }
+
+  crearCapasEstados(features)
+  ajustarMapa()
+
+  cargandoMapa.value = false
+}
+
+// ==========================================
+// ENCUADRE DEL MAPA
+// ==========================================
+
+const ajustarMapa = () => {
+  if (!instanciaMapa || !capasEstados.size) {
+    if (instanciaMapa) {
+      instanciaMapa.setView([23.5, -101], 5)
+    }
+    return
+  }
+
+  const limites = L.latLngBounds([])
+
+  capasEstados.forEach((capa, clave) => {
+    const registros = obtenerUbicacionesVisibles(clave)
+
+    if (registros.length && capa.getBounds().isValid()) {
+      limites.extend(capa.getBounds())
+    }
+  })
 
   if (limites.isValid()) {
     instanciaMapa.fitBounds(limites, {
       padding: [55, 55],
-      maxZoom: 5,
+      maxZoom: 80,
       animate: true,
       duration: 0.8
     })
+
+    if (instanciaMapa.getZoom() < 4.8) {
+      instanciaMapa.setZoom(4.8, { animate: true })
+    }
+  } else {
+    instanciaMapa.setView([23.5, -101], 5)
   }
 }
 
-// SELECCIONAR UNA UBICACIÓN
+// ==========================================
+// SELECCIONAR LOCALIDAD
+// ==========================================
+
 const seleccionarUbicacion = (ubicacion) => {
   ubicacionSeleccionada.value = ubicacion
 
-  const marcador = marcadores.get(ubicacion.id)
+  const clave = obtenerClave(ubicacion)
+  const capa = capasEstados.get(clave)
 
-  if (!marcador || !instanciaMapa) return
+  if (!capa || !instanciaMapa) return
 
-  instanciaMapa.flyTo(
-    [ubicacion.lat, ubicacion.lng],
-    8,
-    {
-      animate: true,
-      duration: 1.1
-    }
-  )
+  const limites = capa.getBounds()
 
-  marcador.openPopup()
+  if (limites.isValid()) {
+    instanciaMapa.flyToBounds(limites, {
+      padding: [65, 65],
+      maxZoom: 7,
+      duration: 1
+    })
+
+    capa.openPopup()
+  }
 }
 
+// ==========================================
 // CAMBIAR FILTRO
+// ==========================================
+
 const cambiarFiltro = async (nuevoFiltro) => {
   filtro.value = nuevoFiltro
   ubicacionSeleccionada.value = null
 
   await nextTick()
 
-  crearMarcadores()
+  if (!grupoEstados) return
+
+  capasEstados.forEach((capa, clave) => {
+    capa.setStyle(obtenerEstiloEstado(clave))
+
+    const visibles = obtenerUbicacionesVisibles(clave)
+
+    if (!visibles.length) {
+      capa.closePopup()
+    } else {
+      capa.setPopupContent(contenidoPopup(
+        visibles[0].estado,
+        clave
+      ))
+    }
+  })
+
   ajustarMapa()
 }
 
+// ==========================================
 // INICIALIZACIÓN
+// ==========================================
+
 onMounted(async () => {
   await nextTick()
 
+  // DETECTAR PC PARA HABILITAR ZOOM CON RUEDA
+  const esPC = window.matchMedia('(pointer: fine)').matches
+
   instanciaMapa = L.map(mapa.value, {
     zoomControl: false,
-    scrollWheelZoom: false,
-    attributionControl: true
+    scrollWheelZoom: esPC,
+    doubleClickZoom: true,
+    touchZoom: true,
+    attributionControl: true,
+    minZoom: 4,
+    maxZoom: 12,
+    zoomSnap: 0.5,
+    zoomDelta: 0.5
   })
 
+  // MAPA BASE OPENSTREETMAP
   L.tileLayer(
     'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
       attribution: '&copy; OpenStreetMap contributors',
+      subdomains: 'abc',
       maxZoom: 19
     }
   ).addTo(instanciaMapa)
@@ -199,17 +561,22 @@ onMounted(async () => {
     position: 'bottomright'
   }).addTo(instanciaMapa)
 
-  grupoMarcadores = L.featureGroup().addTo(instanciaMapa)
+  grupoEstados = L.featureGroup().addTo(instanciaMapa)
 
-  crearMarcadores()
-  ajustarMapa()
+  instanciaMapa.setView([23.5, -101], 5)
+
+  await cargarGeografia()
 
   await nextTick()
 
   instanciaMapa.invalidateSize()
 
-  // ANIMACIÓN DEL CONTADOR AL ENTRAR EN PANTALLA
-  const estadistica = document.querySelector('.estadistica-cobertura')
+  // CONTADOR
+
+  const estadistica = document.querySelector(
+    '.estadistica-cobertura'
+  )
+
   const movimientoReducido = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches
@@ -222,13 +589,16 @@ onMounted(async () => {
         iniciarAnimacionContador()
         observadorEstadistica?.unobserve(estadistica)
       }
-    }, { threshold: 0.5 })
+    }, {
+      threshold: 0.5
+    })
 
     observadorEstadistica.observe(estadistica)
   }
 
-  // ANIMACIONES
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // GSAP
+
+  if (!movimientoReducido) {
     contextoAnimacion = gsap.context(() => {
       gsap.from('.intro-cobertura > *', {
         opacity: 0,
@@ -242,7 +612,6 @@ onMounted(async () => {
         opacity: 0,
         y: 20,
         duration: 0.7,
-        stagger: 0.15,
         delay: 0.25,
         ease: 'power2.out'
       })
@@ -258,7 +627,10 @@ onMounted(async () => {
   }
 })
 
-// ACTUALIZAR MAPA AL CAMBIAR FILTRO
+// ==========================================
+// ACTUALIZAR MAPA
+// ==========================================
+
 watch(filtro, async () => {
   await nextTick()
 
@@ -267,7 +639,10 @@ watch(filtro, async () => {
   }
 })
 
+// ==========================================
 // LIMPIEZA
+// ==========================================
+
 onUnmounted(() => {
   if (observadorEstadistica) {
     observadorEstadistica.disconnect()
@@ -281,6 +656,7 @@ onUnmounted(() => {
 
   if (contextoAnimacion) {
     contextoAnimacion.revert()
+    contextoAnimacion = null
   }
 
   if (instanciaMapa) {
@@ -288,7 +664,7 @@ onUnmounted(() => {
     instanciaMapa = null
   }
 
-  marcadores.clear()
+  capasEstados.clear()
 })
 </script>
 
@@ -297,7 +673,6 @@ onUnmounted(() => {
 
     <!-- INTRODUCCIÓN -->
     <div class="intro-cobertura">
-
       <span class="sobrelinea-cobertura">
         NUESTRA PRESENCIA
       </span>
@@ -312,13 +687,11 @@ onUnmounted(() => {
         acompañar a clientes en diferentes regiones de México
         y Estados Unidos.
       </p>
-
     </div>
 
-    <!-- ESTADÍSTICA DE TRÁMITES -->
+    <!-- ESTADÍSTICA -->
     <div class="estadisticas-cobertura">
       <div class="estadistica-cobertura">
-
         <div class="contenido-estadistica">
 
           <div class="encabezado-estadistica">
@@ -338,7 +711,6 @@ onUnmounted(() => {
           </div>
 
         </div>
-
       </div>
     </div>
 
@@ -346,7 +718,6 @@ onUnmounted(() => {
     <div class="contenedor-mapa">
 
       <div class="cabecera-mapa">
-
         <div>
           <span class="etiqueta-mapa">
             EXPLORA NUESTRA COBERTURA
@@ -359,10 +730,9 @@ onUnmounted(() => {
           <span></span>
           Mapa interactivo
         </div>
-
       </div>
 
-      <!-- FILTROS -->
+      <!-- FILTROS SIN CANTIDADES -->
       <div class="filtros-mapa">
 
         <button
@@ -371,7 +741,6 @@ onUnmounted(() => {
           @click="cambiarFiltro('todos')"
         >
           Todos
-          <span>{{ totalGeneral }}</span>
         </button>
 
         <button
@@ -381,7 +750,6 @@ onUnmounted(() => {
         >
           <i class="punto-filtro activo"></i>
           Cartera activa
-          <span>{{ totalActivas }}</span>
         </button>
 
         <button
@@ -395,15 +763,23 @@ onUnmounted(() => {
         >
           <i class="punto-filtro anterior"></i>
           Atendidos anteriormente
-          <span>{{ totalAnteriores }}</span>
         </button>
 
       </div>
 
-      <!-- ÁREA DEL MAPA -->
+      <!-- MAPA -->
       <div class="area-mapa">
 
         <div ref="mapa" class="mapa-interactivo"></div>
+
+        <div v-if="cargandoMapa" class="mensaje-mapa">
+          Cargando cobertura geográfica...
+        </div>
+
+        <div v-if="errorMapa" class="mensaje-mapa error">
+          No fue posible cargar los límites geográficos.
+          Intenta actualizar la página.
+        </div>
 
       </div>
 
@@ -414,7 +790,7 @@ onUnmounted(() => {
           <span class="icono-instruccion">↗</span>
 
           <p>
-            Selecciona un marcador o una localidad para explorar
+            Selecciona un estado o una localidad para explorar
             nuestra cobertura.
           </p>
         </div>
@@ -473,13 +849,6 @@ onUnmounted(() => {
                 <small>
                   {{ ubicacion.estado }}, {{ ubicacion.pais }}
                 </small>
-
-                <small
-                  class="cantidad-personas"
-                  :class="ubicacion.tipo"
-                >
-                  {{ ubicacion.personas ?? 'Pendiente' }} personas
-                </small>
               </span>
 
               <span class="flecha-localidad">↗</span>
@@ -496,7 +865,6 @@ onUnmounted(() => {
 
     <!-- CIERRE -->
     <div class="cierre-cobertura">
-
       <span class="linea-cierre"></span>
 
       <p>
@@ -505,7 +873,6 @@ onUnmounted(() => {
       </p>
 
       <span class="linea-cierre"></span>
-
     </div>
 
   </section>
@@ -561,7 +928,7 @@ onUnmounted(() => {
   line-height: 1.9;
 }
 
-/* ESTADÍSTICA DE TRÁMITES */
+/* ESTADÍSTICA */
 
 .estadisticas-cobertura {
   display: flex;
@@ -648,7 +1015,7 @@ onUnmounted(() => {
   line-height: 1.5;
 }
 
-/* CONTENEDOR DEL MAPA */
+/* CONTENEDOR */
 
 .contenedor-mapa {
   max-width: 1180px;
@@ -656,8 +1023,8 @@ onUnmounted(() => {
   overflow: hidden;
   background: #FFFFFF;
   border: 1px solid #E8DADA;
-  border-radius: 13px;
-  box-shadow: 0 20px 55px rgba(37, 37, 37, 0.055);
+  border-radius: 16px;
+  box-shadow: 0 20px 55px rgba(37, 37, 37, 0.065);
 }
 
 .cabecera-mapa {
@@ -717,7 +1084,7 @@ onUnmounted(() => {
   color: #666;
   background: #FAF7F7;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 5px;
   font-family: 'Montserrat', sans-serif;
   font-size: 12px;
   cursor: pointer;
@@ -742,22 +1109,6 @@ onUnmounted(() => {
   border-color: #CBD5E1;
 }
 
-.filtros-mapa button.anterior-seleccionado > span:last-child {
-  background: rgba(100, 116, 139, .13);
-}
-
-.filtros-mapa button > span:last-child {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  background: rgba(191, 0, 0, .08);
-  border-radius: 20px;
-  font-size: 11px;
-}
-
 .punto-filtro {
   width: 8px;
   height: 8px;
@@ -778,14 +1129,77 @@ onUnmounted(() => {
   position: relative;
   margin: 0 18px;
   overflow: hidden;
-  border-radius: 7px;
-  background: #E8EDF0;
+  border: 1px solid #E9E5E2;
+  border-radius: 10px;
+  background: #F3F2EF;
 }
 
 .mapa-interactivo {
-  width: 100%;
-  height: 540px;
+  position: relative;
   z-index: 1;
+  width: 100%;
+  height: 570px;
+  background: #F3F2EF;
+}
+
+/* DESATURAR SOLAMENTE EL MAPA BASE */
+.mapa-interactivo :deep(.leaflet-tile-pane) {
+  filter: grayscale(0.85) saturate(0.35) brightness(1.04);
+}
+
+/* CONTROLES LEAFLET */
+
+.mapa-interactivo :deep(.leaflet-control-zoom) {
+  overflow: hidden;
+  border: 1px solid #E8DADA !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(37, 37, 37, .12) !important;
+}
+
+.mapa-interactivo :deep(.leaflet-control-zoom a) {
+  width: 36px !important;
+  height: 36px !important;
+  color: #555 !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  font-size: 19px !important;
+  line-height: 36px !important;
+  transition: all .2s ease;
+}
+
+.mapa-interactivo :deep(.leaflet-control-zoom a:hover) {
+  color: #BF0000 !important;
+  background: #FCEEEE !important;
+}
+
+.mapa-interactivo :deep(.leaflet-control-attribution) {
+  padding: 3px 6px;
+  color: #777;
+  background: rgba(255, 255, 255, .88);
+  border-radius: 5px 0 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+}
+
+.mensaje-mapa {
+  position: absolute;
+  z-index: 500;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 17px;
+  color: #475569;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid #E8DADA;
+  border-radius: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.mensaje-mapa.error {
+  color: #BF0000;
 }
 
 /* PIE DEL MAPA */
@@ -825,6 +1239,8 @@ onUnmounted(() => {
   font-size: 14px;
   line-height: 1.9;
 }
+
+/* DIRECTORIO */
 
 .encabezado-localidades {
   display: flex;
@@ -909,7 +1325,7 @@ onUnmounted(() => {
   text-align: left;
   background: #FAF7F7;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
   transition:
     background .25s ease,
@@ -974,18 +1390,6 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-.nombre-localidad small.cantidad-personas {
-  font-weight: 700;
-}
-
-.cantidad-personas.activa {
-  color: #BF0000;
-}
-
-.cantidad-personas.anterior {
-  color: #64748B;
-}
-
 .flecha-localidad {
   color: #BF0000;
   font-size: 15px;
@@ -1036,10 +1440,6 @@ onUnmounted(() => {
 @media (max-width: 1100px) {
   .estadisticas-cobertura {
     padding: 25px 20px;
-  }
-
-  .estadistica-cobertura {
-    gap: 20px;
   }
 
   .numero-estadistica {
@@ -1158,7 +1558,7 @@ onUnmounted(() => {
   }
 
   .mapa-interactivo {
-    height: 410px;
+    height: 430px;
   }
 
   .pie-mapa {
@@ -1205,94 +1605,104 @@ onUnmounted(() => {
     width: 20px;
     flex-shrink: 0;
   }
+
+  .mensaje-mapa {
+    width: calc(100% - 30px);
+    font-size: 10px;
+  }
 }
 </style>
 
 <style>
-/* MARCADORES PERSONALIZADOS DE LEAFLET */
+/* POPUPS */
 
-.icono-ubicacion {
-  background: transparent;
-  border: none;
+.popup-cobertura .leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #E8DADA;
+  border-radius: 10px;
+  box-shadow: 0 10px 35px rgba(37, 37, 37, .15);
 }
 
-.pin-ubicacion {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--pin-color);
-  border: 3px solid #FFFFFF;
-  border-radius: 50% 50% 50% 0;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
-  transform: rotate(-45deg);
-  transition: transform .25s ease;
+.popup-cobertura .leaflet-popup-content {
+  min-width: 190px;
+  margin: 0;
 }
 
-.pin-ubicacion span {
-  width: 8px;
-  height: 8px;
+.popup-cobertura .leaflet-popup-tip {
   background: #FFFFFF;
-  border-radius: 50%;
 }
 
-.pin-ubicacion:hover {
-  transform: rotate(-45deg) scale(1.2);
-}
-
-.popup-ubicacion {
+.popup-estado {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-width: 145px;
-  padding: 4px;
+  gap: 8px;
+  padding: 17px;
   font-family: 'Montserrat', sans-serif;
 }
 
-.popup-etiqueta {
-  color: #BF0000;
-  font-size: 10px;
+.popup-estado-etiqueta {
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.3px;
 }
 
-.popup-etiqueta.anterior {
+.popup-estado-etiqueta.activa {
+  color: #BF0000;
+}
+
+.popup-estado-etiqueta.anterior {
   color: #64748B;
 }
 
-.popup-personas {
-  display: inline-block;
-  width: fit-content;
-  margin-top: 3px;
-  padding: 6px 9px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.popup-personas.activa {
-  color: #BF0000;
-  background: #FCEEEE;
-}
-
-.popup-personas.anterior {
-  color: #64748B;
-  background: #F1F5F9;
-}
-
-.popup-ubicacion strong {
+.popup-estado-nombre {
   color: #252525;
-  font-size: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
 }
 
-.popup-ubicacion > span:nth-of-type(2) {
+.popup-estado-resumen {
   color: #777;
   font-size: 11px;
 }
 
-.leaflet-popup-content {
-  margin: 12px 15px;
+.popup-estado-dato {
+  width: fit-content;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.popup-estado-dato.activa {
+  color: #BF0000;
+  background: #FCEEEE;
+}
+
+.popup-estado-dato.anterior {
+  color: #64748B;
+  background: #F1F5F9;
+}
+
+.popup-estado-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #E8DADA;
+}
+
+.popup-localidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.popup-localidad strong {
+  color: #333;
+  font-size: 11px;
 }
 </style>
