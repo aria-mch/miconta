@@ -171,9 +171,13 @@ onUnmounted(() => {
         <div class="perfil-sello">
           <span class="sello-nombre">Brenda García</span>
 
+          <span class="sello-cedula">
+            Céd. Prof. 0000000000
+          </span>
+
           <span class="sello-profesion">
             <i></i>
-            CONTADORA PÚBLICA
+            CONTADOR PÚBLICO
             <i></i>
           </span>
         </div>
@@ -627,7 +631,10 @@ onUnmounted(() => {
     align-items: center;
     gap: 18px;
   }
-
+  .sello-cedula {
+    font-size: 9px;
+    letter-spacing: .8px;
+  }
   /* FOTOGRAFÍA */
 
   .perfil-marco {
@@ -735,6 +742,15 @@ onUnmounted(() => {
     font-size: 18px;
     line-height: 1.5;
   }
+}
+.sello-cedula {
+  margin-top: 3px;
+  color: #fff8f0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* ========================================
