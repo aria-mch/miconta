@@ -327,7 +327,7 @@ onUnmounted(() => {
   padding: 42px 55px 22px;
   overflow: hidden;
   border-radius: 3px;
-  background: var(--color-principal);
+  background: #CC3535;
   color: #FFFFFF;
 }
 
