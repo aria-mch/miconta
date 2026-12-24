@@ -45,25 +45,26 @@ const totalAnteriores = computed(() =>
 
 const totalGeneral = computed(() => ubicaciones.length)
 
-// TOTALES DE PERSONAS
-const totalPersonasActivas = computed(() =>
-  ubicaciones
-    .filter(u => u.tipo === 'activa')
-    .reduce((total, u) => total + (Number(u.personas) || 0), 0)
-)
+// ESTADÍSTICA DE TRÁMITES MENSUALES
+const tramitesMensuales = ref(0)
+let observadorEstadistica = null
+let animacionContador = null
 
-const totalPersonasAnteriores = computed(() =>
-  ubicaciones
-    .filter(u => u.tipo === 'anterior')
-    .reduce((total, u) => total + (Number(u.personas) || 0), 0)
-)
+const iniciarAnimacionContador = () => {
+  const contador = { valor: 0 }
 
-const totalPersonasGeneral = computed(() =>
-  ubicaciones.reduce(
-    (total, u) => total + (Number(u.personas) || 0),
-    0
-  )
-)
+  animacionContador = gsap.to(contador, {
+    valor: 345,
+    duration: 2.5,
+    ease: 'power3.out',
+    onUpdate: () => {
+      tramitesMensuales.value = Math.round(contador.valor)
+    },
+    onComplete: () => {
+      tramitesMensuales.value = 345
+    }
+  })
+}
 
 // ICONOS PERSONALIZADOS
 const crearIcono = (tipo) => {
@@ -207,6 +208,25 @@ onMounted(async () => {
 
   instanciaMapa.invalidateSize()
 
+  // ANIMACIÓN DEL CONTADOR AL ENTRAR EN PANTALLA
+  const estadistica = document.querySelector('.estadistica-cobertura')
+  const movimientoReducido = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+
+  if (movimientoReducido) {
+    tramitesMensuales.value = 345
+  } else if (estadistica) {
+    observadorEstadistica = new IntersectionObserver((entradas) => {
+      if (entradas[0].isIntersecting) {
+        iniciarAnimacionContador()
+        observadorEstadistica?.unobserve(estadistica)
+      }
+    }, { threshold: 0.5 })
+
+    observadorEstadistica.observe(estadistica)
+  }
+
   // ANIMACIONES
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     contextoAnimacion = gsap.context(() => {
@@ -224,14 +244,6 @@ onMounted(async () => {
         duration: 0.7,
         stagger: 0.15,
         delay: 0.25,
-        ease: 'power2.out'
-      })
-
-      gsap.from('.nota-estadisticas', {
-        opacity: 0,
-        y: 20,
-        duration: 0.7,
-        delay: 0.45,
         ease: 'power2.out'
       })
 
@@ -257,6 +269,16 @@ watch(filtro, async () => {
 
 // LIMPIEZA
 onUnmounted(() => {
+  if (observadorEstadistica) {
+    observadorEstadistica.disconnect()
+    observadorEstadistica = null
+  }
+
+  if (animacionContador) {
+    animacionContador.kill()
+    animacionContador = null
+  }
+
   if (contextoAnimacion) {
     contextoAnimacion.revert()
   }
@@ -293,46 +315,31 @@ onUnmounted(() => {
 
     </div>
 
-    <!-- INDICADORES -->
+    <!-- ESTADÍSTICA DE TRÁMITES -->
     <div class="estadisticas-cobertura">
-
       <div class="estadistica-cobertura">
-        <div class="numero-estadistica">
-          {{ totalPersonasActivas.toLocaleString('es-MX') }}
-        </div>
 
-        <div class="texto-estadistica">
-          <span class="indicador-activo"></span>
+        <div class="contenido-estadistica">
 
-          <div>
-            <strong>Personas en cartera activa</strong>
-            <small>Atención actual</small>
+          <div class="encabezado-estadistica">
+            <span class="linea-estadistica"></span>
+            <span>GESTIONES REALIZADAS</span>
           </div>
-        </div>
-      </div>
 
-      <div class="separador-estadisticas"></div>
+          <div class="dato-estadistica">
+            <div class="numero-estadistica">
+              {{ tramitesMensuales.toLocaleString('es-MX') }}
+            </div>
 
-      <div class="estadistica-cobertura">
-        <div class="numero-estadistica secundario">
-          {{ totalPersonasAnteriores.toLocaleString('es-MX') }}
-        </div>
-
-        <div class="texto-estadistica">
-          <span class="indicador-anterior"></span>
-
-          <div>
-            <strong>Personas atendidas</strong>
-            <small>Experiencia anterior</small>
+            <div class="texto-estadistica">
+              <strong>Trámites al mes</strong>
+              <small>Atención y gestión de trámites.</small>
+            </div>
           </div>
+
         </div>
-      </div>
 
-      <div class="nota-estadisticas">
-        <strong>{{ totalPersonasGeneral.toLocaleString('es-MX') }}</strong>
-        <span>Personas contabilizadas</span>
       </div>
-
     </div>
 
     <!-- MAPA Y PANEL -->
@@ -554,16 +561,15 @@ onUnmounted(() => {
   line-height: 1.9;
 }
 
-/* ESTADÍSTICAS */
+/* ESTADÍSTICA DE TRÁMITES */
 
 .estadisticas-cobertura {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 45px;
   max-width: 1050px;
   margin: 0 auto 55px;
-  padding: 32px 35px;
+  padding: 30px 35px;
   border-top: 1px solid #E8DADA;
   border-bottom: 1px solid #E8DADA;
 }
@@ -571,34 +577,64 @@ onUnmounted(() => {
 .estadistica-cobertura {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  max-width: 650px;
+}
+
+.contenido-estadistica {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.encabezado-estadistica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #BF0000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.linea-estadistica {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #BF0000;
+}
+
+.dato-estadistica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
 }
 
 .numero-estadistica {
   color: #BF0000;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 76px;
+  font-size: 82px;
   font-weight: 600;
-  line-height: 1;
-}
-
-.numero-estadistica.secundario {
-  color: #64748B;
+  line-height: 0.9;
 }
 
 .texto-estadistica {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.texto-estadistica div {
-  display: flex;
   flex-direction: column;
   gap: 7px;
+  text-align: left;
 }
 
 .texto-estadistica strong {
+  color: #252525;
   font-family: 'Montserrat', sans-serif;
   font-size: 15px;
   font-weight: 700;
@@ -609,48 +645,7 @@ onUnmounted(() => {
   color: #777;
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
-}
-
-.indicador-activo,
-.indicador-anterior {
-  width: 11px;
-  height: 11px;
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-
-.indicador-activo {
-  background: #BF0000;
-}
-
-.indicador-anterior {
-  background: #64748B;
-}
-
-.separador-estadisticas {
-  width: 1px;
-  height: 60px;
-  background: #E8DADA;
-}
-
-.nota-estadisticas {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-left: 5px;
-}
-
-.nota-estadisticas strong {
-  color: #252525;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  line-height: 1;
-}
-
-.nota-estadisticas span {
-  color: #777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* CONTENEDOR DEL MAPA */
@@ -1040,12 +1035,15 @@ onUnmounted(() => {
 
 @media (max-width: 1100px) {
   .estadisticas-cobertura {
-    gap: 25px;
-    padding: 25px 15px;
+    padding: 25px 20px;
+  }
+
+  .estadistica-cobertura {
+    gap: 20px;
   }
 
   .numero-estadistica {
-    font-size: 60px;
+    font-size: 70px;
   }
 
   .texto-estadistica strong {
@@ -1053,11 +1051,7 @@ onUnmounted(() => {
   }
 
   .texto-estadistica small {
-    font-size: 12px;
-  }
-
-  .nota-estadisticas strong {
-    font-size: 40px;
+    font-size: 11px;
   }
 
   .pie-mapa {
@@ -1095,38 +1089,39 @@ onUnmounted(() => {
   }
 
   .estadisticas-cobertura {
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 20px;
-    padding: 22px 5px;
+    padding: 22px 14px;
   }
 
   .estadistica-cobertura {
-    gap: 9px;
+    align-items: center;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contenido-estadistica {
+    align-items: center;
+    width: 100%;
+  }
+
+  .dato-estadistica {
+    justify-content: center;
+    gap: 15px;
   }
 
   .numero-estadistica {
-    font-size: 42px;
+    font-size: 58px;
   }
 
   .texto-estadistica {
-    gap: 6px;
+    gap: 5px;
   }
 
   .texto-estadistica strong {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .texto-estadistica small {
-    font-size: 8px;
-  }
-
-  .separador-estadisticas {
-    display: none;
-  }
-
-  .nota-estadisticas {
-    display: none;
+    font-size: 10px;
   }
 
   .cabecera-mapa {
