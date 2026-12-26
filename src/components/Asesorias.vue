@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
         </span>
 
         <h2>
-          Un acompañamiento
+          Orientación
           <span>para cada necesidad.</span>
         </h2>
 
