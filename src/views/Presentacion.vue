@@ -4,9 +4,9 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import logoSitio from '../assets/images/logo-sitioB.png'
 
 const conceptos = [
-  'Claridad para tus decisiones.',
+  'Claridad en cada proceso.',
   'Confianza en cada proceso.',
-  'Tranquilidad para tu negocio.'
+  'Acompañamiento en cada proceso.'
 ]
 
 const conceptoActual = ref(0)
@@ -53,9 +53,9 @@ onUnmounted(() => {
       <div class="presentacion-texto">
 
         <h1>
-          Tus finanzas,
-          <span>con claridad</span>
-          y seguridad.
+          Contabilidad y 
+          <span>asesoria fiscal</span>
+          con confianza
         </h1>
 
         <div
@@ -66,9 +66,9 @@ onUnmounted(() => {
         </div>
 
         <p>
-          Asesoría contable y fiscal con atención
-          profesional y cercana, enfocada en las
-          necesidades de cada persona y negocio.
+          Servicios contables y fiscales con atención 
+          profesional, personalizada y enfocada 
+          en el cumplimiento de tus obligaciones.
         </p>
 
         <div class="presentacion-firma">
@@ -104,7 +104,7 @@ onUnmounted(() => {
         </div>
 
         <div class="grafico-iniciales">
-          <span>Tu conta de confianza</span>
+          <span>Tu contadora de confianza</span>
           <span>CONTADOR PÚBLICO</span>
         </div>
 
@@ -1037,6 +1037,21 @@ onUnmounted(() => {
     right: -230px;
   }
 
+  .grafico-iniciales {
+  left: 0;
+  width: 100%;
+  align-items: center;
+  text-align: center;
+}
+
+.grafico-iniciales span:first-child {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 3px;
+  line-height: 1.3;
+}
 }
 
 /* ========================================
@@ -1072,6 +1087,15 @@ onUnmounted(() => {
   .presentacion-indicador {
     left: 19px;
   }
+.grafico-iniciales span:first-child {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 3px;
+  line-height: 1.3;
+}
+
 
 }
 
