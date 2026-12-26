@@ -9,18 +9,21 @@ onMounted(() => {
     '.seccion-tramites .tramite-card'
   )
 
+  // Si no existe IntersectionObserver, las tarjetas
+  // permanecen visibles.
+  if (!('IntersectionObserver' in window)) return
+
   observador = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
         if (entrada.isIntersecting) {
           entrada.target.classList.add('visible')
-        } else {
-          entrada.target.classList.remove('visible')
+          observador.unobserve(entrada.target)
         }
       })
     },
     {
-      threshold: 0.2
+      threshold: 0.05
     }
   )
 
@@ -32,6 +35,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (observador) {
     observador.disconnect()
+    observador = null
   }
 })
 </script>
@@ -49,8 +53,8 @@ onBeforeUnmount(() => {
         </span>
 
         <h2>
-          Gestión y trámites
-          <span>administrativos.</span>
+          SERVICIOS Y GESTIONES
+          <span>Gestión de trámites y obligaciones.</span>
         </h2>
 
         <p>
@@ -59,10 +63,10 @@ onBeforeUnmount(() => {
         </p>
       </header>
 
-      <!-- TARJETAS -->
+      <!-- CUADRÍCULA -->
       <div class="tramites-grid">
 
-        <!-- SAT -->
+        <!-- 01 SAT -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">01</span>
@@ -74,17 +78,17 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
-          <span class="tramite-categoria">ADMINISTRACIÓN TRIBUTARIA</span>
+          <span class="tramite-categoria">TRÁMITES FISCALES</span>
           <h3>SAT</h3>
           <p>
-            Trámites fiscales, actualización de obligaciones,
-            RFC, e.firma, CSD y cumplimiento fiscal.
+            Trámites fiscales, inscripción y actualización del RFC,
+            e.firma, CSD, actualización de obligaciones, declaraciones,
+            aclaraciones y cumplimiento fiscal.
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- IMSS E INFONAVIT -->
+        <!-- 02 IMSS -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">02</span>
@@ -96,17 +100,17 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
-          <span class="tramite-categoria">OBLIGACIONES PATRONALES</span>
+          <span class="tramite-categoria">SEGURIDAD SOCIAL</span>
           <h3>IMSS e INFONAVIT</h3>
           <p>
-            Movimientos afiliatorios y gestión de
-            obligaciones patronales.
+            Movimientos afiliatorios, altas y bajas, cuotas
+            obrero-patronales y cumplimiento de obligaciones
+            de seguridad social.
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- SEFIN -->
+        <!-- 03 SEFIN -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">03</span>
@@ -117,17 +121,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
-          <span class="tramite-categoria">GESTIÓN ESTATAL</span>
+          <span class="tramite-categoria">IMPUESTOS ESTATALES</span>
           <h3>SEFIN</h3>
           <p>
-            Gestión de obligaciones estatales,
+            Gestión y cumplimiento de obligaciones fiscales estatales,
             incluyendo el Impuesto Sobre Nóminas (ISN).
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- COFEPRIS -->
+        <!-- 04 COFEPRIS -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">04</span>
@@ -138,17 +141,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
-          <span class="tramite-categoria">REGULACIÓN SANITARIA</span>
+          <span class="tramite-categoria">GESTIÓN ADMINISTRATIVA SANITARIA</span>
           <h3>COFEPRIS</h3>
           <p>
-            Avisos, permisos y trámites sanitarios
-            y de publicidad.
+            Orientación sobre requisitos y gestión de avisos,
+            permisos y trámites sanitarios y de publicidad.
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- SAMA -->
+        <!-- 05 SAMA -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">05</span>
@@ -159,17 +161,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
           <span class="tramite-categoria">GESTIÓN AMBIENTAL</span>
           <h3>SAMA</h3>
           <p>
-            Gestión de trámites y requisitos
-            ambientales.
+            Orientación y acompañamiento en trámites, requisitos
+            y procedimientos administrativos en materia ambiental.
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- DEVOLUCIONES -->
+        <!-- 06 DEVOLUCIONES -->
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">06</span>
@@ -182,17 +183,17 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
           <span class="tramite-categoria">RECUPERACIÓN DE SALDOS</span>
           <h3>Devoluciones de impuestos</h3>
           <p>
-            Presentación y seguimiento de solicitudes
-            de devolución de saldos a favor.
+            Presentación y seguimiento de solicitudes de devolución
+            de saldos a favor, atención de requerimientos
+            y aclaraciones ante el SAT.
           </p>
           <span class="tramite-linea"></span>
         </article>
 
-        <!-- REGULARIZACIÓN -->
+        <!-- 07 REGULARIZACIÓN -->
         <article class="tramite-card tramite-destacado">
           <div class="tramite-superior">
             <span class="tramite-numero">07</span>
@@ -204,12 +205,54 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-
-          <span class="tramite-categoria">CUMPLIMIENTO FISCAL</span>
-          <h3>Regularización fiscal</h3>
+          <span class="tramite-categoria">REGULARIZACIÓN FISCAL</span>
+          <h3>Cumplimiento de obligaciones</h3>
           <p>
-            Revisión y atención de obligaciones
-            pendientes.
+            Revisión y atención de obligaciones fiscales pendientes,
+            declaraciones y omisiones.
+          </p>
+          <span class="tramite-linea"></span>
+        </article>
+
+        <!-- 08 ASESORÍA -->
+        <article class="tramite-card">
+          <div class="tramite-superior">
+            <span class="tramite-numero">08</span>
+            <div class="tramite-icono">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3a9 9 0 0 0 0 18h1.5"/>
+                <path d="M9 9a3 3 0 1 1 5.5 1.7c-1 1.2-2.5 1.5-2.5 3.3"/>
+                <path d="M12 17h.01"/>
+                <path d="M17 16l2 2 3-4"/>
+              </svg>
+            </div>
+          </div>
+          <span class="tramite-categoria">ASESORÍA Y ORIENTACIÓN</span>
+          <h3>Atención personalizada</h3>
+          <p>
+            Orientación y asesoría en temas fiscales, administrativos,
+            laborales y de seguridad social, de acuerdo con cada necesidad.
+          </p>
+          <span class="tramite-linea"></span>
+        </article>
+
+        <!-- 09 CAPACITACIÓN -->
+        <article class="tramite-card">
+          <div class="tramite-superior">
+            <span class="tramite-numero">09</span>
+            <div class="tramite-icono">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
+                <path d="M6 11v5c3.5 3 8.5 3 12 0v-5"/>
+                <path d="M22 9v7"/>
+              </svg>
+            </div>
+          </div>
+          <span class="tramite-categoria">CAPACITACIÓN PROFESIONAL</span>
+          <h3>Formación para contadores y profesionales</h3>
+          <p>
+            Capacitación y actualización en temas fiscales,
+            contables y administrativos.
           </p>
           <span class="tramite-linea"></span>
         </article>
@@ -221,7 +264,9 @@ onBeforeUnmount(() => {
         <span class="cierre-decoracion"></span>
         <p>
           Cada trámite requiere atención particular.
-          <strong>Cuenta con orientación durante el proceso.</strong>
+          <strong>
+            Cuenta con orientación y acompañamiento durante todo el proceso.
+          </strong>
         </p>
         <span class="cierre-decoracion"></span>
       </div>
@@ -231,6 +276,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* SECCIÓN */
 .seccion-tramites {
   position: relative;
   width: 100%;
@@ -301,63 +347,59 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  align-items: stretch;
 }
 
-/* TARJETAS Y APARICIÓN */
+/* TARJETAS */
 .tramite-card {
   position: relative;
-  min-height: 250px;
-  padding: 27px 25px 30px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 260px;
+  padding: 27px 25px 34px;
   overflow: hidden;
-  background: rgba(255, 255, 255, .9);
+  background: rgba(255, 255, 255, .95);
   border: 1px solid #E8DADA;
   border-radius: 17px;
   box-shadow: 0 8px 25px rgba(100, 0, 0, .035);
   box-sizing: border-box;
 
-  opacity: 0;
-  transform: translateY(35px);
+  /* VISIBLES INCLUSO ANTES DE LA ANIMACIÓN */
+  opacity: 1;
+  transform: translateY(0);
 
   transition:
-    opacity .7s ease,
-    transform .7s cubic-bezier(.2, .8, .2, 1),
+    opacity .65s ease,
+    transform .65s cubic-bezier(.2, .8, .2, 1),
     border-color .35s ease,
     box-shadow .35s ease;
 }
 
-/* TARJETA VISIBLE */
+/* ANIMACIÓN DE ENTRADA */
 .tramite-card.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* RETRASO PROGRESIVO */
-.tramite-card:nth-child(1) {
+/* ESTADO INICIAL SOLO SI EL OBSERVADOR ESTÁ ACTIVO */
+@media (prefers-reduced-motion: no-preference) {
+  .tramite-card:not(.visible) {
+    transform: translateY(18px);
+  }
+}
+
+/* RETARDOS */
+.tramite-card:nth-child(3n + 1) {
   transition-delay: 0s;
 }
 
-.tramite-card:nth-child(2) {
+.tramite-card:nth-child(3n + 2) {
   transition-delay: .08s;
 }
 
-.tramite-card:nth-child(3) {
+.tramite-card:nth-child(3n) {
   transition-delay: .16s;
-}
-
-.tramite-card:nth-child(4) {
-  transition-delay: .08s;
-}
-
-.tramite-card:nth-child(5) {
-  transition-delay: .16s;
-}
-
-.tramite-card:nth-child(6) {
-  transition-delay: .24s;
-}
-
-.tramite-card:nth-child(7) {
-  transition-delay: .32s;
 }
 
 /* HOVER */
@@ -367,6 +409,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 16px 35px rgba(100, 0, 0, .09);
 }
 
+/* SUPERIOR */
 .tramite-superior {
   display: flex;
   align-items: center;
@@ -383,12 +426,14 @@ onBeforeUnmount(() => {
   opacity: .75;
 }
 
+/* ICONOS */
 .tramite-icono {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 52px;
   height: 52px;
+  flex-shrink: 0;
   color: #BF0000;
   background: #FCEEEE;
   border-radius: 15px;
@@ -413,6 +458,7 @@ onBeforeUnmount(() => {
   stroke-linejoin: round;
 }
 
+/* TEXTOS */
 .tramite-categoria {
   display: block;
   margin-bottom: 8px;
@@ -421,24 +467,27 @@ onBeforeUnmount(() => {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
+  line-height: 1.6;
 }
 
 .tramite-card h3 {
   margin: 0 0 12px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .tramite-card p {
-  max-width: 340px;
+  max-width: 100%;
   margin: 0;
   color: #686868;
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
   line-height: 1.8;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* LÍNEA INFERIOR */
@@ -458,7 +507,7 @@ onBeforeUnmount(() => {
   transform: scaleX(1);
 }
 
-/* TARJETA DESTACADA */
+/* DESTACADA */
 .tramite-destacado {
   background: linear-gradient(145deg, #FFFFFF, #FCEEEE);
 }
@@ -502,7 +551,7 @@ onBeforeUnmount(() => {
   }
 
   .tramite-card {
-    min-height: 235px;
+    min-height: 245px;
   }
 }
 
@@ -531,7 +580,7 @@ onBeforeUnmount(() => {
 
   .tramite-card {
     min-height: auto;
-    padding: 23px 21px 27px;
+    padding: 23px 21px 29px;
     border-radius: 14px;
   }
 
