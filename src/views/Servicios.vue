@@ -370,7 +370,7 @@ onUnmounted(() => {
   line-height: 1.6;
   margin: 0;
   text-align: justify;
-   text-align-last: left;
+  text-align-last: left;
   word-spacing: normal;
   letter-spacing: -0.2px;
   line-height: 1.5;
