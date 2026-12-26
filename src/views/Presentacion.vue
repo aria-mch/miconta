@@ -5,7 +5,6 @@ import logoSitio from '../assets/images/logo-sitioB.png'
 
 const conceptos = [
   'Claridad en cada proceso.',
-  'Confianza en cada proceso.',
   'Acompañamiento en cada proceso.'
 ]
 
@@ -365,9 +364,9 @@ onUnmounted(() => {
   color: var(--blanco);
 
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(50px, 6vw, 82px);
+  font-size: clamp(48px, 4.9vw, 62px);
   font-weight: 500;
-  line-height: .99;
+  line-height: 1;
   letter-spacing: -1.5px;
 }
 
@@ -1162,6 +1161,213 @@ onUnmounted(() => {
   .presentacion-texto h1 span {
     animation: none;
   }
+}
+
+/* ========================================
+   TABLETS: IPAD MINI, IPAD PRO Y SURFACE PRO
+======================================== */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .presentacion {
+    min-height: clamp(620px, calc(100svh - 185px), 950px);
+    height: auto;
+    align-items: center;
+  }
+
+  /* CONTENIDO GENERAL */
+
+  .presentacion-contenido {
+    width: 100%;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 12px;
+
+    padding: 30px 5%;
+    margin: auto;
+  }
+
+  /* TEXTO */
+
+  .presentacion-texto {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .presentacion-texto h1 {
+    margin: 0 0 14px;
+    font-size: clamp(40px, 5.2vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+  }
+
+  .concepto-animado {
+    min-height: 32px;
+    font-size: clamp(19px, 2.3vw, 24px);
+  }
+
+  .presentacion-texto p {
+    max-width: 100%;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .presentacion-firma {
+    margin-top: 24px;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .firma-linea {
+    width: 25px;
+  }
+
+  /* GRÁFICO */
+
+  .presentacion-grafico {
+    width: 100%;
+    min-height: 350px;
+    margin: 0;
+  }
+
+  .orbita-externa {
+    width: clamp(270px, 34vw, 330px);
+    height: clamp(270px, 34vw, 330px);
+  }
+
+  .orbita-media {
+    width: clamp(220px, 28vw, 270px);
+    height: clamp(220px, 28vw, 270px);
+  }
+
+  .orbita-interna {
+    width: clamp(165px, 22vw, 210px);
+    height: clamp(165px, 22vw, 210px);
+  }
+
+  .grafico-logo {
+    width: clamp(155px, 20vw, 190px);
+    height: 210px;
+  }
+
+  .grafico-rayo {
+    width: 43px;
+    height: 72px;
+    left: calc(50% + 62px);
+  }
+
+  .grafico-iniciales {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .grafico-iniciales span:first-child {
+    font-size: clamp(18px, 2.2vw, 23px);
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  .grafico-iniciales span:last-child {
+    font-size: 7px;
+  }
+
+  /* ELEMENTOS DECORATIVOS */
+
+  .circulo-grande {
+    width: 570px;
+    height: 570px;
+    right: -190px;
+  }
+
+  .circulo-mediano {
+    width: 440px;
+    height: 440px;
+    right: -140px;
+  }
+
+  .circulo-pequeno {
+    width: 310px;
+    height: 310px;
+    right: -90px;
+  }
+
+  .fondo-brillo {
+    width: 500px;
+    height: 500px;
+    right: -160px;
+  }
+}
+
+/* ========================================
+   IPAD MINI: 768 PX
+======================================== */
+
+@media (min-width: 701px) and (max-width: 800px) {
+
+  .presentacion-contenido {
+    grid-template-columns: 1.1fr .9fr;
+    padding: 25px 4%;
+    gap: 5px;
+  }
+
+  .presentacion-texto h1 {
+    font-size: clamp(39px, 5.5vw, 45px);
+  }
+
+  .presentacion-texto p {
+    font-size: 12px;
+  }
+
+  .presentacion-grafico {
+    min-height: 310px;
+  }
+
+  .grafico-logo {
+    width: 150px;
+    height: 185px;
+  }
+
+  .grafico-rayo {
+    left: calc(50% + 52px);
+  }
+}
+
+/* ========================================
+   CENTRADO DE IDENTIDAD EN TODOS LOS DISPOSITIVOS
+======================================== */
+
+.grafico-iniciales {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.grafico-iniciales span:first-child {
+  display: block;
+  width: 100%;
+  text-align: center;
+
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+  line-height: 1.3;
+}
+
+.grafico-iniciales span:last-child {
+  width: 100%;
+  text-align: center;
 }
 
 </style>
