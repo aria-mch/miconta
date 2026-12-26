@@ -12,57 +12,47 @@ const servicios = [
   {
     id: 1,
     nombre: 'SAT',
-    categoria: 'Asesoría fiscal',
+    categoria: 'SERVICIOS FISCALES',
     descripcion:
-      'Orientación para personas físicas y negocios en materia fiscal y tributaria.',
+      'Asesoría, gestión y cumplimiento de obligaciones fiscales para personas físicas y negocios.',
     detalle:
-      'Acompañamiento para comprender las obligaciones fiscales, resolver dudas y conocer los procedimientos relacionados con el Servicio de Administración Tributaria.',
+      'Servicios de asesoría fiscal, elaboración y presentación de declaraciones, facturación electrónica, devoluciones de impuestos, regularización de obligaciones, actualización de información fiscal y gestión de trámites ante el Servicio de Administración Tributaria (SAT).',
     imagen:
       imagenSAT
   },
   {
     id: 2,
     nombre: 'IMSS',
-    categoria: 'Seguridad social',
+    categoria: 'SEGURIDAD SOCIAL',
     descripcion:
-      'Orientación sobre obligaciones y procedimientos relacionados con la seguridad social.',
+      'Gestión y asesoría en materia de seguridad social para patrones y contribuyentes.',
     detalle:
-      'Asesoría para comprender los aspectos administrativos y patronales relacionados con el Instituto Mexicano del Seguro Social, así como orientación sobre los procesos correspondientes.',
+      'Acompañamiento en trámites y procesos administrativos relacionados con el Instituto Mexicano del Seguro Social, incluyendo movimientos afiliatorios, determinación de cuotas obrero-patronales y cumplimiento de obligaciones patronales.',
     imagen:
       imagenIMSS
   },
   {
     id: 3,
     nombre: 'COFEPRIS',
-    categoria: 'Gestión administrativa',
+    categoria: 'GESTIÓN ADMINISTRATIVA',
     descripcion:
-      'Orientación sobre requisitos y procedimientos relacionados con la regulación sanitaria.',
+      'Asesoría y gestión de trámites administrativos ante COFEPRIS.',
     detalle:
-      'Asesoría y acompañamiento en asuntos administrativos relacionados con la Comisión Federal para la Protección contra Riesgos Sanitarios.',
+      'Acompañamiento en la integración de requisitos y realización de trámites ante la Comisión Federal para la Protección contra Riesgos Sanitarios (COFEPRIS), incluyendo avisos y gestiones administrativas relacionadas con sus disposiciones aplicables.',
     imagen:
       imagenCOFEPRIS
   },
   {
     id: 4,
     nombre: 'SEFIN',
-    categoria: 'Obligaciones estatales',
+    categoria: 'OBLIGACIONES ESTATALES',
     descripcion:
-      'Orientación en asuntos fiscales y administrativos de ámbito estatal.',
+      'Asesoría y gestión de obligaciones fiscales de ámbito estatal.',
     detalle:
-      'Acompañamiento para comprender obligaciones y procedimientos relacionados con la Secretaría de Finanzas y las disposiciones estatales aplicables.',
+      'Acompañamiento en el cumplimiento de obligaciones estatales, presentación de declaraciones, gestión del Impuesto Sobre Nóminas (ISN) y trámites administrativos ante la Secretaría de Finanzas correspondiente.',
     imagen:
       imagenSEFIN
-  },
-  {
-  id: 5,
-  nombre: 'OTROS',
-  categoria: 'Servicios complementarios',
-  descripcion:
-    'Orientación en otros asuntos administrativos y personales.',
-  detalle:
-    'Atención y orientación en temas relacionados con AFORE, constancias, adeudos y otras consultas, de acuerdo con las necesidades de cada persona.',
-  imagen: imagenAsesoria
-}
+  }
 ]
 
 const indiceActual = ref(0)
@@ -140,14 +130,15 @@ onUnmounted(() => {
 
     <header class="encabezado-servicios">
       <span class="etiqueta-servicios">
-        SOLUCIONES PROFESIONALES
+        ¿CÓMO PODEMOS AYUDARTE?
       </span>
 
       <h2>Nuestros servicios</h2>
 
       <p>
-        Asesoría y acompañamiento profesional para atender
-        tus necesidades fiscales, contables y administrativas.
+        Una oferta de servicios contables, fiscales y administrativos 
+        enfocada en el cumplimiento de obligaciones, la gestión de trámites
+        y la atención de cada contribuyente.
       </p>
     </header>
 
