@@ -50,15 +50,15 @@ onUnmounted(() => {
       <header class="perfil-encabezado">
         <div class="perfil-etiqueta">
           <span></span>
-          CONOCE MI TRAYECTORIA
+          Detrás de Mi Conta Brenda
           <span></span>
         </div>
 
         <h2>Perfil profesional</h2>
 
         <p>
-          Preparación, experiencia y compromiso para ofrecer
-          soluciones contables y fiscales.
+          Una formación profesional respaldada por 
+          experiencia y actualización constante.
         </p>
       </header>
 
@@ -91,6 +91,7 @@ onUnmounted(() => {
 
           <h3>Formación académica</h3>
           <p>Licenciatura en Contaduría Pública.</p>
+          <p><strong>Céd. Prof. 15549765</strong></p>
 
           <span class="tarjeta-linea"></span>
         </article>
@@ -170,16 +171,16 @@ onUnmounted(() => {
         <!-- IDENTIFICACIÓN -->
         <div class="perfil-sello">
           <span class="sello-nombre">Brenda García</span>
-
-          <span class="sello-cedula">
-            Céd. Prof. 0000000000
-          </span>
-
           <span class="sello-profesion">
             <i></i>
             CONTADOR PÚBLICO
             <i></i>
           </span>
+          <!-- <span class="sello-cedula">
+            Céd. Prof. 15549765
+          </span>-->
+
+          
         </div>
 
       </div>
@@ -187,19 +188,19 @@ onUnmounted(() => {
       <!-- DESCRIPCIÓN -->
       <div class="perfil-descripcion">
         <p>
-          Soy Brenda García, contadora pública con experiencia
-          en asesoría contable, fiscal y administrativa. Me
-          especializo en acompañar a personas físicas,
-          emprendedores y pequeños negocios en el cumplimiento
-          de sus obligaciones.
+          Soy Brenda García, Contadora Pública y fundadora de Mi Conta Brenda. 
+          Me dedico a brindar servicios de asesoría contable y fiscal, 
+          acompañando a personas físicas, emprendedores y negocios 
+          en el cumplimiento de sus obligaciones y la gestión de sus trámites.
+        
         </p>
 
         <p>
-          A lo largo de mi trayectoria he desarrollado
-          conocimientos en gestión contable, trámites ante
-          instituciones y orientación a contribuyentes,
-          procurando brindar siempre una atención clara,
-          cercana y profesional.
+          A lo largo de mi trayectoria he desarrollado experiencia en procesos contables, 
+          declaraciones fiscales, trámites ante instituciones y orientación a contribuyentes. 
+          Mi trabajo se distingue por la atención personalizada, la comunicación clara y 
+          el compromiso de ofrecer soluciones de acuerdo con las necesidades de cada cliente.
+          
         </p>
       </div>
 
@@ -344,7 +345,7 @@ onUnmounted(() => {
   box-shadow: 0 8px 22px rgba(54, 30, 28, .13);
   opacity: 0;
   transform: translateY(45px);
-  transition: box-shadow .4s ease;
+  box-shadow: 0 8px 22px rgba(54, 30, 28, .13);
 }
 
 /* ANIMACIÓN ACTIVADA POR VISIBILIDAD */
@@ -374,7 +375,8 @@ onUnmounted(() => {
 /* EFECTO AL PASAR EL CURSOR */
 
 .perfil-tarjeta:hover {
-  box-shadow: 0 12px 28px rgba(54, 30, 28, .18);
+  box-shadow: 0 12px 26px rgba(54, 30, 28, .18),
+              0 3px 8px rgba(54, 30, 28, .08);
   z-index: 5;
 }
 
@@ -396,8 +398,14 @@ onUnmounted(() => {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke .35s ease, transform .35s ease;
 }
 
+/* ICONOS EN ROJO AL PASAR EL CURSOR */
+.perfil-tarjeta:hover svg {
+ stroke: #BF0000;
+  fill:rgba(54, 30, 28, 0);
+}
 .perfil-tarjeta h3 {
   margin: 0 0 13px;
   color: #211719;
@@ -413,6 +421,10 @@ onUnmounted(() => {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 17px;
   line-height: 1.35;
+}
+.tarjeta-formacion p strong {
+  font-weight: 700;
+  font-style: normal;
 }
 
 .tarjeta-linea {
@@ -510,7 +522,9 @@ onUnmounted(() => {
   color: #292020;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 21px;
-  line-height: 1.35;
+  line-height: 1.5;
+   text-align: justify;
+  text-justify: inter-word;
 }
 
 .perfil-descripcion p:last-child {
