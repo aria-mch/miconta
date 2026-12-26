@@ -172,8 +172,9 @@ onUnmounted(() => {
           </h3>
 
           <p>
-            Nuestra esencia se refleja en la manera en que escuchamos,
-            orientamos y acompañamos a cada cliente.
+            Nuestra esencia se refleja en la manera en que atendemos,
+            orientamos y damos seguimiento a cada cliente, procurando que cada servicio
+            se desarrolle con claridad, responsabilidad y compromiso.
           </p>
         </div>
 
@@ -184,8 +185,8 @@ onUnmounted(() => {
             <div class="contenido-principio">
               <h4>Atención personalizada</h4>
               <p>
-                Escuchamos y comprendemos las necesidades de cada cliente
-                para ofrecer una atención acorde con su situación.
+                Escuchamos y comprendemos las necesidades de cada cliente 
+                para brindar orientación y soluciones acordes con su situación particular.
               </p>
             </div>
             <span class="flecha-principio" aria-hidden="true">↗</span>
@@ -196,8 +197,8 @@ onUnmounted(() => {
             <div class="contenido-principio">
               <h4>Claridad en cada proceso</h4>
               <p>
-                Explicamos la información y los procedimientos de manera
-                sencilla, para que cada persona conozca sus opciones
+                Proporcionamos información y explicamos los procedimientos de manera 
+                clara y sencilla, para que cada persona conozca sus opciones, obligaciones 
                 y responsabilidades.
               </p>
             </div>
@@ -209,9 +210,8 @@ onUnmounted(() => {
             <div class="contenido-principio">
               <h4>Actualización constante</h4>
               <p>
-                Procuramos mantenernos al día en materia fiscal y contable
-                para ofrecer orientación conforme a las disposiciones
-                aplicables.
+                Mantenemos una preparación y actualización continua en materia contable 
+                y fiscal, para brindar orientación con base en las disposiciones vigentes.
               </p>
             </div>
             <span class="flecha-principio" aria-hidden="true">↗</span>
@@ -516,6 +516,7 @@ onUnmounted(() => {
   color: var(--color-texto-secundario);
   font-size: 13px;
   line-height: 1.85;
+  text-align: justify;
 }
 
 /* ========================================
@@ -566,6 +567,7 @@ onUnmounted(() => {
   color: var(--color-texto-secundario);
   font-size: 12px;
   line-height: 1.8;
+  text-align: justify;
 }
 
 .flecha-principio {
