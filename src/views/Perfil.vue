@@ -511,19 +511,22 @@ onUnmounted(() => {
 ======================================== */
 
 .perfil-descripcion {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 850px;
   margin: 85px auto 0;
-  padding: 8px 0 8px 30px;
+  padding: 12px 35px;
   border-left: 3px solid var(--color-principal);
+  border-right: 3px solid var(--color-principal);
 }
 
 .perfil-descripcion p {
-  margin: 0 0 22px;
+   margin: 0 0 22px;
   color: #292020;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 21px;
   line-height: 1.5;
-   text-align: justify;
+  text-align: justify;
   text-justify: inter-word;
 }
 
@@ -749,7 +752,7 @@ onUnmounted(() => {
 
   .perfil-descripcion {
     margin-top: 40px;
-    padding-left: 18px;
+  padding: 10px 18px;
   }
 
   .perfil-descripcion p {
