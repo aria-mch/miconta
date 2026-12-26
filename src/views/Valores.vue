@@ -78,9 +78,10 @@ onUnmounted(() => {
         </div>
 
         <p>
-          Creemos que detrás de cada cifra hay personas, proyectos y metas.
-          Por eso, nuestra labor se construye sobre valores sólidos y
-          principios que guían cada decisión.
+          Creemos que detrás de cada cifra hay personas, proyectos y objetivos. 
+          Por eso, nuestro trabajo se basa en principios que orientan cada servicio y 
+          nos permiten construir relaciones profesionales basadas en la 
+          confianza, el respeto y el compromiso.
         </p>
       </header>
 
@@ -107,8 +108,8 @@ onUnmounted(() => {
             <div>
               <h4>Honestidad</h4>
               <p>
-                Actuamos con transparencia e integridad, brindando
-                información clara y soluciones acordes con cada situación.
+                Actuamos con transparencia e integridad, ofreciendo información clara y 
+                orientación profesional de acuerdo con las necesidades de cada contribuyente.
               </p>
             </div>
             <span class="simbolo-item" aria-hidden="true">↗</span>
@@ -119,8 +120,8 @@ onUnmounted(() => {
             <div>
               <h4>Compromiso</h4>
               <p>
-                Nos involucramos en cada asunto con dedicación,
-                procurando responder a las necesidades de nuestros clientes.
+                Nos involucramos en cada servicio con dedicación y disposición, 
+                procurando brindar atención oportuna y dar seguimiento a cada gestión.
               </p>
             </div>
             <span class="simbolo-item" aria-hidden="true">↗</span>
@@ -131,8 +132,8 @@ onUnmounted(() => {
             <div>
               <h4>Responsabilidad</h4>
               <p>
-                Asumimos nuestro trabajo con seriedad, cuidado y atención
-                a los detalles, reconociendo la importancia de cada gestión.
+                Desarrollamos nuestro trabajo con dedicación, organización y atención a los detalles, 
+                reconociendo la importancia de cada obligación y trámite.
               </p>
             </div>
             <span class="simbolo-item" aria-hidden="true">↗</span>
@@ -143,8 +144,8 @@ onUnmounted(() => {
             <div>
               <h4>Confianza</h4>
               <p>
-                Fomentamos relaciones profesionales basadas en la
-                comunicación, la discreción y el trato cercano.
+                Construimos relaciones profesionales a través de la comunicación clara, 
+                la confidencialidad y el trato cercano.
               </p>
             </div>
             <span class="simbolo-item" aria-hidden="true">↗</span>
@@ -153,7 +154,7 @@ onUnmounted(() => {
         </div>
 
         <div class="pie-bloque-valores">
-          <span>MI CONTA BRENDA</span>
+          <span>#MI CONTA BRENDA</span>
           <span>TRANSPARENCIA · COMPROMISO · CONFIANZA</span>
         </div>
 
@@ -265,6 +266,13 @@ onUnmounted(() => {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
+}
+
+/* CENTRAR DESCRIPCIÓN DEL ENCABEZADO */
+.encabezado-valores > p {
+  text-align: justify;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ========================================
@@ -438,6 +446,7 @@ onUnmounted(() => {
   color: rgba(255, 255, 255, 0.8);
   font-size: 12px;
   line-height: 1.8;
+  text-align: justify;
 }
 
 .simbolo-item {
