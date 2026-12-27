@@ -254,23 +254,30 @@ onUnmounted(() => {
 }
 
 .etiqueta-servicios {
-  color: #BF0000;
-  font-size: 0.75rem;
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 0.19em;
 }
-
 .encabezado-servicios h2 {
-  color: #252525 !important;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  margin: 12px 0;
+  margin: 0;
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
-
 .encabezado-servicios p {
-  color: #666666 !important;
-  font-size: 1rem;
-  line-height: 1.7;
+  max-width: 470px;
+  margin: 23px auto 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 
 .carrusel-servicios {
@@ -507,6 +514,14 @@ onUnmounted(() => {
 }
 
 @media (max-width: 480px) {
+  .encabezado-servicios h2 {
+  font-size: 2.5rem;
+}
+
+.encabezado-servicios p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
   .seccion-servicios {
     padding-left: 16px;
     padding-right: 16px;
