@@ -1,4 +1,4 @@
-﻿
+﻿```vue
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 
@@ -232,7 +232,7 @@ onUnmounted(() => {
 
       <p>
         Nuestra experiencia profesional nos ha permitido acompañar a personas,
-        profesionistas y negocios en diferentes regiones de México y Estados Unidos, 
+        profesionistas y negocios en diferentes regiones de México y Estados Unidos,
         brindando atención presencial y en línea.
       </p>
 
@@ -383,7 +383,7 @@ onUnmounted(() => {
       <span class="linea-cierre"></span>
 
       <p>
-       Nuestra presencia llega más lejos,
+        Nuestra presencia llega más lejos,
         <strong>nuestro compromiso permanece cerca de ti.</strong>
       </p>
 
@@ -410,41 +410,43 @@ onUnmounted(() => {
   margin: 0 auto 65px;
   text-align: center;
 }
-.intro-cobertura p{
+
+.intro-cobertura p {
   text-align: justify;
 }
 
 .sobrelinea-cobertura {
   display: inline-block;
   margin-bottom: 20px;
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: .19em;
 }
 
 .intro-cobertura h2 {
   margin: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(43px, 5.5vw, 72px);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
   font-weight: 600;
-  line-height: 0.99;
+  line-height: 1.05;
+  letter-spacing: -.035em;
 }
 
 .intro-cobertura h2 span {
   display: block;
   margin-top: 7px;
-  color: #BF0000;
+  color: var(--color-principal);
 }
 
 .intro-cobertura p {
   max-width: 600px;
   margin: 25px auto 0;
   color: #666;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
-  line-height: 1.9;
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
+  line-height: 1.75;
 }
 
 /* CONTENEDOR DEL MAPA */
@@ -467,18 +469,20 @@ onUnmounted(() => {
 }
 
 .etiqueta-mapa {
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: .19em;
 }
 
 .cabecera-mapa h3 {
   margin: 7px 0 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
+  font-family: var(--fuente-marca);
+  font-size: 2.25rem;
   font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.025em;
 }
 
 .estado-mapa {
@@ -486,8 +490,8 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   color: #777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  font-family: var(--fuente-principal);
+  font-size: .75rem;
 }
 
 .estado-mapa span {
@@ -517,19 +521,20 @@ onUnmounted(() => {
   background: #FAF7F7;
   border: 1px solid transparent;
   border-radius: 4px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  font-family: var(--fuente-principal);
+  font-size: .75rem;
+  font-weight: 500;
   cursor: pointer;
   transition: all .25s ease;
 }
 
 .filtros-mapa button:hover {
-  color: #BF0000;
+  color: var(--color-principal);
   background: #FCEEEE;
 }
 
 .filtros-mapa button.seleccionado {
-  color: #BF0000;
+  color: var(--color-principal);
   background: #FCEEEE;
   border-color: #E8DADA;
   font-weight: 700;
@@ -595,19 +600,19 @@ onUnmounted(() => {
   width: 35px;
   height: 35px;
   flex-shrink: 0;
-  color: #BF0000;
+  color: var(--color-principal);
   background: #FCEEEE;
   border-radius: 50%;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .instruccion-mapa p {
   max-width: 230px;
   margin: 0;
   color: #777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  line-height: 1.9;
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
+  line-height: 1.75;
 }
 
 .encabezado-localidades {
@@ -630,18 +635,20 @@ onUnmounted(() => {
 }
 
 .titulo-directorio > span {
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: .19em;
 }
 
 .titulo-directorio strong {
   color: #252525;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
+  font-family: var(--fuente-marca);
+  font-size: 1.875rem;
   font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.025em;
 }
 
 .detalle-directorio {
@@ -656,10 +663,10 @@ onUnmounted(() => {
   justify-content: center;
   width: 25px;
   height: 25px;
-  color: #BF0000;
+  color: var(--color-principal);
   background: #FCEEEE;
   border-radius: 50%;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1;
   transition: transform .25s ease, background .25s ease;
 }
@@ -737,8 +744,9 @@ onUnmounted(() => {
 .nombre-localidad strong {
   overflow: hidden;
   color: #333;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
+  font-family: var(--fuente-principal);
+  font-size: .82rem;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -746,15 +754,16 @@ onUnmounted(() => {
 .nombre-localidad small {
   overflow: hidden;
   color: #888;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  font-family: var(--fuente-principal);
+  font-size: .72rem;
+  font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .flecha-localidad {
-  color: #BF0000;
-  font-size: 15px;
+  color: var(--color-principal);
+  font-size: .94rem;
   opacity: 0;
   transition: opacity .2s ease;
 }
@@ -781,13 +790,15 @@ onUnmounted(() => {
 
 .cierre-cobertura p {
   color: #777;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  font-family: var(--fuente-marca);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
   text-align: center;
 }
 
 .cierre-cobertura strong {
-  color: #BF0000;
+  color: var(--color-principal);
   font-weight: 600;
 }
 
@@ -822,16 +833,16 @@ onUnmounted(() => {
   }
 
   .sobrelinea-cobertura {
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: .65rem;
+    letter-spacing: .15em;
   }
 
   .intro-cobertura h2 {
-    font-size: 46px;
+    font-size: 2.5rem;
   }
 
   .intro-cobertura p {
-    font-size: 14px;
+    font-size: .88rem;
   }
 
   .cabecera-mapa {
@@ -841,15 +852,15 @@ onUnmounted(() => {
   }
 
   .etiqueta-mapa {
-    font-size: 9px;
+    font-size: .6rem;
   }
 
   .cabecera-mapa h3 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 
   .estado-mapa {
-    font-size: 8px;
+    font-size: .6rem;
   }
 
   .filtros-mapa {
@@ -860,7 +871,7 @@ onUnmounted(() => {
   .filtros-mapa button {
     gap: 5px;
     padding: 9px 8px;
-    font-size: 8px;
+    font-size: .6rem;
   }
 
   .area-mapa {
@@ -876,15 +887,15 @@ onUnmounted(() => {
   }
 
   .instruccion-mapa p {
-    font-size: 12px;
+    font-size: .78rem;
   }
 
   .titulo-directorio strong {
-    font-size: 25px;
+    font-size: 1.55rem;
   }
 
   .titulo-directorio > span {
-    font-size: 9px;
+    font-size: .6rem;
   }
 
   .lista-localidades {
@@ -892,11 +903,11 @@ onUnmounted(() => {
   }
 
   .nombre-localidad strong {
-    font-size: 11px;
+    font-size: .72rem;
   }
 
   .nombre-localidad small {
-    font-size: 9px;
+    font-size: .6rem;
   }
 
   .cierre-cobertura {
@@ -904,7 +915,7 @@ onUnmounted(() => {
   }
 
   .cierre-cobertura p {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .linea-cierre {
@@ -954,14 +965,14 @@ onUnmounted(() => {
   gap: 5px;
   min-width: 145px;
   padding: 4px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--fuente-principal);
 }
 
 .popup-etiqueta {
-  color: #BF0000;
-  font-size: 10px;
+  color: var(--color-principal);
+  font-size: .65rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: .08em;
 }
 
 .popup-etiqueta.anterior {
@@ -970,15 +981,17 @@ onUnmounted(() => {
 
 .popup-ubicacion strong {
   color: #252525;
-  font-size: 14px;
+  font-size: .88rem;
+  font-weight: 700;
 }
 
 .popup-ubicacion > span:nth-of-type(2) {
   color: #777;
-  font-size: 11px;
+  font-size: .72rem;
 }
 
 .leaflet-popup-content {
   margin: 12px 15px;
 }
 </style>
+```
