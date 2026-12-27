@@ -12,15 +12,25 @@
  */
 
 export const disponibilidad = {
+  2026: {
+    mesesSaturados: [],
+    fechasSaturadas: [
+      '2026-12-28'
+    ],
+    fechasDescanso: [
+      '2026-12-31'
+    ]
+  },
+
   2027: {
     mesesSaturados: [4, 12],
-
     fechasSaturadas: [
-      '2027-01-14',
-      '2027-01-15',
-      '2027-01-18',
-      '2027-01-19',
-      '2027-01-20'
+      '2027-01-04',
+      '2027-01-08'
+    ],
+    fechasDescanso: [
+      '2027-01-01',
+      '2027-01-05'
     ]
   }
 }
