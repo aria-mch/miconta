@@ -1,4 +1,4 @@
-﻿
+﻿```vue
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import retrato from '../assets/images/foto1.jpg'
@@ -242,9 +242,10 @@ onUnmounted(() => {
   justify-content: center;
   gap: 16px;
   color: var(--color-principal);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
+  font-family: var(--fuente-principal);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .19em;
 }
 
 .perfil-etiqueta span {
@@ -257,22 +258,21 @@ onUnmounted(() => {
 .perfil-encabezado h2 {
   margin: 10px 0 5px;
   color: #211719;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(43px, 5vw, 64px);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
   line-height: 1.05;
   font-weight: 600;
-  letter-spacing: -1px;
+  letter-spacing: -.035em;
 }
 
 .perfil-encabezado p {
   max-width: 650px;
   margin: 8px auto 0;
   color: #382b2b;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(17px, 1.8vw, 22px);
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
   font-style: italic;
-  line-height: 1.3;
-  
+  line-height: 1.75;
 }
 
 /* ========================================
@@ -383,10 +383,10 @@ onUnmounted(() => {
 .tarjeta-numero {
   width: 100%;
   color: var(--color-principal);
-  font-family: Georgia, serif;
-  font-size: 13px;
+  font-family: var(--fuente-principal);
+  font-size: .65rem;
   font-weight: 700;
-  letter-spacing: .8px;
+  letter-spacing: .15em;
 }
 
 .perfil-tarjeta svg {
@@ -406,22 +406,24 @@ onUnmounted(() => {
  stroke: #BF0000;
   fill:rgba(54, 30, 28, 0);
 }
+
 .perfil-tarjeta h3 {
   margin: 0 0 13px;
   color: #211719;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 22px;
-  line-height: 1.05;
+  font-family: var(--fuente-principal);
+  font-size: 1rem;
+  line-height: 1.4;
   font-weight: 700;
 }
 
 .perfil-tarjeta p {
   margin: 0;
   color: #382b2b;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 17px;
-  line-height: 1.35;
+  font-family: var(--fuente-principal);
+  font-size: .82rem;
+  line-height: 1.75;
 }
+
 .tarjeta-formacion p strong {
   font-weight: 700;
   font-style: normal;
@@ -482,9 +484,10 @@ onUnmounted(() => {
 
 .sello-nombre {
   color: #fff8f0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 32px;
+  font-family: var(--fuente-marca);
+  font-size: 1.8rem;
   font-style: italic;
+  font-weight: 600;
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -495,8 +498,10 @@ onUnmounted(() => {
   align-items: center;
   gap: 9px;
   color: #fff8f0;
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-family: var(--fuente-principal);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .15em;
   white-space: nowrap;
 }
 
@@ -521,11 +526,11 @@ onUnmounted(() => {
 }
 
 .perfil-descripcion p {
-   margin: 0 0 22px;
+  margin: 0 0 22px;
   color: #292020;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 21px;
-  line-height: 1.5;
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
+  line-height: 1.75;
   text-align: justify;
   text-justify: inter-word;
 }
@@ -582,11 +587,11 @@ onUnmounted(() => {
   }
 
   .perfil-tarjeta h3 {
-    font-size: 19px;
+    font-size: .95rem;
   }
 
   .perfil-tarjeta p {
-    font-size: 15px;
+    font-size: .78rem;
   }
 
   .tarjeta-formacion,
@@ -624,8 +629,8 @@ onUnmounted(() => {
 
   .perfil-etiqueta {
     gap: 10px;
-    font-size: 9px;
-    letter-spacing: 1.8px;
+    font-size: .65rem;
+    letter-spacing: .15em;
   }
 
   .perfil-etiqueta span {
@@ -633,12 +638,12 @@ onUnmounted(() => {
   }
 
   .perfil-encabezado h2 {
-    font-size: 42px;
-    letter-spacing: -1px;
+    font-size: 2.5rem;
+    letter-spacing: -.035em;
   }
 
   .perfil-encabezado p {
-    font-size: 17px;
+    font-size: .88rem;
   }
 
   .perfil-escenario {
@@ -648,10 +653,12 @@ onUnmounted(() => {
     align-items: center;
     gap: 18px;
   }
+
   .sello-cedula {
-    font-size: 9px;
-    letter-spacing: .8px;
+    font-size: .65rem;
+    letter-spacing: .08em;
   }
+
   /* FOTOGRAFÍA */
 
   .perfil-marco {
@@ -690,13 +697,13 @@ onUnmounted(() => {
   }
 
   .sello-nombre {
-    font-size: 27px;
+    font-size: 1.55rem;
   }
 
   .sello-profesion {
     gap: 6px;
-    font-size: 8px;
-    letter-spacing: 1.5px;
+    font-size: .6rem;
+    letter-spacing: .12em;
   }
 
   .sello-profesion i {
@@ -737,11 +744,11 @@ onUnmounted(() => {
   }
 
   .perfil-tarjeta h3 {
-    font-size: 22px;
+    font-size: 1rem;
   }
 
   .perfil-tarjeta p {
-    font-size: 17px;
+    font-size: .82rem;
   }
 
   .tarjeta-linea {
@@ -752,20 +759,22 @@ onUnmounted(() => {
 
   .perfil-descripcion {
     margin-top: 40px;
-  padding: 10px 18px;
+    padding: 10px 18px;
   }
 
   .perfil-descripcion p {
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: .88rem;
+    line-height: 1.75;
   }
 }
+
 .sello-cedula {
   margin-top: 3px;
   color: #fff8f0;
-  font-size: 10px;
+  font-family: var(--fuente-principal);
+  font-size: .65rem;
   font-weight: 500;
-  letter-spacing: 1px;
+  letter-spacing: .08em;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -792,3 +801,4 @@ onUnmounted(() => {
   }
 }
 </style>
+```
