@@ -8,6 +8,7 @@ import imagenSAT from '../assets/images/sat.png'
 import imagenSEFIN from '../assets/images/sefin.png'
 import Asesorias from '../components/Asesorias.vue'
 import GestionTramites from '../components/GestionTramites.vue'
+import Sectores from '../components/Sectores.vue'
 const servicios = [
   {
     id: 1,
@@ -230,6 +231,7 @@ onUnmounted(() => {
   </section>
    <Asesorias />
    <GestionTramites />
+   <Sectores/>
 </template>
 
 <style scoped>

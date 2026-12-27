@@ -1,35 +1,60 @@
 
 <script setup>
-import { onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 
+const seccion = ref(null)
 let observador = null
 
 onMounted(() => {
-  const tarjetas = document.querySelectorAll(
-    '.seccion-tramites .tramite-card'
-  )
+  if (!seccion.value) return
 
-  // Si no existe IntersectionObserver, las tarjetas
-  // permanecen visibles.
-  if (!('IntersectionObserver' in window)) return
+  const seccionActual = seccion.value
+
+  const tarjetas = seccionActual.querySelectorAll('.tramite-card')
+
+  // Si el navegador no admite IntersectionObserver,
+  // las tarjetas se muestran normalmente.
+  if (!('IntersectionObserver' in window)) {
+    tarjetas.forEach((tarjeta) => tarjeta.classList.add('visible'))
+    return
+  }
 
   observador = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
+        if (entrada.target !== seccionActual) return
+
         if (entrada.isIntersecting) {
-          entrada.target.classList.add('visible')
-          observador.unobserve(entrada.target)
+          // Reinicia las animaciones antes de comenzar.
+          tarjetas.forEach((tarjeta) => {
+            tarjeta.classList.remove('visible')
+          })
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              seccionActual.classList.add('animar')
+
+              tarjetas.forEach((tarjeta) => {
+                tarjeta.classList.add('visible')
+              })
+            })
+          })
+        } else {
+          // Al salir de la sección se prepara nuevamente.
+          seccionActual.classList.remove('animar')
+
+          tarjetas.forEach((tarjeta) => {
+            tarjeta.classList.remove('visible')
+          })
         }
       })
     },
     {
-      threshold: 0.05
+      threshold: 0.12
     }
   )
 
-  tarjetas.forEach((tarjeta) => {
-    observador.observe(tarjeta)
-  })
+  observador.observe(seccionActual)
 })
 
 onBeforeUnmount(() => {
@@ -41,11 +66,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="gestion-tramites" class="seccion-tramites">
+  <section
+    id="gestion-tramites"
+    ref="seccion"
+    class="seccion-tramites"
+  >
     <div class="tramites-contenido">
 
       <!-- ENCABEZADO -->
       <header class="tramites-encabezado">
+
         <span class="tramites-etiqueta">
           <i></i>
           SERVICIOS ADMINISTRATIVOS
@@ -61,6 +91,7 @@ onBeforeUnmount(() => {
           Apoyo y acompañamiento en la gestión de trámites,
           obligaciones y procesos ante distintas instituciones.
         </p>
+
       </header>
 
       <!-- CUADRÍCULA -->
@@ -70,6 +101,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">01</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M5 3h14v18H5z"/>
@@ -78,13 +110,17 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
+
           <span class="tramite-categoria">TRÁMITES FISCALES</span>
+
           <h3>SAT</h3>
+
           <p>
             Trámites fiscales, inscripción y actualización del RFC,
             e.firma, CSD, actualización de obligaciones, declaraciones,
             aclaraciones y cumplimiento fiscal.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -92,6 +128,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">02</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="7" r="3"/>
@@ -100,13 +137,17 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
+
           <span class="tramite-categoria">SEGURIDAD SOCIAL</span>
+
           <h3>IMSS e INFONAVIT</h3>
+
           <p>
             Movimientos afiliatorios, altas y bajas, cuotas
             obrero-patronales y cumplimiento de obligaciones
             de seguridad social.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -114,6 +155,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">03</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M3 21h18M5 21V9l7-5 7 5v12"/>
@@ -121,12 +163,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
+
           <span class="tramite-categoria">IMPUESTOS ESTATALES</span>
+
           <h3>SEFIN</h3>
+
           <p>
             Gestión y cumplimiento de obligaciones fiscales estatales,
             incluyendo el Impuesto Sobre Nóminas (ISN).
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -134,6 +180,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">04</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/>
@@ -141,12 +188,18 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-          <span class="tramite-categoria">GESTIÓN ADMINISTRATIVA SANITARIA</span>
+
+          <span class="tramite-categoria">
+            GESTIÓN ADMINISTRATIVA SANITARIA
+          </span>
+
           <h3>COFEPRIS</h3>
+
           <p>
             Orientación sobre requisitos y gestión de avisos,
             permisos y trámites sanitarios y de publicidad.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -154,6 +207,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">05</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11Z"/>
@@ -161,12 +215,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
+
           <span class="tramite-categoria">GESTIÓN AMBIENTAL</span>
+
           <h3>SAMA</h3>
+
           <p>
             Orientación y acompañamiento en trámites, requisitos
             y procedimientos administrativos en materia ambiental.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -174,6 +232,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">06</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M4 7h16v13H4z"/>
@@ -183,13 +242,19 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-          <span class="tramite-categoria">RECUPERACIÓN DE SALDOS</span>
+
+          <span class="tramite-categoria">
+            RECUPERACIÓN DE SALDOS
+          </span>
+
           <h3>Devoluciones de impuestos</h3>
+
           <p>
             Presentación y seguimiento de solicitudes de devolución
             de saldos a favor, atención de requerimientos
             y aclaraciones ante el SAT.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -197,6 +262,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card tramite-destacado">
           <div class="tramite-superior">
             <span class="tramite-numero">07</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M5 3h14v18H5z"/>
@@ -205,12 +271,16 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
+
           <span class="tramite-categoria">REGULARIZACIÓN FISCAL</span>
+
           <h3>Cumplimiento de obligaciones</h3>
+
           <p>
             Revisión y atención de obligaciones fiscales pendientes,
             declaraciones y omisiones.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -218,6 +288,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">08</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M12 3a9 9 0 0 0 0 18h1.5"/>
@@ -227,12 +298,18 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-          <span class="tramite-categoria">ASESORÍA Y ORIENTACIÓN</span>
+
+          <span class="tramite-categoria">
+            ASESORÍA Y ORIENTACIÓN
+          </span>
+
           <h3>Atención personalizada</h3>
+
           <p>
             Orientación y asesoría en temas fiscales, administrativos,
             laborales y de seguridad social, de acuerdo con cada necesidad.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -240,6 +317,7 @@ onBeforeUnmount(() => {
         <article class="tramite-card">
           <div class="tramite-superior">
             <span class="tramite-numero">09</span>
+
             <div class="tramite-icono">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
@@ -248,12 +326,18 @@ onBeforeUnmount(() => {
               </svg>
             </div>
           </div>
-          <span class="tramite-categoria">CAPACITACIÓN PROFESIONAL</span>
+
+          <span class="tramite-categoria">
+            CAPACITACIÓN PROFESIONAL
+          </span>
+
           <h3>Formación para contadores y profesionales</h3>
+
           <p>
             Capacitación y actualización en temas fiscales,
             contables y administrativos.
           </p>
+
           <span class="tramite-linea"></span>
         </article>
 
@@ -262,12 +346,14 @@ onBeforeUnmount(() => {
       <!-- CIERRE -->
       <div class="tramites-cierre">
         <span class="cierre-decoracion"></span>
+
         <p>
           Cada trámite requiere atención particular.
           <strong>
             Cuenta con orientación y acompañamiento durante todo el proceso.
           </strong>
         </p>
+
         <span class="cierre-decoracion"></span>
       </div>
 
@@ -276,27 +362,39 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* SECCIÓN */
+/* =========================================
+   SECCIÓN GENERAL
+========================================= */
+
 .seccion-tramites {
   position: relative;
   width: 100%;
-  padding: 85px 6% 90px;
+  padding: 95px 6% 100px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, #FCEEEE 0%, transparent 55%),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(252, 238, 238, .85) 0%,
+      transparent 58%
+    ),
     #FFFFFF;
   box-sizing: border-box;
 }
 
 .tramites-contenido {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* ENCABEZADO */
+/* =========================================
+   ENCABEZADO
+========================================= */
+
 .tramites-encabezado {
-  max-width: 720px;
-  margin: 0 auto 55px;
+  max-width: 740px;
+  margin: 0 auto 58px;
   text-align: center;
 }
 
@@ -305,7 +403,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 19px;
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
@@ -314,7 +412,7 @@ onBeforeUnmount(() => {
 }
 
 .tramites-etiqueta i {
-  width: 27px;
+  width: 28px;
   height: 1px;
   background: #CC3535;
 }
@@ -324,159 +422,258 @@ onBeforeUnmount(() => {
   color: #252525;
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(32px, 4vw, 46px);
-  font-weight: 700;
+  font-weight: 750;
   line-height: 1.25;
+  letter-spacing: -.8px;
 }
 
 .tramites-encabezado h2 span {
   display: block;
+  margin-top: 5px;
   color: #BF0000;
 }
 
 .tramites-encabezado p {
-  max-width: 590px;
-  margin: 18px auto 0;
+  max-width: 600px;
+  margin: 19px auto 0;
   color: #777777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-/* CUADRÍCULA */
+/* =========================================
+   CUADRÍCULA
+========================================= */
+
 .tramites-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 23px;
   align-items: stretch;
 }
 
-/* TARJETAS */
+/* =========================================
+   TARJETAS
+========================================= */
+
 .tramite-card {
+  --entrada-x: -65px;
+
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 260px;
-  padding: 27px 25px 34px;
+  min-height: 275px;
+  padding: 28px 26px 37px;
   overflow: hidden;
-  background: rgba(255, 255, 255, .95);
+
+  background: rgba(255, 255, 255, .96);
   border: 1px solid #E8DADA;
   border-radius: 17px;
-  box-shadow: 0 8px 25px rgba(100, 0, 0, .035);
+
+  box-shadow:
+    0 7px 24px rgba(100, 0, 0, .035);
+
   box-sizing: border-box;
 
-  /* VISIBLES INCLUSO ANTES DE LA ANIMACIÓN */
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 0;
+  transform: translateX(var(--entrada-x)) translateY(12px);
 
   transition:
-    opacity .65s ease,
-    transform .65s cubic-bezier(.2, .8, .2, 1),
+    opacity .75s ease,
+    transform .85s cubic-bezier(.16, 1, .3, 1),
     border-color .35s ease,
-    box-shadow .35s ease;
+    box-shadow .35s ease,
+    background .35s ease;
 }
 
-/* ANIMACIÓN DE ENTRADA */
+/* Entradas alternadas */
+
+.tramite-card:nth-child(even) {
+  --entrada-x: 65px;
+}
+
+/* Aparición */
+
 .tramite-card.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0) translateY(0);
 }
 
-/* ESTADO INICIAL SOLO SI EL OBSERVADOR ESTÁ ACTIVO */
-@media (prefers-reduced-motion: no-preference) {
-  .tramite-card:not(.visible) {
-    transform: translateY(18px);
-  }
+/* Retardos */
+
+.tramite-card:nth-child(1) {
+  transition-delay: .02s;
 }
 
-/* RETARDOS */
-.tramite-card:nth-child(3n + 1) {
-  transition-delay: 0s;
+.tramite-card:nth-child(2) {
+  transition-delay: .09s;
 }
 
-.tramite-card:nth-child(3n + 2) {
-  transition-delay: .08s;
-}
-
-.tramite-card:nth-child(3n) {
+.tramite-card:nth-child(3) {
   transition-delay: .16s;
 }
 
-/* HOVER */
-.tramite-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(191, 0, 0, .45);
-  box-shadow: 0 16px 35px rgba(100, 0, 0, .09);
+.tramite-card:nth-child(4) {
+  transition-delay: .23s;
 }
 
-/* SUPERIOR */
+.tramite-card:nth-child(5) {
+  transition-delay: .30s;
+}
+
+.tramite-card:nth-child(6) {
+  transition-delay: .37s;
+}
+
+.tramite-card:nth-child(7) {
+  transition-delay: .44s;
+}
+
+.tramite-card:nth-child(8) {
+  transition-delay: .51s;
+}
+
+.tramite-card:nth-child(9) {
+  transition-delay: .58s;
+}
+
+/* Decoración superior */
+
+.tramite-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #BF0000, #CC3535);
+  transition: width .5s ease;
+}
+
+.tramite-card:hover::before {
+  width: 100%;
+}
+
+/* Hover */
+
+.tramite-card:hover {
+  border-color: rgba(191, 0, 0, .35);
+
+  box-shadow:
+    0 18px 38px rgba(100, 0, 0, .09);
+
+  background: #FFFFFF;
+  transform: translateY(-6px);
+}
+
+/* =========================================
+   PARTE SUPERIOR
+========================================= */
+
 .tramite-superior {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 23px;
+  margin-bottom: 24px;
 }
 
 .tramite-numero {
   color: #BF0000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
-  opacity: .75;
+  opacity: .78;
 }
 
-/* ICONOS */
 .tramite-icono {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
+
   color: #BF0000;
-  background: #FCEEEE;
-  border-radius: 15px;
+  background: linear-gradient(145deg, #FCEEEE, #F8E5E5);
+  border: 1px solid rgba(191, 0, 0, .07);
+  border-radius: 16px;
+
   transition:
-    background .35s ease,
-    color .35s ease,
-    transform .35s ease;
+    background .4s ease,
+    color .4s ease,
+    transform .45s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .4s ease;
+}
+
+.tramite-icono::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(191, 0, 0, .13);
+  border-radius: 20px;
+  opacity: 0;
+  transform: scale(.85);
+  transition: .4s ease;
 }
 
 .tramite-card:hover .tramite-icono {
   color: #FFFFFF;
   background: #BF0000;
-  transform: rotate(-5deg);
+  transform: rotate(-5deg) scale(1.05);
+  box-shadow: 0 7px 16px rgba(191, 0, 0, .2);
+}
+
+.tramite-card:hover .tramite-icono::after {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .tramite-icono svg {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
   stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform .4s ease;
 }
 
-/* TEXTOS */
+.tramite-card:hover .tramite-icono svg {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   TEXTOS
+========================================= */
+
 .tramite-categoria {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   color: #999999;
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.25px;
   line-height: 1.6;
 }
 
 .tramite-card h3 {
-  margin: 0 0 12px;
-  color: #BF0000;
+  margin: 0 0 13px;
+  color: #A90000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.4;
+  transition: color .3s ease;
+}
+
+.tramite-card:hover h3 {
+  color: #BF0000;
 }
 
 .tramite-card p {
@@ -484,49 +681,80 @@ onBeforeUnmount(() => {
   margin: 0;
   color: #686868;
   font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 12.5px;
+  line-height: 1.85;
   text-align: justify;
   text-justify: inter-word;
 }
 
-/* LÍNEA INFERIOR */
+/* =========================================
+   LÍNEA INFERIOR
+========================================= */
+
 .tramite-linea {
   position: absolute;
-  right: 25px;
+  right: 26px;
   bottom: 0;
-  left: 25px;
+  left: 26px;
   height: 3px;
-  background: linear-gradient(90deg, #BF0000, #CC3535, transparent);
-  transform: scaleX(.25);
+
+  background: linear-gradient(
+    90deg,
+    #BF0000,
+    #CC3535,
+    rgba(204, 53, 53, 0)
+  );
+
+  transform: scaleX(.22);
   transform-origin: left;
-  transition: transform .4s ease;
+
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 
 .tramite-card:hover .tramite-linea {
   transform: scaleX(1);
 }
 
-/* DESTACADA */
+/* =========================================
+   TARJETA DESTACADA
+========================================= */
+
 .tramite-destacado {
-  background: linear-gradient(145deg, #FFFFFF, #FCEEEE);
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 15%,
+    #FDF5F5 100%
+  );
+  border-color: #E6CACA;
 }
 
-/* CIERRE */
+.tramite-destacado .tramite-numero {
+  color: #990000;
+}
+
+.tramite-destacado .tramite-icono {
+  background: #F8E5E5;
+}
+
+/* =========================================
+   CIERRE
+========================================= */
+
 .tramites-cierre {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  margin-top: 45px;
+  margin-top: 48px;
 }
 
 .tramites-cierre p {
+  max-width: 750px;
   margin: 0;
   color: #777777;
   font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.8;
   text-align: center;
 }
 
@@ -543,34 +771,58 @@ onBeforeUnmount(() => {
   opacity: .5;
 }
 
-/* TABLET */
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 950px) {
+  .seccion-tramites {
+    padding: 80px 5% 85px;
+  }
+
   .tramites-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 19px;
   }
 
   .tramite-card {
-    min-height: 245px;
+    min-height: 255px;
+    padding: 25px 23px 34px;
   }
 }
 
-/* MÓVIL */
+/* =========================================
+   MÓVIL
+========================================= */
+
 @media (max-width: 600px) {
   .seccion-tramites {
-    padding: 65px 20px 60px;
+    padding: 65px 20px 65px;
   }
 
   .tramites-encabezado {
-    margin-bottom: 35px;
+    margin-bottom: 36px;
+  }
+
+  .tramites-etiqueta {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    gap: 8px;
+  }
+
+  .tramites-etiqueta i {
+    width: 19px;
   }
 
   .tramites-encabezado h2 {
-    font-size: 29px;
+    font-size: 28px;
+    line-height: 1.35;
   }
 
   .tramites-encabezado p {
+    margin-top: 14px;
     font-size: 12px;
+    line-height: 1.8;
   }
 
   .tramites-grid {
@@ -580,35 +832,37 @@ onBeforeUnmount(() => {
 
   .tramite-card {
     min-height: auto;
-    padding: 23px 21px 29px;
-    border-radius: 14px;
+    padding: 23px 21px 31px;
+    border-radius: 15px;
   }
 
   .tramite-superior {
-    margin-bottom: 17px;
+    margin-bottom: 18px;
   }
 
   .tramite-icono {
-    width: 46px;
-    height: 46px;
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
   }
 
   .tramite-icono svg {
-    width: 23px;
-    height: 23px;
+    width: 24px;
+    height: 24px;
   }
 
   .tramite-card h3 {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .tramite-card p {
     font-size: 12px;
+    line-height: 1.8;
   }
 
   .tramites-cierre {
     gap: 10px;
-    margin-top: 30px;
+    margin-top: 32px;
   }
 
   .tramites-cierre p {
@@ -618,19 +872,32 @@ onBeforeUnmount(() => {
   .cierre-decoracion {
     width: 15px;
   }
-}
 
-/* ACCESIBILIDAD */
-@media (prefers-reduced-motion: reduce) {
-  .tramite-card,
-  .tramite-icono,
-  .tramite-linea {
-    transition: none;
+  .tramite-card:nth-child(even) {
+    --entrada-x: 45px;
   }
 
+  .tramite-card:nth-child(odd) {
+    --entrada-x: -45px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
   .tramite-card {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .tramite-icono,
+  .tramite-icono svg,
+  .tramite-icono::after,
+  .tramite-linea {
+    transition: none;
   }
 }
 </style>
