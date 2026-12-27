@@ -1,6 +1,7 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import logoSitio from '../assets/images/logo-sitio.png'
 
 const seccion = ref(null)
 const visible = ref(false)
@@ -10,8 +11,7 @@ const sectores = [
   {
     numero: '01',
     nombre: 'Sector agropecuario',
-    descripcion:
-      'Agricultura, ganadería, insumos agropecuarios y organizaciones del sector.',
+    descripcion: 'Agricultura, ganadería, insumos agropecuarios y organizaciones del sector.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M17 76H83M25 76V48L50 34L75 48V76" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M38 76V57H62V76M50 34V20" stroke="currentColor" stroke-width="3"/>
@@ -22,8 +22,7 @@ const sectores = [
   {
     numero: '02',
     nombre: 'Comercio y establecimientos comerciales',
-    descripcion:
-      'Abarrotes, papelerías, ropa, joyerías, materiales para construcción y desechables.',
+    descripcion: 'Abarrotes, papelerías, ropa, joyerías, materiales para construcción y desechables.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 42L26 20H74L82 42V79H18V42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M14 42C14 53 29 53 29 42C29 53 43 53 43 42C43 53 57 53 57 42C57 53 71 53 71 42C71 53 86 53 86 42" stroke="currentColor" stroke-width="3"/>
@@ -33,8 +32,7 @@ const sectores = [
   {
     numero: '03',
     nombre: 'Alimentos y bebidas',
-    descripcion:
-      'Panaderías, carnicerías, cafeterías, jugos, chorizo, chicharrones, granos y productos secos.',
+    descripcion: 'Panaderías, carnicerías, cafeterías, jugos, chorizo, chicharrones, granos y productos secos.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 52H82C82 69 68 81 50 81C32 81 18 69 18 52Z" stroke="currentColor" stroke-width="3"/>
       <path d="M13 48H87M34 38C28 30 38 26 34 18M50 38C44 30 54 26 50 18M66 38C60 30 70 26 66 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -44,8 +42,7 @@ const sectores = [
   {
     numero: '04',
     nombre: 'Servicios profesionales de salud',
-    descripcion:
-      'Neumología, medicina interna, cardiología, oftalmología, cirugía cardiotorácica y pediatría.',
+    descripcion: 'Neumología, medicina interna, cardiología, oftalmología, cirugía cardiotorácica y pediatría.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3"/>
       <path d="M50 30V70M30 50H70" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
@@ -55,8 +52,7 @@ const sectores = [
   {
     numero: '05',
     nombre: 'Servicios profesionales, técnicos y especializados',
-    descripcion:
-      'Arquitectura, pintura, mantenimiento eléctrico, mecánica automotriz, reparación de radiadores, fotografía y publicidad.',
+    descripcion: 'Arquitectura, pintura, mantenimiento eléctrico, mecánica automotriz, reparación de radiadores, fotografía y publicidad.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="50" r="13" stroke="currentColor" stroke-width="3"/>
       <path d="M50 13V23M50 77V87M13 50H23M77 50H87M24 24L31 31M69 69L76 76M76 24L69 31M31 69L24 76" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
@@ -67,8 +63,7 @@ const sectores = [
   {
     numero: '06',
     nombre: 'Educación y capacitación',
-    descripcion:
-      'Elaboración de guías de estudio y preparación para ENARM y otros exámenes.',
+    descripcion: 'Elaboración de guías de estudio y preparación para ENARM y otros exámenes.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 27C30 21 41 23 50 30V78C41 71 30 69 18 75V27Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M82 27C70 21 59 23 50 30V78C59 71 70 69 82 75V27Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
@@ -78,8 +73,7 @@ const sectores = [
   {
     numero: '07',
     nombre: 'Servicios financieros y de intermediación',
-    descripcion:
-      'Intermediación y servicios relacionados con comisiones bancarias.',
+    descripcion: 'Intermediación y servicios relacionados con comisiones bancarias.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M13 37L50 17L87 37H13Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M20 78H80M14 86H86M27 42V76M43 42V76M57 42V76M73 42V76" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -89,8 +83,7 @@ const sectores = [
   {
     numero: '08',
     nombre: 'Personas físicas con ingresos por salarios',
-    descripcion:
-      'Maestros y trabajadores bajo el régimen de sueldos y salarios.',
+    descripcion: 'Maestros y trabajadores bajo el régimen de sueldos y salarios.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="32" r="15" stroke="currentColor" stroke-width="3"/>
       <path d="M20 81C20 63 33 52 50 52C67 52 80 63 80 81" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -99,24 +92,29 @@ const sectores = [
   }
 ]
 
+const trayectorias = [
+  'M0 470 Q110 270 330 58',
+  'M0 470 Q135 350 330 176',
+  'M0 470 Q165 420 330 294',
+  'M0 470 Q180 460 330 411',
+  'M0 470 Q180 480 330 529',
+  'M0 470 Q165 530 330 647',
+  'M0 470 Q135 610 330 765',
+  'M0 470 Q110 700 330 882'
+]
+
 onMounted(() => {
   observador = new IntersectionObserver(
     ([entrada]) => {
-      if (entrada.isIntersecting) {
-        visible.value = true
-      } else {
-        visible.value = false
-      }
+      visible.value = entrada.isIntersecting
     },
     {
-      threshold: 0.08,
-      rootMargin: '0px 0px -35px 0px'
+      threshold: 0.05,
+      rootMargin: '0px 0px -30px 0px'
     }
   )
 
-  if (seccion.value) {
-    observador.observe(seccion.value)
-  }
+  if (seccion.value) observador.observe(seccion.value)
 })
 
 onBeforeUnmount(() => {
@@ -137,72 +135,134 @@ onBeforeUnmount(() => {
     <div class="contenido-sectores">
 
       <header class="encabezado-sectores">
-        <span class="sobretitulo">
-          CONOCEMOS TU ACTIVIDAD
-        </span>
+        <span class="sobretitulo">CONOCEMOS TU ACTIVIDAD</span>
 
         <h2>
           Sectores y actividades
-          <span>que atendemos</span>
+          <span>que atendemos </span>actualmente
         </h2>
 
         <p>
-          Brindamos atención contable y administrativa a distintas
-          actividades económicas, comprendiendo las particularidades
-          y necesidades de cada una.
+          Atendemos a personas, profesionistas, emprendedores y negocios
+          de distintos sectores, brindando acompañamiento fiscal, contable y 
+          administrativo de acuerdo con las características de cada actividad.
         </p>
 
         <div class="linea-encabezado"></div>
       </header>
 
-      <div class="rejilla-sectores">
-        <article
-          v-for="(sector, indice) in sectores"
-          :key="sector.numero"
-          class="tarjeta-sector"
-          :class="indice % 2 === 0 ? 'entrada-izquierda' : 'entrada-derecha'"
-          :style="{ '--indice': indice }"
-        >
-          <div class="visual-sector">
-            <div class="aro aro-externo"></div>
-            <div class="aro aro-intermedio"></div>
+      <div class="composicion-sectores">
 
-            <div class="circulo-sector">
-              <span class="numero-sector">
-                {{ sector.numero }}
+        <div class="nucleo-sectores">
+          <div class="nucleo-anillo nucleo-anillo-uno"></div>
+          <div class="nucleo-anillo nucleo-anillo-dos"></div>
+          <div class="nucleo-anillo nucleo-anillo-tres"></div>
+
+          <div class="nucleo-marcas">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="nucleo-centro">
+            <span class="nucleo-etiqueta">MI CONTA</span>
+
+            <div class="nucleo-emblema">
+                 <img
+                  :src="logoSitio"
+                  alt=""
+                  class="grafico-logo"
+                />
+              <span class="emblema-punto"></span>
+            </div>
+
+            <h3>Atención <span>contable</span></h3>
+            <p>Soluciones para cada actividad</p>
+            <span class="nucleo-linea"></span>
+          </div>
+        </div>
+
+        <svg
+          class="rayos-sectores"
+          viewBox="0 0 1000 940"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="rayo-rojo" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#bf0000" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#bf0000" stop-opacity=".75"/>
+            </linearGradient>
+          </defs>
+
+          <g class="rayos-base">
+            <path
+              v-for="(trayectoria, i) in trayectorias"
+              :key="`base-${i}`"
+              :d="trayectoria"
+            />
+          </g>
+
+          <g class="rayos-animados">
+            <path
+              v-for="(trayectoria, i) in trayectorias"
+              :key="`luz-${i}`"
+              :d="trayectoria"
+              class="rayo-luz"
+              :style="{ '--retraso': `${i * 0.28}s` }"
+            />
+          </g>
+
+          <g class="puntos-recorrido">
+            <circle
+              v-for="(trayectoria, i) in trayectorias"
+              :key="`punto-${i}`"
+              r="5"
+              class="punto-luz"
+            >
+              <animateMotion
+                dur="3.2s"
+                :begin="`${i * 0.28}s`"
+                repeatCount="indefinite"
+                rotate="auto"
+                :path="trayectoria"
+              />
+            </circle>
+          </g>
+        </svg>
+
+        <div class="centro-conexiones">
+          <span></span>
+        </div>
+
+        <div class="lista-sectores">
+          <article
+            v-for="(sector, indice) in sectores"
+            :key="sector.numero"
+            class="sector-radial"
+            :style="{ '--indice': indice }"
+          >
+            <div class="icono-sector">
+              <span class="numero-sector">{{ sector.numero }}</span>
+              <div v-html="sector.icono"></div>
+            </div>
+
+            <div class="informacion-sector">
+              <span class="numero-etiqueta">
+                ESPECIALIDAD {{ sector.numero }}
               </span>
 
-              <div
-                class="icono-sector"
-                v-html="sector.icono"
-              ></div>
-
-              <span class="punto-circulo"></span>
+              <h3>{{ sector.nombre }}</h3>
+              <p>{{ sector.descripcion }}</p>
             </div>
-          </div>
-
-          <div class="informacion-sector">
-            <span class="numero-etiqueta">
-              ACTIVIDAD {{ sector.numero }}
-            </span>
-
-            <h3>{{ sector.nombre }}</h3>
-
-            <p>{{ sector.descripcion }}</p>
-
-            <div class="linea-sector"></div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
 
       <div class="cierre-sectores">
         <span class="punto-cierre"></span>
-
         <p>
           Cada actividad tiene necesidades particulares.
           <strong>Estamos para acompañarte.</strong>
         </p>
-
         <span class="punto-cierre"></span>
       </div>
 
@@ -211,63 +271,44 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* ========================================
+   SECCIÓN Y FONDO
+======================================== */
+
 .seccion-sectores {
   position: relative;
-  width: 100%;
-  padding: 105px 6% 90px;
-  overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    #ffffff 0%,
-    #faf7f7 55%,
-    #ffffff 100%
-  );
   isolation: isolate;
-}
-
-.decoracion {
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-}
-
-.decoracion-uno {
-  width: 430px;
-  height: 430px;
-  top: -220px;
-  right: -150px;
-  border: 1px solid rgba(191, 0, 0, 0.07);
-  box-shadow:
-    0 0 0 35px rgba(191, 0, 0, 0.018),
-    0 0 0 75px rgba(191, 0, 0, 0.012);
-}
-
-.decoracion-dos {
-  width: 350px;
-  height: 350px;
-  bottom: -210px;
-  left: -160px;
-  background: rgba(191, 0, 0, 0.025);
+  width: 100%;
+  margin: 0;
+  padding: 70px 0 60px;
+  overflow: hidden;
+  background: #FFFFFF;
 }
 
 .contenido-sectores {
+  position: relative;
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
+  margin: 0;
 }
 
-/* ENCABEZADO */
+.decoracion {
+  display: none;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
 
 .encabezado-sectores {
+  position: relative;
+  z-index: 4;
   max-width: 780px;
-  margin: 0 auto 65px;
+  margin: 0 auto 55px;
+  padding: 0 30px;
   text-align: center;
   opacity: 0;
-  transform: translateY(45px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(20px);
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 .seccion-visible .encabezado-sectores {
@@ -277,182 +318,360 @@ onBeforeUnmount(() => {
 
 .sobretitulo {
   display: inline-block;
-  margin-bottom: 15px;
-  color: #bf0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
+  margin-bottom: 14px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .75rem;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
+/* Hereda el tamaño global de h2 */
 .encabezado-sectores h2 {
   margin: 0;
-  color: #292323;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  font-weight: 600;
-  line-height: 1.05;
+  color: var(--color-texto);
+  font-family: var(--fuente-principal);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .encabezado-sectores h2 span {
-  display: block;
-  color: #bf0000;
-  font-style: italic;
+  display: inline;
+  color: var(--color-principal);
 }
 
 .encabezado-sectores p {
   max-width: 650px;
-  margin: 20px auto 0;
-  color: #625b5b;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.94rem;
-  line-height: 1.9;
+  margin: 18px auto 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: .94rem;
+  line-height: 1.75;
 }
 
 .linea-encabezado {
-  width: 55px;
+  width: 52px;
   height: 2px;
-  margin: 27px auto 0;
-  background: #bf0000;
+  margin: 23px auto 0;
+  background: var(--color-principal);
 }
 
-/* REJILLA: SIEMPRE DOS COLUMNAS */
+/* ========================================
+   COMPOSICIÓN
+======================================== */
 
-.rejilla-sectores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  align-items: stretch;
-  column-gap: 65px;
-  row-gap: 60px;
+.composicion-sectores {
+  position: relative;
   width: 100%;
-  max-width: 950px;
-  margin: 0 auto;
+  min-height: 940px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* MOVIMIENTO DE LLEGADA */
+/* ========================================
+   NÚCLEO CENTRAL
+======================================== */
 
-.tarjeta-sector {
-  min-width: 0;
-  height: 100%;
+.nucleo-sectores {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: -325px;
+  width: 650px;
+  height: 650px;
+  border: 2px solid var(--color-principal);
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 9px rgba(191,0,0,.035),
+    0 0 0 22px rgba(191,0,0,.025),
+    0 18px 55px rgba(70,0,0,.045);
+  animation: latido-solar 5s ease-in-out infinite;
+}
+
+.nucleo-anillo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+.nucleo-anillo-uno {
+  width: 590px;
+  height: 590px;
+  border: 1px solid rgba(191,0,0,.24);
+}
+
+.nucleo-anillo-dos {
+  width: 520px;
+  height: 520px;
+  border: 1px dashed rgba(191,0,0,.22);
+}
+
+.nucleo-anillo-tres {
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(191,0,0,.12);
+}
+
+.nucleo-marcas {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: giro-marcas 35s linear infinite;
+}
+
+.nucleo-marcas span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--color-principal);
+}
+
+.nucleo-marcas span:nth-child(1) {
+  transform: translateY(-310px);
+}
+
+.nucleo-marcas span:nth-child(2) {
+  transform: translateX(310px);
+}
+
+.nucleo-marcas span:nth-child(3) {
+  transform: translateY(310px);
+}
+
+.nucleo-marcas span:nth-child(4) {
+  transform: translateX(-310px);
+}
+
+.nucleo-centro {
+  position: absolute;
+  top: 50%;
+  right: 34px;
+  width: 175px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  transform: translateY(-50%);
+}
 
+.nucleo-etiqueta {
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.grafico-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.emblema-punto {
+  position: absolute;
+  right: 5px;
+  bottom: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-principal);
+  z-index: 2;
+}
+.emblema-punto {
+  position: absolute;
+  right: 5px;
+  bottom: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-principal);
+}
+
+.nucleo-centro h3 {
+  margin: 0;
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: 2.15rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.nucleo-centro h3 span {
+  display: block;
+  color: var(--color-principal);
+  font-style: italic;
+}
+
+.nucleo-centro p {
+  max-width: 155px;
+  margin: 12px 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: .75rem;
+  line-height: 1.6;
+}
+
+.nucleo-linea {
+  width: 35px;
+  height: 1px;
+  background: var(--color-principal);
+}
+
+/* ========================================
+   CONEXIONES ANIMADAS
+======================================== */
+
+.rayos-sectores {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rayos-base,
+.rayos-animados {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.rayos-base {
+  stroke: rgba(191,0,0,.32);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+}
+
+.rayo-luz {
+  stroke: url(#rayo-rojo);
+  stroke-width: 2.5;
+  stroke-dasharray: 35 800;
+  animation: recorrer-linea 3.2s linear infinite;
+  animation-delay: var(--retraso);
+}
+
+.puntos-recorrido {
+  fill: rgba(191,0,0,.32);
+}
+
+.punto-luz {
+  filter: drop-shadow(0 0 4px rgba(191,0,0,.75));
+}
+
+.centro-conexiones {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-principal);
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform: translate(-50%,-50%);
+  box-shadow:
+    0 0 0 6px rgba(191,0,0,.06),
+    0 0 18px rgba(191,0,0,.15);
+}
+
+.centro-conexiones span {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(191,0,0,.28);
+  border-radius: 50%;
+  animation: onda-centro 2.8s ease-out infinite;
+}
+
+/* ========================================
+   LISTA DE SECTORES
+======================================== */
+
+.lista-sectores {
+  position: relative;
+  z-index: 4;
+  width: 70%;
+  margin-left: auto;
+  padding-right: 5%;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(112px, auto));
+}
+
+.sector-radial {
+  position: relative;
+  display: grid;
+  grid-template-columns: 82px minmax(0,1fr);
+  align-items: center;
+  gap: 23px;
+  min-width: 0;
+  padding: 12px 0;
   opacity: 0;
   visibility: hidden;
-
+  transform: translateX(35px);
   transition:
-    opacity 0.7s ease,
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0s linear 1.05s;
-
-  transition-delay:
-    calc(var(--indice) * 110ms),
-    calc(var(--indice) * 110ms),
-    0s;
-
-  will-change: transform, opacity;
+    opacity .7s ease,
+    transform .8s cubic-bezier(.16,1,.3,1),
+    visibility 0s linear .8s;
+  transition-delay: calc(var(--indice) * 100ms);
 }
 
-/* Las tarjetas pares llegan desde la izquierda */
-
-.entrada-izquierda {
-  transform: translate3d(-130px, 35px, 0) scale(0.88);
-}
-
-/* Las tarjetas impares llegan desde la derecha */
-
-.entrada-derecha {
-  transform: translate3d(130px, 35px, 0) scale(0.88);
-}
-
-/* Posición final */
-
-.seccion-visible .tarjeta-sector {
+.seccion-visible .sector-radial {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translateX(0);
   transition:
-    opacity 0.7s ease,
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity .7s ease,
+    transform .8s cubic-bezier(.16,1,.3,1),
     visibility 0s;
+  transition-delay: calc(var(--indice) * 100ms);
 }
 
-/* CÍRCULOS */
-
-.visual-sector {
-  position: relative;
-  width: 178px;
-  height: 178px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
-  flex-shrink: 0;
-}
-
-.aro {
-  position: absolute;
-  border-radius: 50%;
-  transition:
-    transform 0.65s ease,
-    border-color 0.5s ease;
-}
-
-.aro-externo {
-  inset: 0;
-  border: 1px solid rgba(191, 0, 0, 0.18);
-}
-
-.aro-intermedio {
-  inset: 9px;
-  border: 1px dashed rgba(191, 0, 0, 0.24);
-}
-
-.circulo-sector {
-  position: relative;
-  width: 142px;
-  height: 142px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #bf0000;
-  background: radial-gradient(
-    circle at 35% 25%,
-    #ffffff 0%,
-    #ffffff 45%,
-    #fceeee 100%
-  );
-  border: 1px solid rgba(191, 0, 0, 0.18);
-  box-shadow:
-    0 12px 30px rgba(80, 20, 20, 0.07),
-    inset 0 0 20px rgba(191, 0, 0, 0.035);
-  transition:
-    transform 0.5s ease,
-    box-shadow 0.5s ease;
-}
-
-.numero-sector {
-  position: absolute;
-  top: 19px;
-  left: 23px;
-  color: #bf0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
+/* ICONOS */
 
 .icono-sector {
-  width: 65px;
-  height: 65px;
+  position: relative;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #bf0000;
-  transition: transform 0.4s ease;
+  border: 1px solid rgba(191,0,0,.35);
+  border-radius: 50%;
+  color: var(--color-principal);
+  background: #FFFFFF;
+  box-shadow:
+    0 0 0 5px rgba(191,0,0,.035),
+    0 8px 25px rgba(80,0,0,.04);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.icono-sector::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(191,0,0,.25);
+  border-radius: 50%;
+  transition: transform .5s ease;
+}
+
+.icono-sector > div {
+  width: 36px;
+  height: 36px;
 }
 
 .icono-sector :deep(svg) {
@@ -461,125 +680,97 @@ onBeforeUnmount(() => {
   height: 100%;
 }
 
-.punto-circulo {
+.numero-sector {
   position: absolute;
-  right: 25px;
-  bottom: 25px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #bf0000;
-  box-shadow: 0 0 0 5px rgba(191, 0, 0, 0.09);
+  top: 7px;
+  left: 10px;
+  font-family: var(--fuente-principal);
+  font-size: .60rem;
+  font-weight: 700;
 }
 
-/* INFORMACIÓN Y ALTURAS UNIFORMES */
+/* INFORMACIÓN */
 
 .informacion-sector {
-  flex: 1;
-  width: 100%;
-  max-width: 390px;
-  display: grid;
-  grid-template-rows: 24px 88px 1fr 20px;
-  align-items: start;
+  min-width: 0;
+  max-width: 700px;
+  padding: 5px 0;
 }
 
 .numero-etiqueta {
-  align-self: center;
-  margin: 0;
-  color: #bf0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
 }
 
 .informacion-sector h3 {
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 0 8px;
-  color: #302828;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.08;
-  text-wrap: balance;
+  margin: 0 0 6px;
+  color: var(--color-texto);
+  font-family: var(--fuente-principal);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color .3s ease;
 }
 
 .informacion-sector p {
-  width: 100%;
-  align-self: start;
   margin: 0;
-  color: #655d5d;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.82rem;
-  line-height: 1.8;
-  text-align: center;
-  overflow-wrap: break-word;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
-.linea-sector {
-  width: 35px;
-  height: 2px;
-  align-self: end;
-  margin: 0 auto;
-  background: rgba(191, 0, 0, 0.45);
-  transition:
-    width 0.4s ease,
-    background 0.4s ease;
+/* INTERACCIÓN */
+
+.sector-radial:hover .icono-sector {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 8px rgba(191,0,0,.05),
+    0 12px 30px rgba(80,0,0,.08);
 }
 
-/* HOVER */
-
-.tarjeta-sector:hover .aro-externo {
-  transform: scale(1.06);
-  border-color: rgba(191, 0, 0, 0.4);
+.sector-radial:hover .icono-sector::before {
+  transform: rotate(30deg);
 }
 
-.tarjeta-sector:hover .aro-intermedio {
-  transform: rotate(18deg);
-  border-color: rgba(191, 0, 0, 0.45);
+.sector-radial:hover .informacion-sector h3 {
+  color: var(--color-principal);
 }
 
-.tarjeta-sector:hover .circulo-sector {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 35px rgba(80, 20, 20, 0.12);
-}
-
-.tarjeta-sector:hover .icono-sector {
-  transform: scale(1.1);
-}
-
-.tarjeta-sector:hover .linea-sector {
-  width: 65px;
-  background: #bf0000;
-}
-
-/* CIERRE */
+/* ========================================
+   CIERRE
+======================================== */
 
 .cierre-sectores {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
-  margin: 75px auto 0;
-  padding-top: 25px;
-  border-top: 1px solid rgba(191, 0, 0, 0.12);
+  margin: 40px auto 0;
+  padding: 22px 20px 0;
+  border-top: 1px solid rgba(191,0,0,.12);
   text-align: center;
 }
 
 .cierre-sectores p {
   margin: 0;
-  color: #6a6060;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.78rem;
-  line-height: 1.8;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: .88rem;
+  line-height: 1.7;
 }
 
 .cierre-sectores strong {
-  color: #bf0000;
+  color: var(--color-principal);
+  font-weight: 600;
 }
 
 .punto-cierre {
@@ -587,101 +778,162 @@ onBeforeUnmount(() => {
   height: 6px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #bf0000;
+  background: var(--color-principal);
 }
 
-/* TABLET */
+/* ========================================
+   TABLET
+======================================== */
 
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 1100px) {
   .seccion-sectores {
-    padding: 85px 5% 75px;
-  }
-
-  .rejilla-sectores {
-    column-gap: 35px;
-    row-gap: 55px;
-    max-width: 760px;
-  }
-
-  .visual-sector {
-    width: 160px;
-    height: 160px;
-  }
-
-  .circulo-sector {
-    width: 130px;
-    height: 130px;
-  }
-
-  .informacion-sector {
-    grid-template-rows: 24px 90px 1fr 20px;
-  }
-
-  .informacion-sector h3 {
-    font-size: 1.6rem;
-  }
-
-  .entrada-izquierda {
-    transform: translate3d(-85px, 30px, 0) scale(0.9);
-  }
-
-  .entrada-derecha {
-    transform: translate3d(85px, 30px, 0) scale(0.9);
-  }
-}
-
-/* CELULAR */
-
-@media (max-width: 600px) {
-  .seccion-sectores {
-    padding: 70px 17px 65px;
+    padding: 55px 0;
   }
 
   .encabezado-sectores {
-    margin-bottom: 43px;
+    margin-bottom: 40px;
   }
 
-  .sobretitulo {
-    font-size: 0.64rem;
-    letter-spacing: 2px;
+  .composicion-sectores {
+    min-height: 0;
+    overflow: hidden;
   }
 
-  .encabezado-sectores h2 {
-    font-size: clamp(2.35rem, 9vw, 3.2rem);
+  .nucleo-sectores {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: -500px;
+    width: 600px;
+    height: 100%;
+    min-height: 100%;
+    border-radius: 0 50% 50% 0;
+    transform: none;
+    animation: none;
   }
 
-  .encabezado-sectores p {
-    margin-top: 15px;
-    font-size: 0.82rem;
-    line-height: 1.8;
+  .nucleo-anillo-uno {
+    width: 545px;
+    height: 545px;
   }
 
-  .rejilla-sectores {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 15px;
-    row-gap: 42px;
-    max-width: 100%;
+  .nucleo-anillo-dos {
+    width: 475px;
+    height: 475px;
   }
 
-  .visual-sector {
-    width: 125px;
-    height: 125px;
-    margin-bottom: 17px;
+  .nucleo-anillo-tres {
+    width: 405px;
+    height: 405px;
   }
 
-  .aro-intermedio {
-    inset: 6px;
+  .nucleo-centro,
+  .nucleo-marcas {
+    display: none;
   }
 
-  .circulo-sector {
-    width: 103px;
-    height: 103px;
+  .lista-sectores {
+    width: auto;
+    margin: 0 0 0 112px;
+    padding: 0 28px 0 8px;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
   }
 
-  .numero-sector {
-    top: 13px;
-    left: 17px;
-    font-size: 0.57rem;
+  .sector-radial {
+    grid-template-columns: 62px minmax(0,1fr);
+    gap: 17px;
+    min-height: 116px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(191,0,0,.10);
+  }
+
+  .sector-radial:last-child {
+    border-bottom: 0;
+  }
+
+  .icono-sector {
+    width: 56px;
+    height: 56px;
+  }
+
+  .icono-sector > div {
+    width: 30px;
+    height: 30px;
+  }
+
+  .informacion-sector h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .informacion-sector p {
+    font-size: .82rem;
+    line-height: 1.6;
+  }
+
+  .numero-etiqueta {
+    font-size: .62rem;
+    letter-spacing: 1px;
+  }
+
+  /* Las conexiones se dibujan individualmente */
+  .rayos-sectores {
+    display: none;
+  }
+
+  .centro-conexiones {
+    display: none;
+  }
+
+  .sector-radial::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -105px;
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(191,0,0,.12),
+      rgba(191,0,0,.55)
+    );
+  }
+
+  .sector-radial::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -18px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-principal);
+    box-shadow: 0 0 7px rgba(191,0,0,.35);
+    animation: pulso-punto 2.5s ease-in-out infinite;
+  }
+
+  .cierre-sectores {
+    margin-top: 30px;
+  }
+}
+
+/* ========================================
+   TABLET ESTRECHA
+======================================== */
+
+@media (min-width: 601px) and (max-width: 760px) {
+  .lista-sectores {
+    margin-left: 94px;
+    padding-right: 18px;
+    padding-left: 7px;
+  }
+
+  .sector-radial {
+    grid-template-columns: 53px minmax(0,1fr);
+    gap: 13px;
+    min-height: 0;
+    padding: 17px 0;
   }
 
   .icono-sector {
@@ -689,122 +941,341 @@ onBeforeUnmount(() => {
     height: 49px;
   }
 
-  .punto-circulo {
-    right: 17px;
-    bottom: 17px;
-    width: 6px;
-    height: 6px;
+  .icono-sector > div {
+    width: 26px;
+    height: 26px;
   }
 
-  .informacion-sector {
-    max-width: 100%;
-    grid-template-rows: 22px 88px 1fr 20px;
-    padding: 0 2px;
-  }
-
-  .numero-etiqueta {
-    font-size: 0.53rem;
-    letter-spacing: 0.5px;
+  .sector-radial::before {
+    left: -87px;
+    width: 75px;
   }
 
   .informacion-sector h3 {
-    font-size: 1.3rem;
-    line-height: 1.05;
-    padding: 0 2px;
+    font-size: 1rem;
   }
 
   .informacion-sector p {
-    font-size: 0.7rem;
-    line-height: 1.7;
-  }
-
-  .entrada-izquierda {
-    transform: translate3d(-55px, 25px, 0) scale(0.9);
-  }
-
-  .entrada-derecha {
-    transform: translate3d(55px, 25px, 0) scale(0.9);
-  }
-
-  .cierre-sectores {
-    gap: 9px;
-    margin-top: 48px;
-    padding-top: 20px;
-  }
-
-  .cierre-sectores p {
-    font-size: 0.69rem;
-    line-height: 1.7;
+    font-size: .78rem;
   }
 }
 
-/* CELULARES PEQUEÑOS */
+/* ========================================
+   CELULAR
+======================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
+  .seccion-sectores {
+    padding: 45px 18px 40px;
+  }
+
+  .encabezado-sectores {
+    margin-bottom: 32px;
+    padding: 0;
+  }
+
+  .sobretitulo {
+    margin-bottom: 12px;
+    font-size: .68rem;
+    letter-spacing: 1.5px;
+  }
+
+  .encabezado-sectores h2 {
+    line-height: 1.2;
+  }
+
+  .encabezado-sectores h2 span {
+    display: block;
+  }
+
+  .encabezado-sectores p {
+    margin-top: 14px;
+    font-size: .88rem;
+    line-height: 1.7;
+  }
+
+  .composicion-sectores {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nucleo-sectores {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: -102px;
+    width: 150px;
+    height: 100%;
+    min-height: 100%;
+    border-radius: 0 100% 100% 0;
+    transform: none;
+    animation: none;
+  }
+
+  .nucleo-anillo-uno {
+    width: 125px;
+    height: 125px;
+  }
+
+  .nucleo-anillo-dos,
+  .nucleo-anillo-tres,
+  .nucleo-marcas,
+  .nucleo-centro {
+    display: none;
+  }
+
+  .lista-sectores {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0 58px;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .sector-radial {
+    grid-template-columns: 46px minmax(0,1fr);
+    gap: 13px;
+    min-height: 0;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(191,0,0,.11);
+    transform: translateX(20px);
+  }
+
+  .sector-radial:last-child {
+    border-bottom: 0;
+  }
+
+  .seccion-visible .sector-radial {
+    transform: translateX(0);
+  }
+
+  .icono-sector {
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 0 0 3px rgba(191,0,0,.035);
+  }
+
+  .icono-sector::before {
+    inset: -5px;
+  }
+
+  .icono-sector > div {
+    width: 24px;
+    height: 24px;
+  }
+
+  .numero-sector {
+    top: 4px;
+    left: 6px;
+    font-size: .53rem;
+  }
+
+  .informacion-sector {
+    width: 100%;
+    max-width: none;
+    padding: 2px 0;
+  }
+
+  .numero-etiqueta {
+    margin-bottom: 5px;
+    font-size: .60rem;
+    letter-spacing: .8px;
+  }
+
+  .informacion-sector h3 {
+    margin-bottom: 5px;
+    font-size: 1rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .informacion-sector p {
+    font-size: .82rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  /* Conexiones independientes para móvil */
+  .rayos-sectores,
+  .centro-conexiones {
+    display: none;
+  }
+
+  .sector-radial::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -58px;
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(191,0,0,.12),
+      rgba(191,0,0,.55)
+    );
+  }
+
+  .sector-radial::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3px);
+    left: -14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-principal);
+    box-shadow: 0 0 6px rgba(191,0,0,.4);
+    animation: pulso-punto 2.5s ease-in-out infinite;
+  }
+
+  .cierre-sectores {
+    gap: 8px;
+    margin-top: 24px;
+    padding: 18px 0 0;
+  }
+
+  .cierre-sectores p {
+    font-size: .82rem;
+    line-height: 1.65;
+  }
+}
+
+/* ========================================
+   CELULAR MUY ESTRECHO
+======================================== */
+
+@media (max-width: 359px) {
   .seccion-sectores {
     padding-right: 12px;
     padding-left: 12px;
   }
 
-  .rejilla-sectores {
-    column-gap: 10px;
-    row-gap: 35px;
+  .lista-sectores {
+    padding-left: 52px;
   }
 
-  .visual-sector {
-    width: 112px;
-    height: 112px;
-  }
-
-  .circulo-sector {
-    width: 92px;
-    height: 92px;
+  .sector-radial {
+    grid-template-columns: 41px minmax(0,1fr);
+    gap: 11px;
+    padding: 15px 0;
   }
 
   .icono-sector {
-    width: 43px;
-    height: 43px;
+    width: 40px;
+    height: 40px;
   }
 
-  .informacion-sector {
-    grid-template-rows: 22px 92px 1fr 20px;
+  .icono-sector > div {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sector-radial::before {
+    left: -52px;
+    width: 42px;
   }
 
   .informacion-sector h3 {
-    font-size: 1.18rem;
+    font-size: .94rem;
   }
 
   .informacion-sector p {
-    font-size: 0.66rem;
-    line-height: 1.65;
+    font-size: .77rem;
   }
 
   .numero-etiqueta {
-    font-size: 0.49rem;
-  }
-
-  .entrada-izquierda {
-    transform: translate3d(-40px, 20px, 0) scale(0.92);
-  }
-
-  .entrada-derecha {
-    transform: translate3d(40px, 20px, 0) scale(0.92);
+    font-size: .55rem;
   }
 }
 
-/* ACCESIBILIDAD */
+/* ========================================
+   ANIMACIONES
+======================================== */
+
+@keyframes latido-solar {
+  0%, 100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.012;
+  }
+}
+
+@keyframes giro-marcas {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes recorrer-linea {
+  0% {
+    stroke-dashoffset: 835;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes onda-centro {
+  0% {
+    transform: scale(.7);
+    opacity: .7;
+  }
+
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes pulso-punto {
+  0%, 100% {
+    opacity: .55;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .tarjeta-sector,
+  .nucleo-sectores,
+  .nucleo-marcas,
+  .rayos-animados,
+  .puntos-recorrido,
+  .centro-conexiones span,
+  .sector-radial,
   .encabezado-sectores,
-  .aro,
-  .circulo-sector,
-  .icono-sector,
-  .linea-sector {
+  .sector-radial::after {
+    animation: none !important;
     transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
+  }
+
+  .sector-radial,
+  .encabezado-sectores {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 }
 </style>

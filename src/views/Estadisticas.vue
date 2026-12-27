@@ -315,9 +315,9 @@
 
       </div>
     </div>
-  <Sectores/>
+  
   </section>
-
+<Sectores/>
 </template>
 
 <script setup>
