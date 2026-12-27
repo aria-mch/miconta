@@ -379,10 +379,10 @@ const textoFechaSeleccionada = computed(() => {
   max-width: 720px;
   margin: 0 auto;
   padding: 0 36px 27px;
-  background: #F5E8E8;
+  background:  #FAF7F7;
   border: 1px solid #DCC2C2;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(90, 25, 25, .12);
+  border-radius: 52px;
+  box-shadow: 0 15px 32px rgba(90, 25, 25, .12);
 }
 
 .agenda-encabezado {
