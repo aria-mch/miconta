@@ -1,4 +1,4 @@
-﻿
+﻿```vue
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
@@ -290,21 +290,23 @@ onUnmounted(() => {
 .etiqueta-valores,
 .etiqueta-principios {
   display: inline-block;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
   color: var(--color-principal);
-  font-size: 10px;
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
 }
 
 .encabezado-valores h2 {
   margin: 0;
   color: var(--color-texto);
-  font-size: clamp(38px, 5vw, 58px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -2px;
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .encabezado-valores h2 span {
@@ -319,8 +321,9 @@ onUnmounted(() => {
   max-width: 430px;
   margin: 0 0 5px;
   color: var(--color-texto-secundario);
-  font-size: 14px;
-  line-height: 1.9;
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 
 /* ========================================
@@ -384,16 +387,18 @@ onUnmounted(() => {
   display: block;
   margin-bottom: 5px;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
   text-transform: uppercase;
 }
 
 .encabezado-bloque h3 {
   margin: 0;
   color: #FFFFFF;
-  font-size: 25px;
+  font-family: var(--fuente-marca);
+  font-size: 1.8rem;
   font-weight: 600;
 }
 
@@ -436,16 +441,18 @@ onUnmounted(() => {
 .valor-item h4 {
   margin: 0 0 9px;
   color: #FFFFFF;
-  font-size: 19px;
-  font-weight: 600;
+  font-family: var(--fuente-principal);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .valor-item p {
   max-width: 350px;
   margin: 0;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 12px;
-  line-height: 1.8;
+  font-family: var(--fuente-principal);
+  font-size: 0.82rem;
+  line-height: 1.75;
   text-align: justify;
 }
 
@@ -470,9 +477,10 @@ onUnmounted(() => {
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.24);
   color: rgba(255, 255, 255, 0.65);
-  font-size: 8px;
+  font-family: var(--fuente-principal);
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.15em;
 }
 
 /* ========================================
@@ -497,9 +505,11 @@ onUnmounted(() => {
   max-width: 350px;
   margin: 0;
   color: var(--color-texto);
-  font-size: clamp(28px, 3vw, 37px);
-  line-height: 1.2;
-  letter-spacing: -1px;
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.4rem, 3.8vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
 .intro-principios h3 span {
@@ -514,8 +524,9 @@ onUnmounted(() => {
   max-width: 330px;
   margin: 20px 0 0;
   color: var(--color-texto-secundario);
-  font-size: 13px;
-  line-height: 1.85;
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
   text-align: justify;
 }
 
@@ -557,7 +568,8 @@ onUnmounted(() => {
 .contenido-principio h4 {
   margin: 0 0 8px;
   color: var(--color-texto);
-  font-size: 16px;
+  font-family: var(--fuente-principal);
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -565,8 +577,9 @@ onUnmounted(() => {
   max-width: 440px;
   margin: 0;
   color: var(--color-texto-secundario);
-  font-size: 12px;
-  line-height: 1.8;
+  font-family: var(--fuente-principal);
+  font-size: 0.82rem;
+  line-height: 1.75;
   text-align: justify;
 }
 
@@ -602,7 +615,7 @@ onUnmounted(() => {
   margin: 0;
   color: var(--color-principal);
   font-family: var(--fuente-marca);
-  font-size: clamp(20px, 3vw, 27px);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
   font-weight: 600;
   font-style: italic;
   text-align: center;
@@ -664,11 +677,12 @@ onUnmounted(() => {
   }
 
   .encabezado-valores h2 {
-    font-size: 42px;
+    font-size: 2.5rem;
   }
 
   .encabezado-valores > p {
-    font-size: 13px;
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
 
   .bloque-valores {
@@ -694,7 +708,7 @@ onUnmounted(() => {
   }
 
   .encabezado-bloque h3 {
-    font-size: 22px;
+    font-size: 1.55rem;
   }
 
   .lista-valores {
@@ -706,17 +720,18 @@ onUnmounted(() => {
   }
 
   .valor-item h4 {
-    font-size: 17px;
+    font-size: 1rem;
   }
 
   .valor-item p {
-    font-size: 11px;
+    font-size: 0.82rem;
+    line-height: 1.75;
   }
 
   .pie-bloque-valores {
     flex-direction: column;
     gap: 8px;
-    font-size: 7px;
+    font-size: 0.65rem;
   }
 
   .bloque-principios {
@@ -728,12 +743,13 @@ onUnmounted(() => {
 
   .intro-principios h3 {
     max-width: 320px;
-    font-size: 32px;
+    font-size: 2.3rem;
   }
 
   .intro-principios > p {
     margin-top: 13px;
-    font-size: 12px;
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
 
   .principio-item {
@@ -747,11 +763,12 @@ onUnmounted(() => {
   }
 
   .contenido-principio h4 {
-    font-size: 14px;
+    font-size: 0.95rem;
   }
 
   .contenido-principio p {
-    font-size: 11px;
+    font-size: 0.82rem;
+    line-height: 1.75;
   }
 
   .cierre-valores {
@@ -760,7 +777,7 @@ onUnmounted(() => {
   }
 
   .cierre-valores p {
-    font-size: 19px;
+    font-size: 1.2rem;
   }
 
   .linea-cierre {
@@ -785,6 +802,7 @@ onUnmounted(() => {
     transition: none;
   }
 }
+
 /* Valores: brillo blanco sobre fondo rojo */
 .valor-item:hover {
   background-color: rgba(255, 255, 255, 0.13);
@@ -806,3 +824,4 @@ onUnmounted(() => {
   transform: translate(3px, -3px);
 }
 </style>
+```
