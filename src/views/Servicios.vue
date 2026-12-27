@@ -231,7 +231,7 @@ onUnmounted(() => {
   </section>
    <Asesorias />
    <GestionTramites />
-   <Sectores/>
+   
 </template>
 
 <style scoped>

@@ -1,5 +1,4 @@
-﻿
-<template>
+﻿<template>
   <section id="estadisticas" ref="seccion" class="seccion-estadisticas">
 
     <!-- FONDO DECORATIVO -->
@@ -315,16 +314,16 @@
         <span class="cierre-linea"></span>
 
       </div>
-
     </div>
-
+  <Sectores/>
   </section>
+
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
-
+import Sectores from '../components/Sectores.vue'
 // ========================================
 // REFERENCIAS
 // ========================================
