@@ -1,52 +1,29 @@
-﻿<template>
+﻿
+<template>
   <section id="estadisticas" ref="seccion" class="seccion-estadisticas">
-
-    <!-- FONDO DECORATIVO -->
     <div class="decoracion decoracion-uno"></div>
     <div class="decoracion decoracion-dos"></div>
 
     <div class="contenido-estadisticas">
-
-      <!-- ========================================
-           ENCABEZADO
-      ======================================== -->
-
       <header class="encabezado-estadisticas">
-        <span class="etiqueta-estadisticas">
-          RESULTADOS QUE CUENTAN
-        </span>
-
-        <h2>
-          Nuestro trabajo,<br />
-          <span>en números.</span>
-        </h2>
-
+        <span class="etiqueta-estadisticas">RESULTADOS QUE CUENTAN</span>
+        <h2>Nuestro trabajo,<br /><span>en números.</span></h2>
         <p>
           Cada cifra representa el compromiso y la atención
           que ponemos en acompañar a nuestros clientes.
         </p>
       </header>
 
-      <!-- ========================================
-           ESTADÍSTICAS
-      ======================================== -->
-
+      <!-- ESTADÍSTICAS -->
       <div class="composicion-estadisticas">
-
-        <!-- ISR 2025 -->
         <article class="indicador-principal">
-
           <div class="indicador-superior">
-            <span class="indicador-etiqueta">
-              DEVOLUCIONES DE ISR
-            </span>
-
+            <span class="indicador-etiqueta">DEVOLUCIONES DE ISR</span>
             <span class="indicador-periodo">2025</span>
           </div>
 
           <div class="indicador-cifra">
             <span class="signo-peso">$</span>
-
             <span class="contador" data-valor="298820">0</span>
           </div>
 
@@ -54,14 +31,10 @@
             <span>Dinero devuelto a nuestros clientes</span>
             <span class="simbolo-grafico">↗</span>
           </div>
-
           <div class="linea-decorativa"></div>
-
         </article>
 
-        <!-- ISR 2024 -->
         <article class="indicador-secundario">
-
           <div class="indicador-secundario-cabecera">
             <span>DEVOLUCIONES DE ISR</span>
             <span>2024</span>
@@ -72,60 +45,36 @@
             <span class="contador" data-valor="131257">0</span>
           </div>
 
-          <p>
-            Dinero devuelto a nuestros clientes.
-          </p>
-
+          <p>Dinero devuelto a nuestros clientes.</p>
           <div class="trazo-secundario"></div>
-
         </article>
 
-        <!-- CIFRA MÁS ALTA -->
         <article class="indicador-record">
-
           <div class="record-cabecera">
             <span>CIFRA DESTACADA</span>
             <span class="record-icono">↗</span>
           </div>
 
           <div class="record-contenido">
-
-            <span class="record-titulo">
-              CIFRA MÁS ALTA DEVUELTA
-            </span>
-
+            <span class="record-titulo">CIFRA MÁS ALTA DEVUELTA</span>
             <div class="record-cifra">
               <span>$</span>
               <span class="contador" data-valor="47151">0</span>
             </div>
-
-            <p>
-              La devolución más alta obtenida para un cliente.
-            </p>
-
+            <p>La devolución más alta obtenida para un cliente.</p>
           </div>
-
           <div class="record-linea"></div>
-
         </article>
-
       </div>
 
-      <!-- ========================================
-           CLIENTES INTEGRADOS
-      ======================================== -->
-
+      <!-- EXPERIENCIAS DE CLIENTES -->
       <div
         id="clientes"
         ref="seccionClientes"
         class="seccion-clientes"
       >
-
         <div class="contenido-clientes">
-
-          <!-- ENCABEZADO DE CLIENTES -->
           <header class="encabezado-clientes">
-
             <span class="etiqueta-clientes">
               EXPERIENCIAS QUE NOS INSPIRAN
             </span>
@@ -140,200 +89,265 @@
               la atención y la confianza de quienes
               nos permiten acompañarlos.
             </p>
-
           </header>
 
-          <!-- GALERÍA -->
           <div class="galeria-clientes">
-
             <div class="galeria-ventana">
-
               <div class="galeria-pista">
 
                 <!-- GRUPO ORIGINAL -->
                 <div class="grupo-testimonios">
-
                   <article
                     v-for="cliente in testimonios"
                     :key="cliente.id"
                     class="tarjeta-cliente"
                   >
+                    <!-- CABECERA DE PUBLICACIÓN -->
+                    <div class="publicacion-cabecera">
+                      <div class="publicacion-perfil">
+                        <div class="publicacion-avatar">
+                          <img :src="logoSitio" alt="Mi Conta Brenda" />
+                        </div>
 
-                    <div class="cliente-cabecera">
-                      <span class="cliente-etiqueta">
-                        {{ cliente.etiqueta }}
-                      </span>
+                        <div class="publicacion-identidad">
+                          <strong>#MicontaBrenda</strong>
+                          <span>C.P. BRENDA GARCÍA</span>
+                        </div>
+                      </div>
 
-                      <span class="cliente-comillas">“</span>
+                      <span class="publicacion-menu">···</span>
                     </div>
 
-                    <span class="cliente-categoria">
-                      {{ cliente.servicio }}
-                    </span>
+                    <!-- IMAGEN / RESULTADO -->
+                    <div class="publicacion-imagen">
+                      <div class="imagen-fondo">
+                        <span class="imagen-etiqueta">
+                          {{ cliente.etiqueta }}
+                        </span>
 
-                    <div class="cliente-resultado">
+                        <div class="imagen-centro">
+                          <span class="imagen-superior">
+                            {{ cliente.nota }}
+                          </span>
 
-                      <span>{{ cliente.nota }}</span>
+                          <div class="imagen-monto">
+                            <span>$</span>
+                            <strong
+                              class="contador-resultado"
+                              :data-valor="cliente.monto"
+                            >0</strong>
+                          </div>
 
-                      <strong>
-                        <span class="signo-resultado">$</span>
+                          <span class="imagen-moneda">MXN</span>
+                          <span class="imagen-linea"></span>
+                          <span class="imagen-servicio">
+                            {{ cliente.servicio }}
+                          </span>
+                        </div>
 
-                        <span
-                          class="contador-resultado"
-                          :data-valor="cliente.monto"
-                        >0</span>
-
-                        <span class="moneda-resultado">MXN</span>
-                      </strong>
-
+                        
+                      </div>
                     </div>
 
-                    <p class="cliente-opinion">
-                      {{ cliente.opinion }}
-                    </p>
+                    <!-- ACCIONES SOCIALES -->
+                    <div class="publicacion-acciones">
+                      <div class="acciones-izquierda">
+                        <!-- Me gusta -->
+                        <svg
+                          class="icono-corazon"
+                          viewBox="0 0 24 24"
+                          aria-label="Me gusta"
+                        >
+                          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                        </svg>
 
-                    <div class="cliente-pie">
+                        <!-- Comentarios -->
+                        <svg
+                          class="icono-comentario"
+                          viewBox="0 0 24 24"
+                          aria-label="Comentarios"
+                        >
+                          <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z" />
+                        </svg>
 
-                      <div class="cliente-avatar">
-                        <svg viewBox="0 0 24 24" fill="none">
-                          <circle cx="12" cy="8" r="4"/>
-                          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                        <!-- Compartir -->
+                        <svg
+                          class="icono-compartir"
+                          viewBox="0 0 24 24"
+                          aria-label="Compartir"
+                        >
+                          <path d="m22 2-7 20-4-9-9-4Z" />
+                          <path d="M22 2 11 13" />
                         </svg>
                       </div>
 
-                      <div class="cliente-identidad">
+                      <!-- Guardar -->
+                      <svg
+                        class="icono-guardar"
+                        viewBox="0 0 24 24"
+                        aria-label="Guardar"
+                      >
+                        <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z" />
+                      </svg>
+                    </div>
+
+                    <!-- TEXTO DE PUBLICACIÓN -->
+                    <div class="publicacion-me-gusta">
+                      <strong>mi_conta_brenda</strong>
+                      y otros
+                    </div>
+
+                    <div class="publicacion-contenido">
+                      <p class="publicacion-opinion">
                         <strong>{{ cliente.nombre }}</strong>
-                        <span>{{ cliente.tipo }}</span>
-                      </div>
-
-                      <span class="cliente-verificado">
-                        <svg viewBox="0 0 24 24" fill="none">
-                          <path d="m5 12 4 4L19 6"/>
-                        </svg>
+                        {{ cliente.opinion }}
+                      </p>
+                      <span class="publicacion-fecha">
+                        EXPERIENCIA COMPARTIDA
                       </span>
-
                     </div>
-
                   </article>
-
                 </div>
 
-                <!-- GRUPO DUPLICADO PARA EL CARRUSEL -->
+                <!-- GRUPO DUPLICADO PARA EL CARRUSEL INFINITO -->
                 <div
                   class="grupo-testimonios"
                   aria-hidden="true"
                 >
-
                   <article
                     v-for="cliente in testimonios"
                     :key="`repetido-${cliente.id}`"
                     class="tarjeta-cliente"
                   >
+                    <div class="publicacion-cabecera">
+                      <div class="publicacion-perfil">
+                        <div class="publicacion-avatar">
+                          <img :src="logoSitio" alt="Mi Conta Brenda" />
+                        </div>
 
-                    <div class="cliente-cabecera">
-                      <span class="cliente-etiqueta">
-                        {{ cliente.etiqueta }}
-                      </span>
+                        <div class="publicacion-identidad">
+                          <strong>micontabrenda</strong>
+                          <span></span>
+                        </div>
+                      </div>
 
-                      <span class="cliente-comillas">“</span>
+                      <span class="publicacion-menu">···</span>
                     </div>
 
-                    <span class="cliente-categoria">
-                      {{ cliente.servicio }}
-                    </span>
+                    <div class="publicacion-imagen">
+                      <div class="imagen-fondo">
+                        <span class="imagen-etiqueta">
+                          {{ cliente.etiqueta }}
+                        </span>
 
-                    <div class="cliente-resultado">
+                        <div class="imagen-centro">
+                          <span class="imagen-superior">
+                            {{ cliente.nota }}
+                          </span>
 
-                      <span>{{ cliente.nota }}</span>
+                          <div class="imagen-monto">
+                            <span>$</span>
+                            <strong
+                              class="contador-resultado"
+                              :data-valor="cliente.monto"
+                            >0</strong>
+                          </div>
 
-                      <strong>
-                        <span class="signo-resultado">$</span>
+                          <span class="imagen-moneda">MXN</span>
+                          <span class="imagen-linea"></span>
+                          <span class="imagen-servicio">
+                            {{ cliente.servicio }}
+                          </span>
+                        </div>
 
-                        <span
-                          class="contador-resultado"
-                          :data-valor="cliente.monto"
-                        >0</span>
-
-                        <span class="moneda-resultado">MXN</span>
-                      </strong>
-
+                        <span class="imagen-firma">
+                          Mi Conta Brenda
+                        </span>
+                      </div>
                     </div>
 
-                    <p class="cliente-opinion">
-                      {{ cliente.opinion }}
-                    </p>
+                    <div class="publicacion-acciones">
+                      <div class="acciones-izquierda">
+                        <svg
+                          class="icono-corazon"
+                          viewBox="0 0 24 24"
+                          aria-label="Me gusta"
+                        >
+                          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+                        </svg>
 
-                    <div class="cliente-pie">
+                        <svg
+                          class="icono-comentario"
+                          viewBox="0 0 24 24"
+                          aria-label="Comentarios"
+                        >
+                          <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z" />
+                        </svg>
 
-                      <div class="cliente-avatar">
-                        <svg viewBox="0 0 24 24" fill="none">
-                          <circle cx="12" cy="8" r="4"/>
-                          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+                        <svg
+                          class="icono-compartir"
+                          viewBox="0 0 24 24"
+                          aria-label="Compartir"
+                        >
+                          <path d="m22 2-7 20-4-9-9-4Z" />
+                          <path d="M22 2 11 13" />
                         </svg>
                       </div>
 
-                      <div class="cliente-identidad">
+                      <svg
+                        class="icono-guardar"
+                        viewBox="0 0 24 24"
+                        aria-label="Guardar"
+                      >
+                        <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z" />
+                      </svg>
+                    </div>
+
+                    <div class="publicacion-me-gusta">
+                      <strong>Mi Conta Brenda</strong>
+                      y otros
+                    </div>
+
+                    <div class="publicacion-contenido">
+                      <p class="publicacion-opinion">
                         <strong>{{ cliente.nombre }}</strong>
-                        <span>{{ cliente.tipo }}</span>
-                      </div>
-
-                      <span class="cliente-verificado">
-                        <svg viewBox="0 0 24 24" fill="none">
-                          <path d="m5 12 4 4L19 6"/>
-                        </svg>
+                        {{ cliente.opinion }}
+                      </p>
+                      <span class="publicacion-fecha">
+                        EXPERIENCIA COMPARTIDA
                       </span>
-
                     </div>
-
                   </article>
-
                 </div>
 
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
 
-      <!-- ========================================
-           CIERRE GENERAL
-      ======================================== -->
-
+      <!-- CIERRE -->
       <div class="cierre-estadisticas">
-
         <span class="cierre-linea"></span>
-
         <p>
           Detrás de cada número, hay una persona que confía en nuestro trabajo.
         </p>
-
         <span class="cierre-linea"></span>
-
       </div>
     </div>
-  
   </section>
-<Sectores/>
+
+  <Sectores />
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
 import Sectores from '../components/Sectores.vue'
-// ========================================
-// REFERENCIAS
-// ========================================
+import logoSitio from '../assets/images/logo-sitio.png'
 
 const seccion = ref(null)
 const seccionClientes = ref(null)
-
-// ========================================
-// OBSERVADORES Y ANIMACIONES
-// ========================================
 
 let observador = null
 let observadorClientes = null
@@ -341,10 +355,6 @@ let animacion = null
 
 let animacionesContadores = []
 const animacionesClientes = new Map()
-
-// ========================================
-// ELEMENTOS DE ESTADÍSTICAS
-// ========================================
 
 const elementosAnimados = [
   '.encabezado-estadisticas > *',
@@ -358,16 +368,11 @@ const obtenerElementosAnimados = () => {
   if (!seccion.value) return []
 
   return elementosAnimados.flatMap((selector) => {
-    return Array.from(
-      seccion.value.querySelectorAll(selector)
-    )
+    return Array.from(seccion.value.querySelectorAll(selector))
   })
 }
 
-// ========================================
 // CONTADORES DE ESTADÍSTICAS
-// ========================================
-
 const animarContadores = () => {
   const contadores = seccion.value?.querySelectorAll(
     '.composicion-estadisticas .contador'
@@ -388,7 +393,6 @@ const animarContadores = () => {
       valor: valorFinal,
       duration: 2,
       ease: 'power2.out',
-
       onUpdate: () => {
         elemento.textContent = Math.round(
           contador.valor
@@ -413,10 +417,6 @@ const reiniciarContadores = () => {
   })
 }
 
-// ========================================
-// ANIMACIÓN VISUAL DE ESTADÍSTICAS
-// ========================================
-
 const reiniciarAnimacion = () => {
   if (!animacion) return
 
@@ -428,14 +428,11 @@ const reiniciarAnimacion = () => {
   animarContadores()
 }
 
-// ========================================
-// EXPERIENCIAS DE CLIENTES
-// ========================================
-
+// TESTIMONIOS
 const testimonios = [
   {
     id: 1,
-    etiqueta: 'EXPERIENCIA 01',
+    etiqueta: 'DESTACADOS 01',
     servicio: 'DEVOLUCIÓN DE ISR',
     nota: 'RESULTADO COMPARTIDO',
     monto: 47151,
@@ -445,27 +442,27 @@ const testimonios = [
   },
   {
     id: 2,
-    etiqueta: 'EXPERIENCIA 02',
+    etiqueta: 'DESTACADOS 02',
     servicio: 'DEVOLUCIÓN DE ISR',
     nota: 'RESULTADO COMPARTIDO',
     monto: 47151,
-    opinion: 'Contadora, ya revisé y me realizarán el depósito. Muchas gracias por todo su apoyo.',
+    opinion: 'Contadora, me devolvieron el dinero, gracias',
     nombre: 'Cliente',
     tipo: 'Devolución de ISR · Cliente remoto'
   },
   {
     id: 3,
-    etiqueta: 'EXPERIENCIA 03',
+    etiqueta: 'DESTACADOS 03',
     servicio: 'REGULARIZACIÓN FISCAL',
     nota: 'RESULTADO COMPARTIDO',
     monto: 18650,
-    opinion: 'Contadora, ya revisé y me realizarán el depósito. Muchas gracias por todo su apoyo.',
+    opinion: 'Contadora, le agradezco su atención se realizo completo el cargo',
     nombre: 'Cliente',
     tipo: 'Gestión fiscal'
   },
   {
     id: 4,
-    etiqueta: 'EXPERIENCIA 04',
+    etiqueta: 'DESTACADOS 04',
     servicio: 'TRÁMITES ANTE EL SAT',
     nota: 'RESULTADO COMPARTIDO',
     monto: 52900,
@@ -475,10 +472,7 @@ const testimonios = [
   }
 ]
 
-// ========================================
 // CONTADORES DE CLIENTES
-// ========================================
-
 const animarContadoresClientes = () => {
   const contadores = seccionClientes.value?.querySelectorAll(
     '.contador-resultado'
@@ -498,13 +492,11 @@ const animarContadoresClientes = () => {
       valor: valorFinal,
       duration: 2,
       ease: 'power2.out',
-
       onUpdate: () => {
         elemento.textContent = Math.round(
           contador.valor
         ).toLocaleString('es-MX')
       },
-
       onComplete: () => {
         animacionesClientes.delete(elemento)
       }
@@ -524,15 +516,11 @@ const reiniciarContadoresClientes = () => {
   contadores.forEach((elemento) => {
     animacionesClientes.get(elemento)?.kill()
     animacionesClientes.delete(elemento)
-
     elemento.textContent = '0'
   })
 }
 
-// ========================================
 // CICLO DE VIDA
-// ========================================
-
 onMounted(() => {
   const elemento = seccion.value
   const elementoClientes = seccionClientes.value
@@ -543,9 +531,7 @@ onMounted(() => {
     '(prefers-reduced-motion: reduce)'
   ).matches
 
-  // ACCESIBILIDAD
   if (reducirMovimiento) {
-
     elemento.querySelectorAll(
       '.composicion-estadisticas .contador'
     ).forEach((contador) => {
@@ -565,35 +551,18 @@ onMounted(() => {
     return
   }
 
-  // ========================================
-  // LÍNEA DE TIEMPO DE ESTADÍSTICAS
-  // ========================================
-
   const encabezado = elemento.querySelectorAll(
     '.encabezado-estadisticas > *'
   )
 
-  const principal = elemento.querySelector(
-    '.indicador-principal'
-  )
-
-  const secundario = elemento.querySelector(
-    '.indicador-secundario'
-  )
-
-  const record = elemento.querySelector(
-    '.indicador-record'
-  )
-
-  const cierre = elemento.querySelector(
-    '.cierre-estadisticas'
-  )
+  const principal = elemento.querySelector('.indicador-principal')
+  const secundario = elemento.querySelector('.indicador-secundario')
+  const record = elemento.querySelector('.indicador-record')
+  const cierre = elemento.querySelector('.cierre-estadisticas')
 
   animacion = gsap.timeline({
     paused: true,
-    defaults: {
-      ease: 'power3.out'
-    }
+    defaults: { ease: 'power3.out' }
   })
 
   animacion
@@ -603,37 +572,28 @@ onMounted(() => {
       duration: 0.7,
       stagger: 0.15
     })
-
     .from(principal, {
       opacity: 0,
       y: 45,
       duration: 0.9
     }, '-=0.2')
-
     .from(secundario, {
       opacity: 0,
       x: 35,
       duration: 0.8
     }, '-=0.5')
-
     .from(record, {
       opacity: 0,
       y: 25,
       duration: 0.7
     }, '-=0.3')
-
     .from(cierre, {
       opacity: 0,
       duration: 0.7
     }, '-=0.2')
 
-  // ========================================
-  // OBSERVADOR DE ESTADÍSTICAS
-  // ========================================
-
   observador = new IntersectionObserver(
     ([entrada]) => {
-
       if (entrada.isIntersecting) {
         reiniciarAnimacion()
       } else {
@@ -644,75 +604,42 @@ onMounted(() => {
           clearProps: 'opacity,transform'
         })
       }
-
     },
-    {
-      threshold: 0.05
-    }
+    { threshold: 0.05 }
   )
 
   observador.observe(elemento)
 
-  // ========================================
-  // OBSERVADOR DE CLIENTES
-  // ========================================
-
   observadorClientes = new IntersectionObserver(
     ([entrada]) => {
-
       if (entrada.isIntersecting) {
         animarContadoresClientes()
       } else {
         reiniciarContadoresClientes()
       }
-
     },
-    {
-      threshold: 0.2
-    }
+    { threshold: 0.2 }
   )
 
   observadorClientes.observe(elementoClientes)
 })
 
-// ========================================
 // LIMPIEZA
-// ========================================
-
 onUnmounted(() => {
+  if (observador) observador.disconnect()
+  if (observadorClientes) observadorClientes.disconnect()
+  if (animacion) animacion.kill()
 
-  if (observador) {
-    observador.disconnect()
-  }
-
-  if (observadorClientes) {
-    observadorClientes.disconnect()
-  }
-
-  if (animacion) {
-    animacion.kill()
-  }
-
-  animacionesContadores.forEach((tween) => {
-    tween.kill()
-  })
-
+  animacionesContadores.forEach((tween) => tween.kill())
   animacionesContadores = []
 
-  animacionesClientes.forEach((tween) => {
-    tween.kill()
-  })
-
+  animacionesClientes.forEach((tween) => tween.kill())
   animacionesClientes.clear()
 })
 </script>
 
 <style scoped>
-
-/* ========================================
-   SECCIÓN GENERAL
-======================================== */
-
+/* SECCIÓN GENERAL */
 .seccion-estadisticas {
   position: relative;
   overflow: hidden;
@@ -729,10 +656,6 @@ onUnmounted(() => {
   max-width: 1250px;
   margin: 0 auto;
 }
-
-/* ========================================
-   DECORACIÓN
-======================================== */
 
 .decoracion {
   position: absolute;
@@ -761,10 +684,7 @@ onUnmounted(() => {
   );
 }
 
-/* ========================================
-   ENCABEZADO ESTADÍSTICAS
-======================================== */
-
+/* ENCABEZADO */
 .encabezado-estadisticas {
   max-width: 650px;
   margin-bottom: 65px;
@@ -802,20 +722,13 @@ onUnmounted(() => {
   line-height: 1.9;
 }
 
-/* ========================================
-   COMPOSICIÓN
-======================================== */
-
+/* COMPOSICIÓN DE ESTADÍSTICAS */
 .composicion-estadisticas {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
   gap: 28px;
   align-items: stretch;
 }
-
-/* ========================================
-   INDICADOR PRINCIPAL
-======================================== */
 
 .indicador-principal {
   position: relative;
@@ -904,10 +817,7 @@ onUnmounted(() => {
   inset: 38px;
 }
 
-/* ========================================
-   INDICADOR SECUNDARIO
-======================================== */
-
+/* INDICADOR SECUNDARIO */
 .indicador-secundario {
   position: relative;
   display: flex;
@@ -967,10 +877,7 @@ onUnmounted(() => {
   );
 }
 
-/* ========================================
-   CIFRA MÁS ALTA DEVUELTA
-======================================== */
-
+/* CIFRA DESTACADA */
 .indicador-record {
   position: relative;
   grid-column: 1 / -1;
@@ -1047,18 +954,10 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(
-    90deg,
-    #BF0000,
-    #CC3535,
-    transparent
-  );
+  background: linear-gradient(90deg, #BF0000, #CC3535, transparent);
 }
 
-/* ========================================
-   CIERRE ESTADÍSTICAS
-======================================== */
-
+/* CIERRE */
 .cierre-estadisticas {
   display: flex;
   align-items: center;
@@ -1082,16 +981,11 @@ onUnmounted(() => {
   background: #BF0000;
 }
 
-/* ========================================
-   CLIENTES INTEGRADOS
-======================================== */
-
+/* EXPERIENCIAS */
 .seccion-clientes {
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: auto;
-  min-height: 0;
   margin: 0;
   padding: 85px 0 35px;
   background: #FFFFFF;
@@ -1103,8 +997,6 @@ onUnmounted(() => {
   max-width: 1400px;
   margin: 0 auto;
 }
-
-/* ENCABEZADO CLIENTES */
 
 .encabezado-clientes {
   max-width: 720px;
@@ -1146,10 +1038,7 @@ onUnmounted(() => {
   line-height: 1.8;
 }
 
-/* ========================================
-   GALERÍA
-======================================== */
-
+/* CARRUSEL */
 .galeria-clientes {
   position: relative;
   width: 100%;
@@ -1174,242 +1063,345 @@ onUnmounted(() => {
   padding-right: 22px;
 }
 
-/* MOVIMIENTO INFINITO */
-
 @keyframes desplazar-clientes {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
 }
 
-/* PAUSA AL PASAR EL CURSOR */
-
 .galeria-clientes:hover .galeria-pista {
   animation-play-state: paused;
 }
 
-/* ========================================
-   TARJETAS
-======================================== */
-
+/* TARJETAS */
 .tarjeta-cliente {
   display: flex;
   width: 350px;
-  min-height: 295px;
+  flex-shrink: 0;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 30px;
-  border: 1px solid #EEEEEE;
-  border-top: 3px solid #BF0000;
-  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #E8E8E8;
+  border-radius: 13px;
   background: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
-  transition: border-color 0.3s ease;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.055);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .tarjeta-cliente:hover {
-  border-color: #CCCCCC;
-  border-top-color: #BF0000;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
 }
 
-/* CABECERA */
-
-.cliente-cabecera {
+/* CABECERA DE PUBLICACIÓN */
+.publicacion-cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 14px 15px;
 }
 
-.cliente-etiqueta {
-  color: #777777;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.10em;
-}
-
-.cliente-comillas {
-  color: #DDDDDD;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3.2rem;
-  line-height: 0.7;
-}
-
-/* CATEGORÍA */
-
-.cliente-categoria {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 13px;
-  padding: 7px 12px;
-  border-radius: 3px;
-  background: #BF0000;
-  color: #FFFFFF;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-}
-
-/* RESULTADO ECONÓMICO */
-
-.cliente-resultado {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin: 18px 0 13px;
-}
-
-.cliente-resultado > span {
-  color: #888888;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.10em;
-}
-
-.cliente-resultado strong {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: nowrap;
-  gap: 4px;
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-
-.signo-resultado {
-  font-size: 0.8em;
-}
-
-.contador-resultado {
-  font-variant-numeric: tabular-nums;
-}
-
-.moneda-resultado {
-  font-size: 0.48em;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-/* OPINIÓN */
-
-.cliente-opinion {
-  margin: 0 0 25px;
-  color: #555555;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.82rem;
-  line-height: 1.8;
-}
-
-/* IDENTIDAD */
-
-.cliente-pie {
+.publicacion-perfil {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid #EEEEEE;
+  gap: 10px;
 }
-
-.cliente-avatar {
+.publicacion-avatar {
   display: flex;
   width: 39px;
   height: 39px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  border: 2px solid #BF0000;
   border-radius: 50%;
-  background: #F5F5F5;
+  background: #FFFFFF;
 }
 
-.cliente-avatar svg {
-  width: 21px;
-  height: 21px;
-  stroke: #777777;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.publicacion-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
 }
-
-.cliente-identidad {
+.publicacion-identidad {
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.cliente-identidad strong {
-  color: #333333;
+.publicacion-identidad strong {
+  color: #262626;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
 }
 
-.cliente-identidad span {
+.publicacion-identidad span {
   color: #888888;
-  font-size: 0.67rem;
+  font-size: 0.62rem;
 }
 
-.cliente-verificado {
+.publicacion-menu {
+  color: #333333;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* IMAGEN PRINCIPAL DE LA PUBLICACIÓN */
+.publicacion-imagen {
+  width: 100%;
+  padding: 0 12px;
+}
+
+.imagen-fondo {
+  position: relative;
   display: flex;
-  width: 25px;
-  height: 25px;
-  flex-shrink: 0;
+  min-height: 235px;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  margin-left: auto;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 19px 15px;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(191, 0, 0, 0.035),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #FDFBFB 65%,
+      #FAF7F7 100%
+    );
+}
+
+.imagen-fondo::before,
+.imagen-fondo::after {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  content: '';
+  border: 1px solid rgba(191, 0, 0, 0.12);
   border-radius: 50%;
-  background: #F5F5F5;
+  pointer-events: none;
 }
 
-.cliente-verificado svg {
-  width: 14px;
-  height: 14px;
-  stroke: #777777;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.imagen-fondo::before {
+  top: -110px;
+  right: -75px;
 }
 
-/* CIERRE CLIENTES */
+.imagen-fondo::after {
+  bottom: -130px;
+  left: -90px;
+  width: 230px;
+  height: 230px;
+}
 
-.cierre-clientes {
+.imagen-etiqueta {
+  z-index: 1;
+  align-self: flex-start;
+  color: #A71919;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.imagen-centro {
+  z-index: 1;
   display: flex;
+  width: 100%;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 45px;
-  padding: 0 20px;
+  gap: 7px;
+  padding: 12px 0;
 }
 
-.cierre-clientes p {
-  margin: 0;
+.imagen-superior {
   color: #777777;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-style: italic;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.57rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
   text-align: center;
 }
 
-.cierre-cliente-linea {
-  width: 35px;
-  height: 1px;
-  flex-shrink: 0;
-  background: #DDDDDD;
+.imagen-monto {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #BF0000;
+  font-family: 'Montserrat', sans-serif;
 }
 
-/* ========================================
-   TABLET
-======================================== */
+.imagen-monto > span {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
 
+.imagen-monto strong {
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.imagen-moneda {
+  color: #777777;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+}
+
+.imagen-linea {
+  width: 48px;
+  height: 2px;
+  margin: 5px 0;
+  background: #BF0000;
+}
+
+.imagen-servicio {
+  color: #555555;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.imagen-firma {
+  z-index: 1;
+  align-self: flex-end;
+  color: #8B7777;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ACCIONES SOCIALES */
+.publicacion-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 7px;
+}
+
+.acciones-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.publicacion-acciones svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #262626;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.publicacion-acciones .icono-corazon {
+  fill: #BF0000;
+  stroke: #BF0000;
+}
+
+.publicacion-acciones .icono-corazon:hover {
+  transform: scale(1.16);
+}
+
+.publicacion-acciones .icono-comentario:hover,
+.publicacion-acciones .icono-compartir:hover,
+.publicacion-acciones .icono-guardar:hover {
+  transform: translateY(-3px);
+}
+
+.publicacion-acciones .icono-guardar {
+  width: 23px;
+  height: 23px;
+}
+
+/* TEXTO DE LA PUBLICACIÓN */
+.publicacion-me-gusta {
+  padding: 3px 16px 8px;
+  color: #262626;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+}
+
+.publicacion-me-gusta strong {
+  font-weight: 700;
+}
+
+.publicacion-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 2px 16px 17px;
+}
+
+.publicacion-opinion {
+  margin: 0;
+  color: #444444;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.publicacion-opinion strong {
+  margin-right: 4px;
+  color: #262626;
+  font-weight: 700;
+}
+
+.publicacion-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.publicacion-categoria {
+  color: #BF0000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.publicacion-tipo {
+  color: #888888;
+  font-size: 0.62rem;
+}
+
+.publicacion-comentarios {
+  color: #999999;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+}
+
+.publicacion-fecha {
+  margin-top: 2px;
+  color: #AAAAAA;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.53rem;
+  letter-spacing: 0.12em;
+}
+
+/* TABLET */
 @media (max-width: 850px) {
-
   .seccion-estadisticas {
     padding: 90px 6%;
   }
@@ -1441,22 +1433,15 @@ onUnmounted(() => {
 
   .tarjeta-cliente {
     width: 310px;
-    min-height: 285px;
-    padding: 27px;
   }
 
   .galeria-pista {
     animation-duration: 36s;
   }
-
 }
 
-/* ========================================
-   MÓVIL
-======================================== */
-
+/* MÓVIL */
 @media (max-width: 600px) {
-
   .seccion-estadisticas {
     padding: 75px 6%;
   }
@@ -1527,8 +1512,6 @@ onUnmounted(() => {
     flex-shrink: 0;
   }
 
-  /* CLIENTES MÓVIL */
-
   .seccion-clientes {
     padding: 55px 0 25px;
   }
@@ -1548,8 +1531,6 @@ onUnmounted(() => {
 
   .tarjeta-cliente {
     width: 285px;
-    min-height: 280px;
-    padding: 24px;
   }
 
   .grupo-testimonios {
@@ -1561,43 +1542,25 @@ onUnmounted(() => {
     animation-duration: 32s;
   }
 
-  .cliente-resultado strong {
-    font-size: 1.65rem;
+  .imagen-fondo {
+    min-height: 220px;
   }
 
-  .cierre-clientes {
-    gap: 12px;
-    margin-top: 35px;
+  .imagen-monto strong {
+    font-size: 2.15rem;
   }
-
-  .cierre-clientes p {
-    font-size: 1.15rem;
-  }
-
-  .cierre-cliente-linea {
-    width: 20px;
-  }
-
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
-
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
-
-  .indicador-record {
+  .indicador-record,
+  .tarjeta-cliente,
+  .publicacion-acciones svg {
     transition: none;
   }
 
   .galeria-pista {
     animation: none;
   }
-
-  .tarjeta-cliente {
-    transition: none;
-  }
-
 }
-
 </style>
