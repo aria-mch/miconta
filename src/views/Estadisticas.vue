@@ -467,7 +467,7 @@ const testimonios = [
     nota: 'RESULTADO COMPARTIDO',
     monto: 52900,
     opinion: 'Conta muchas gracias!! ya me hicieron la devolución.',
-    nombre: '@Maru',
+    nombre: 'Cliente',
     tipo: 'Acompañamiento contable'
   }
 ]
@@ -677,11 +677,7 @@ onUnmounted(() => {
   height: 360px;
   bottom: -210px;
   left: -130px;
-  background: radial-gradient(
-    circle,
-    rgba(191, 0, 0, 0.055),
-    transparent 70%
-  );
+  background: transparent;
 }
 
 /* ENCABEZADO */
@@ -701,11 +697,11 @@ onUnmounted(() => {
 
 .encabezado-estadisticas h2 {
   margin: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3.3rem, 6vw, 5.4rem);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .encabezado-estadisticas h2 span {
@@ -1016,11 +1012,11 @@ onUnmounted(() => {
 
 .encabezado-clientes h2 {
   margin: 0;
-  color: #252525;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3rem, 5.5vw, 4.5rem);
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.7rem, 4.2vw, 3.4rem);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.035em;
 }
 
@@ -1451,7 +1447,7 @@ onUnmounted(() => {
   }
 
   .encabezado-estadisticas h2 {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
   }
 
   .composicion-estadisticas {
@@ -1522,7 +1518,7 @@ onUnmounted(() => {
   }
 
   .encabezado-clientes h2 {
-    font-size: 2.8rem;
+    font-size: 2.35rem;
   }
 
   .encabezado-clientes p {
@@ -1550,7 +1546,29 @@ onUnmounted(() => {
     font-size: 2.15rem;
   }
 }
+/* UNIFICACIÓN TIPOGRÁFICA */
+.encabezado-estadisticas p,
+.encabezado-clientes p {
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
 
+.indicador-pie,
+.indicador-secundario p,
+.record-contenido p {
+  font-family: var(--fuente-principal);
+  line-height: 1.7;
+}
+
+.imagen-etiqueta,
+.imagen-superior,
+.imagen-servicio,
+.publicacion-identidad,
+.publicacion-opinion,
+.publicacion-fecha {
+  font-family: var(--fuente-principal);
+}
 /* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   .indicador-record,

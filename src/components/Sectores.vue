@@ -144,7 +144,7 @@ onBeforeUnmount(() => {
 
         <p>
           Atendemos a personas, profesionistas, emprendedores y negocios
-          de distintos sectores, brindando acompañamiento fiscal, contable y 
+          de distintos sectores, brindando acompañamiento fiscal, contable y
           administrativo de acuerdo con las características de cada actividad.
         </p>
 
@@ -166,11 +166,11 @@ onBeforeUnmount(() => {
             <span class="nucleo-etiqueta">MI CONTA</span>
 
             <div class="nucleo-emblema">
-                 <img
-                  :src="logoSitio"
-                  alt=""
-                  class="grafico-logo"
-                />
+              <img
+                :src="logoSitio"
+                alt=""
+                class="grafico-logo"
+              />
               <span class="emblema-punto"></span>
             </div>
 
@@ -297,6 +297,7 @@ onBeforeUnmount(() => {
 
 /* ========================================
    ENCABEZADO
+   TIPOGRAFÍA UNIFICADA CON ESTADÍSTICAS
 ======================================== */
 
 .encabezado-sectores {
@@ -318,34 +319,39 @@ onBeforeUnmount(() => {
 
 .sobretitulo {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   color: var(--color-principal);
   font-family: var(--fuente-principal);
-  font-size: .75rem;
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: .19em;
 }
 
-/* Hereda el tamaño global de h2 */
+/* MISMA ESCALA QUE ENCABEZADO-ESTADISTICAS */
+
 .encabezado-sectores h2 {
   margin: 0;
   color: var(--color-texto);
-  font-family: var(--fuente-principal);
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.035em;
 }
 
 .encabezado-sectores h2 span {
   display: inline;
   color: var(--color-principal);
+  font-style: italic;
 }
 
 .encabezado-sectores p {
-  max-width: 650px;
-  margin: 18px auto 0;
+  max-width: 470px;
+  margin: 23px auto 0;
   color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
-  font-size: .94rem;
+  font-size: .88rem;
+  font-weight: 400;
   line-height: 1.75;
 }
 
@@ -471,31 +477,32 @@ onBeforeUnmount(() => {
   letter-spacing: 2px;
 }
 
+.nucleo-emblema {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 8px 0;
+}
+
 .grafico-logo {
   display: block;
+  position: relative;
+  z-index: 1;
   width: 48px;
   height: 48px;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  position: relative;
-  z-index: 1;
 }
 
 .emblema-punto {
   position: absolute;
   right: 5px;
   bottom: 8px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-principal);
   z-index: 2;
-}
-.emblema-punto {
-  position: absolute;
-  right: 5px;
-  bottom: 8px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -877,11 +884,7 @@ onBeforeUnmount(() => {
     letter-spacing: 1px;
   }
 
-  /* Las conexiones se dibujan individualmente */
-  .rayos-sectores {
-    display: none;
-  }
-
+  .rayos-sectores,
   .centro-conexiones {
     display: none;
   }
@@ -974,24 +977,8 @@ onBeforeUnmount(() => {
     padding: 0;
   }
 
-  .sobretitulo {
-    margin-bottom: 12px;
-    font-size: .68rem;
-    letter-spacing: 1.5px;
-  }
-
-  .encabezado-sectores h2 {
-    line-height: 1.2;
-  }
-
   .encabezado-sectores h2 span {
     display: block;
-  }
-
-  .encabezado-sectores p {
-    margin-top: 14px;
-    font-size: .88rem;
-    line-height: 1.7;
   }
 
   .composicion-sectores {
@@ -1069,7 +1056,6 @@ onBeforeUnmount(() => {
   .numero-sector {
     top: 4px;
     left: 6px;
-    font-size: .53rem;
   }
 
   .informacion-sector {
@@ -1080,24 +1066,20 @@ onBeforeUnmount(() => {
 
   .numero-etiqueta {
     margin-bottom: 5px;
-    font-size: .60rem;
     letter-spacing: .8px;
   }
 
   .informacion-sector h3 {
     margin-bottom: 5px;
-    font-size: 1rem;
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
 
   .informacion-sector p {
-    font-size: .82rem;
     line-height: 1.65;
     overflow-wrap: anywhere;
   }
 
-  /* Conexiones independientes para móvil */
   .rayos-sectores,
   .centro-conexiones {
     display: none;
@@ -1135,11 +1117,6 @@ onBeforeUnmount(() => {
     margin-top: 24px;
     padding: 18px 0 0;
   }
-
-  .cierre-sectores p {
-    font-size: .82rem;
-    line-height: 1.65;
-  }
 }
 
 /* ========================================
@@ -1175,18 +1152,6 @@ onBeforeUnmount(() => {
   .sector-radial::before {
     left: -52px;
     width: 42px;
-  }
-
-  .informacion-sector h3 {
-    font-size: .94rem;
-  }
-
-  .informacion-sector p {
-    font-size: .77rem;
-  }
-
-  .numero-etiqueta {
-    font-size: .55rem;
   }
 }
 
@@ -1276,6 +1241,55 @@ onBeforeUnmount(() => {
     opacity: 1;
     visibility: visible;
     transform: none;
+  }
+}
+
+/* ========================================
+   UNIFICACIÓN TIPOGRÁFICA RESPONSIVE
+======================================== */
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .encabezado-sectores h2 {
+    font-size: clamp(2.5rem, 4.5vw, 3.2rem);
+  }
+
+  .encabezado-sectores p {
+    font-size: .88rem;
+    line-height: 1.75;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .sobretitulo {
+    margin-bottom: 18px;
+    font-size: .76rem;
+    letter-spacing: .19em;
+  }
+
+  .encabezado-sectores h2 {
+    font-size: 2.5rem;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+  }
+
+  .encabezado-sectores p {
+    margin-top: 23px;
+    font-size: .88rem;
+    line-height: 1.75;
+  }
+
+  .informacion-sector h3 {
+    font-size: 1rem;
+  }
+
+  .informacion-sector p {
+    font-size: .82rem;
+  }
+
+  .cierre-sectores p {
+    font-size: .82rem;
   }
 }
 </style>
