@@ -1,10 +1,11 @@
 ﻿
+
 <script setup>
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import logo from '../assets/images/logo-sitio.jpg'
 
 const secciones = [
-  { id: 'presentacion', nombre: 'Presentación' },
+  { id: 'presentacion', nombre: 'Inicio' },
   { id: 'perfil', nombre: 'Perfil profesional' },
   { id: 'valores', nombre: 'Valores' },
   { id: 'servicios', nombre: 'Servicios' },
@@ -19,7 +20,7 @@ const secciones = [
 const seccionActiva = ref('presentacion')
 const progreso = ref(0)
 
-let observer = null
+let framePendiente = null
 
 function irASeccion(id) {
   const elemento = document.getElementById(id)
@@ -55,55 +56,116 @@ function mostrarOpcionActiva() {
   })
 }
 
-function actualizarProgreso() {
+// ALTURA DE REFERENCIA SEGÚN EL DISPOSITIVO
+function obtenerLineaReferencia() {
+  if (window.innerWidth <= 599) return 155
+  if (window.innerWidth <= 1100) return 190
+
+  return Math.min(
+    Math.max(window.innerHeight * 0.28, 180),
+    260
+  )
+}
+
+// DETECTAR LA SECCIÓN QUE SE ENCUENTRA EN LA ZONA ACTIVA
+function actualizarNavegacion() {
   const documento = document.documentElement
   const maximo = documento.scrollHeight - window.innerHeight
+  const posicionScroll = window.scrollY
 
+  // ACTUALIZAR PROGRESO
   progreso.value = maximo > 0
-    ? Math.min(100, (window.scrollY / maximo) * 100)
+    ? Math.min(100, (posicionScroll / maximo) * 100)
     : 0
+
+  const seccionesDisponibles = secciones
+    .map(seccion => ({
+      ...seccion,
+      elemento: document.getElementById(seccion.id)
+    }))
+    .filter(seccion => seccion.elemento)
+
+  if (!seccionesDisponibles.length) return
+
+  let nuevaSeccion
+
+  // AL INICIO DE LA PÁGINA
+  if (posicionScroll <= 5) {
+    nuevaSeccion = seccionesDisponibles[0].id
+  }
+
+  // AL FINAL DE LA PÁGINA
+  else if (posicionScroll >= maximo - 5) {
+    nuevaSeccion = seccionesDisponibles[
+      seccionesDisponibles.length - 1
+    ].id
+  }
+
+  // DETECCIÓN NORMAL: FUNCIONA AL SUBIR Y AL BAJAR
+  else {
+    const lineaReferencia = obtenerLineaReferencia()
+
+    nuevaSeccion = seccionesDisponibles[0].id
+
+    for (const seccion of seccionesDisponibles) {
+      const posicion = seccion.elemento.getBoundingClientRect().top
+
+      if (posicion <= lineaReferencia) {
+        nuevaSeccion = seccion.id
+      }
+    }
+  }
+
+  if (seccionActiva.value !== nuevaSeccion) {
+    seccionActiva.value = nuevaSeccion
+    mostrarOpcionActiva()
+  }
+}
+
+// EVITAR CÁLCULOS REPETIDOS DURANTE EL SCROLL
+function programarActualizacion() {
+  if (framePendiente !== null) return
+
+  framePendiente = requestAnimationFrame(() => {
+    actualizarNavegacion()
+    framePendiente = null
+  })
 }
 
 onMounted(() => {
-  observer = new IntersectionObserver((entradas) => {
-    const visibles = entradas
-      .filter(entrada => entrada.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+  window.addEventListener(
+    'scroll',
+    programarActualizacion,
+    { passive: true }
+  )
 
-    if (visibles.length) {
-      const nuevaSeccion = visibles[0].target.id
+  window.addEventListener(
+    'resize',
+    programarActualizacion
+  )
 
-      if (seccionActiva.value !== nuevaSeccion) {
-        seccionActiva.value = nuevaSeccion
-        mostrarOpcionActiva()
-      }
-    }
-  }, {
-    rootMargin: '-15% 0px -60% 0px',
-    threshold: 0
+  nextTick(() => {
+    actualizarNavegacion()
   })
-
-  secciones.forEach(seccion => {
-    const elemento = document.getElementById(seccion.id)
-
-    if (elemento) observer.observe(elemento)
-  })
-
-  window.addEventListener('scroll', actualizarProgreso, {
-    passive: true
-  })
-
-  window.addEventListener('resize', actualizarProgreso)
-
-  actualizarProgreso()
 })
 
 onUnmounted(() => {
-  observer?.disconnect()
-  window.removeEventListener('scroll', actualizarProgreso)
-  window.removeEventListener('resize', actualizarProgreso)
+  window.removeEventListener(
+    'scroll',
+    programarActualizacion
+  )
+
+  window.removeEventListener(
+    'resize',
+    programarActualizacion
+  )
+
+  if (framePendiente !== null) {
+    cancelAnimationFrame(framePendiente)
+  }
 })
 </script>
+
 
 <template>
   <header class="encabezado">
