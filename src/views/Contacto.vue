@@ -4,7 +4,7 @@
     <div class="contacto-contenido">
 
       <header class="contacto-encabezado">
-        <span class="contacto-etiqueta">ESTAMOS PARA AYUDARTE</span>
+        <span class="contacto-etiqueta">ESTAMOS PARA ACOMPAÑARTE</span>
 
         <h2>
           Dar el primer paso
@@ -12,32 +12,55 @@
         </h2>
 
         <p>
-          Conoce mis servicios, revisa la disponibilidad
-          y pongámonos en contacto.
+          Conoce nuestros servicios, identifica lo que necesitas
+          y demos el siguiente paso.
         </p>
       </header>
 
       <div class="recorrido">
 
-        <!-- Trayectoria horizontal: escritorio -->
+        <!-- FLECHA ONDULADA: PC -->
         <svg
           class="recorrido-linea linea-horizontal"
-          viewBox="0 0 1000 220"
+          viewBox="0 0 1000 150"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <defs>
+            <marker
+              id="flecha-recorrido"
+              markerWidth="9"
+              markerHeight="9"
+              refX="7"
+              refY="4"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path
+                d="M1 1 L7 4 L1 7"
+                fill="none"
+                stroke="#BF0000"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </marker>
+          </defs>
+
           <path
             class="linea-base"
-           d="M 80 110 C 180 20, 280 20, 442 110 S 620 180, 760 110 S 880 20, 950 110"
+            d="M 50 71 C 115 5, 225 5, 300 71 S 475 137, 550 71 S 710 5, 775 71"
           />
+
           <path
             ref="lineaHorizontal"
             class="linea-animada"
-            d="M 80 110 C 180 20, 280 20, 442 110 S 620 180, 760 110 S 880 20, 950 110"
+            d="M 50 71 C 115 5, 225 5, 300 71 S 475 137, 550 71 S 710 5, 775 71"
+            marker-end="url(#flecha-recorrido)"
           />
         </svg>
 
-        <!-- Trayectoria vertical: móviles -->
+        <!-- LÍNEA VERTICAL: TABLET Y MÓVIL -->
         <svg
           class="recorrido-linea linea-vertical"
           viewBox="0 0 100 1000"
@@ -48,6 +71,7 @@
             class="linea-base"
             d="M 50 0 C 50 80, 50 120, 50 250 S 50 400, 50 500 S 50 650, 50 750 S 50 900, 50 1000"
           />
+
           <path
             ref="lineaVertical"
             class="linea-animada"
@@ -68,10 +92,10 @@
               </svg>
             </div>
 
-            <h3>Conoce mis servicios</h3>
+            <h3>Conoce nuestros servicios</h3>
 
             <p>
-              Descubre cómo puedo ayudarte con tus necesidades contables.
+              Explora las distintas áreas de atención y descubre cómo podemos ayudarte.
             </p>
 
             <a href="#servicios" class="paso-enlace">
@@ -90,14 +114,14 @@
               </svg>
             </div>
 
-            <h3>Consulta la disponibilidad</h3>
+            <h3>Consulta nuestra agenda</h3>
 
             <p>
-              Revisa los periodos en los que puedo brindarte atención.
+              Consulta la disponibilidad y conoce las opciones para programar tu atención.
             </p>
 
             <a href="#disponibilidad" class="paso-enlace">
-              Ver disponibilidad <span>↗</span>
+              Consultar disponibilidad <span>↗</span>
             </a>
           </article>
 
@@ -112,32 +136,34 @@
               </svg>
             </div>
 
-            <h3>¿Tienes alguna duda?</h3>
+            <h3>Cuéntanos qué necesitas</h3>
 
             <p>
-              Estoy aquí para orientarte. Escríbeme y platicamos.
+              Compártenos tus dudas o el servicio que estás buscando. Con gusto te orientaremos.
             </p>
-
-            <a href="#contacto-whatsapp" class="paso-enlace">
-              Sigamos adelante <span>↓</span>
-            </a>
           </article>
 
           <!-- PASO 4 -->
           <article class="paso paso-final">
             <span class="paso-numero">04</span>
 
-            <div class="paso-icono icono-final">
+            <a
+              :href="enlaceWhatsApp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="paso-icono icono-final enlace-icono-whatsapp"
+              aria-label="Contactar por WhatsApp"
+            >
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5Z" />
                 <path d="M9 9c.5 2 2 3.5 4 4l1-1 2 1-1 2c-4 0-7-3-7-7l2-1 1 2-1 1Z" />
               </svg>
-            </div>
+            </a>
 
-            <h3>¡Hablemos!</h3>
+            <h3>Comencemos</h3>
 
             <p>
-              Comunícate directamente conmigo por WhatsApp.
+              Será un gusto acompañarte y formar parte de tus proyectos.
             </p>
 
             <a
@@ -188,39 +214,24 @@ const lineaHorizontal = ref(null)
 const lineaVertical = ref(null)
 
 const enlaceWhatsApp = computed(() => {
-  const numero = contacto.whatsapp.replace(/\D/g, '')
+  const numero = '524941062512'
 
   return `https://wa.me/${numero}?text=${encodeURIComponent(
     'Hola Brenda, me gustaría recibir información sobre tus servicios.'
   )}`
 })
 
-let contextoAnimacion
-let observador
+let contextoAnimacion = null
+let observador = null
 
 onMounted(() => {
   const movimientoReducido = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches
 
-  if (movimientoReducido) return
-
   contextoAnimacion = gsap.context(() => {
 
-    const prepararLinea = (linea) => {
-      if (!linea) return
-
-      const longitud = linea.getTotalLength()
-
-      gsap.set(linea, {
-        strokeDasharray: longitud,
-        strokeDashoffset: longitud
-      })
-    }
-
-    prepararLinea(lineaHorizontal.value)
-    prepararLinea(lineaVertical.value)
-
+    // ESTADO INICIAL DE LOS ELEMENTOS
     gsap.set('.contacto-encabezado > *', {
       opacity: 0,
       y: 25
@@ -236,36 +247,71 @@ onMounted(() => {
       y: 20
     })
 
-    const iniciarAnimacion = () => {
-      const esMovil = window.matchMedia(
-        '(max-width: 850px)'
-      ).matches
+    // MOSTRAR CONTENIDO SI EL DISPOSITIVO
+    // TIENE ACTIVADO EL MOVIMIENTO REDUCIDO
+    if (movimientoReducido) {
+      gsap.set(
+        '.contacto-encabezado > *, .paso, .contacto-footer',
+        {
+          opacity: 1,
+          y: 0
+        }
+      )
+    }
 
-      const linea = esMovil
-        ? lineaVertical.value
-        : lineaHorizontal.value
+    // DETECTAR TAMAÑO DE PANTALLA
+    const esPC = window.matchMedia(
+      '(min-width: 851px)'
+    ).matches
 
-      // Línea que se dibuja y retrae continuamente
-      if (linea) {
-        const longitud = linea.getTotalLength()
+    const esTabletOMovil = window.matchMedia(
+      '(max-width: 850px)'
+    ).matches
 
-        gsap.fromTo(
-          linea,
-          {
-            strokeDashoffset: longitud
-          },
-          {
-            strokeDashoffset: 0,
-            duration: 2.2,
-            ease: 'power2.inOut',
-            repeat: -1,
-            repeatDelay: 0.6,
-            yoyo: true
-          }
-        )
-      }
+    /*
+      PC: LÍNEA HORIZONTAL
+    */
+    if (esPC && lineaHorizontal.value) {
+      gsap.set(lineaHorizontal.value, {
+        strokeDasharray: '12 13',
+        strokeDashoffset: 0
+      })
 
-      // Aparición del encabezado
+      gsap.to(lineaHorizontal.value, {
+        strokeDashoffset: -50,
+        duration: 1.8,
+        ease: 'none',
+        repeat: -1
+      })
+    }
+
+    /*
+      TABLET Y MÓVIL: LÍNEA VERTICAL
+      Una sola animación para ambos tamaños.
+    */
+    if (esTabletOMovil && lineaVertical.value) {
+      const linea = lineaVertical.value
+      const longitud = linea.getTotalLength()
+
+      gsap.set(linea, {
+        strokeDasharray: `${longitud} ${longitud}`,
+        strokeDashoffset: longitud
+      })
+
+      gsap.to(linea, {
+        strokeDashoffset: 0,
+        duration: 2.2,
+        ease: 'power2.inOut',
+        repeat: -1,
+        repeatDelay: 0.6,
+        yoyo: true
+      })
+    }
+
+    /*
+      APARICIÓN DE LOS ELEMENTOS
+    */
+    const iniciarAparicion = () => {
       gsap.to('.contacto-encabezado > *', {
         opacity: 1,
         y: 0,
@@ -274,7 +320,6 @@ onMounted(() => {
         ease: 'power3.out'
       })
 
-      // Aparición de los pasos
       gsap.to('.paso', {
         opacity: 1,
         y: 0,
@@ -284,7 +329,6 @@ onMounted(() => {
         delay: 0.25
       })
 
-      // Aparición del pie de sección
       gsap.to('.contacto-footer', {
         opacity: 1,
         y: 0,
@@ -296,12 +340,12 @@ onMounted(() => {
     observador = new IntersectionObserver(
       (entradas) => {
         if (entradas[0].isIntersecting) {
-          iniciarAnimacion()
+          iniciarAparicion()
           observador.disconnect()
         }
       },
       {
-        threshold: 0.15
+        threshold: 0.05
       }
     )
 
@@ -319,6 +363,10 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* ========================================
+   SECCIÓN GENERAL
+======================================== */
+
 .proceso-contacto {
   position: relative;
   overflow: hidden;
@@ -332,7 +380,9 @@ onUnmounted(() => {
   margin: 0 auto;
 }
 
-/* ENCABEZADO */
+/* ========================================
+   ENCABEZADO
+======================================== */
 
 .contacto-encabezado {
   max-width: 680px;
@@ -343,34 +393,41 @@ onUnmounted(() => {
 .contacto-etiqueta {
   display: inline-block;
   margin-bottom: 20px;
-  color: #BF0000;
-  font-size: 0.76rem;
+  color: var(--color-principal, #BF0000);
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: .19em;
 }
 
 .contacto-encabezado h2 {
   margin: 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  color: #211719;
+  font-family: var(--fuente-marca, 'Cormorant Garamond', serif);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.05;
+  letter-spacing: -.035em;
 }
 
 .contacto-encabezado h2 span {
   display: block;
-  color: #BF0000;
+  color: var(--color-principal, #BF0000);
 }
 
 .contacto-encabezado p {
   max-width: 510px;
-  margin: 25px auto 0;
-  color: #666666;
-  font-size: 1rem;
-  line-height: 1.8;
+  margin: 20px auto 0;
+  color: #382b2b;
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.75;
 }
 
-/* RECORRIDO */
+/* ========================================
+   RECORRIDO
+======================================== */
 
 .recorrido {
   position: relative;
@@ -378,15 +435,17 @@ onUnmounted(() => {
 
 .recorrido-linea {
   position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
   overflow: visible;
   pointer-events: none;
 }
 
 .linea-horizontal {
-  top: 25px;
-  left: 0;
-  width: 100%;
-  height: 220px;
+  display: block;
 }
 
 .linea-vertical {
@@ -396,21 +455,24 @@ onUnmounted(() => {
 .linea-base,
 .linea-animada {
   fill: none;
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .linea-base {
   stroke: #E8DADA;
-  stroke-dasharray: 5 9;
+  stroke-dasharray: 3 8;
 }
 
 .linea-animada {
   stroke: #BF0000;
+  stroke-dasharray: 3 8;
 }
 
-/* PASOS */
+/* ========================================
+   PASOS
+======================================== */
 
 .pasos {
   position: relative;
@@ -431,11 +493,16 @@ onUnmounted(() => {
 
 .paso-numero {
   margin-bottom: 22px;
-  color: #BF0000;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 2px;
+  color: var(--color-principal, #BF0000);
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .15em;
 }
+
+/* ========================================
+   ICONOS
+======================================== */
 
 .paso-icono {
   display: grid;
@@ -446,13 +513,13 @@ onUnmounted(() => {
   border: 1px solid #E8DADA;
   border-radius: 24px;
   background: #FFFFFF;
-  box-shadow: 0 8px 25px rgba(90, 0, 0, 0.06);
+  box-shadow: 0 8px 25px rgba(90, 0, 0, .06);
   transition:
-    transform 0.35s ease,
-    background 0.35s ease;
+    transform .35s ease,
+    background .35s ease;
 }
 
-.paso:hover .paso-icono {
+.paso:not(.paso-final):hover .paso-icono {
   transform: translateY(-8px) rotate(-5deg);
   background: #FFF1F1;
 }
@@ -460,41 +527,72 @@ onUnmounted(() => {
 .paso-icono svg {
   width: 31px;
   height: 31px;
-  stroke: #BF0000;
+  stroke: var(--color-principal, #BF0000);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.enlace-icono-whatsapp {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.paso-final .paso-icono {
+  border-color: var(--color-principal, #BF0000);
+  background: var(--color-principal, #BF0000);
+}
+
+.paso-final .paso-icono svg {
+  stroke: #FFFFFF;
+}
+
+.enlace-icono-whatsapp:hover {
+  background: #990000 !important;
+  transform: translateY(-5px);
+}
+
+/* ========================================
+   TÍTULOS Y DESCRIPCIONES
+======================================== */
+
 .paso h3 {
   min-height: 52px;
   margin: 0 0 12px;
-  font-family: 'Montserrat', sans-serif;
+  color: #211719;
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
   font-size: 1rem;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .paso p {
   min-height: 76px;
   margin: 0 0 18px;
-  color: #666666;
-  font-size: 0.88rem;
-  line-height: 1.7;
+  color: #382b2b;
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .82rem;
+  font-weight: 400;
+  line-height: 1.75;
 }
 
+/* ========================================
+   ENLACES
+======================================== */
+
 .paso-enlace {
-  color: #BF0000;
-  font-size: 0.83rem;
+  color: var(--color-principal, #BF0000);
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .78rem;
   font-weight: 700;
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color .25s ease;
 }
 
 .paso-enlace span {
   display: inline-block;
   margin-left: 5px;
-  transition: transform 0.25s ease;
+  transition: transform .25s ease;
 }
 
 .paso-enlace:hover {
@@ -505,16 +603,9 @@ onUnmounted(() => {
   transform: translate(4px, -2px);
 }
 
-/* WHATSAPP */
-
-.paso-final .paso-icono {
-  border-color: #BF0000;
-  background: #BF0000;
-}
-
-.paso-final .paso-icono svg {
-  stroke: #FFFFFF;
-}
+/* ========================================
+   WHATSAPP
+======================================== */
 
 .boton-whatsapp {
   display: inline-flex;
@@ -524,23 +615,37 @@ onUnmounted(() => {
   width: 100%;
   max-width: 235px;
   padding: 14px 17px;
+  border: 1px solid var(--color-principal, #BF0000);
   border-radius: 10px;
-  background: #BF0000;
+  background: var(--color-principal, #BF0000);
   color: #FFFFFF;
-  font-size: 0.8rem;
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .78rem;
   font-weight: 700;
   text-decoration: none;
   transition:
-    background 0.3s ease,
-    transform 0.3s ease;
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease;
+}
+
+.boton-whatsapp span {
+  color: #FFFFFF;
 }
 
 .boton-whatsapp:hover {
   transform: translateY(-3px);
   background: #990000;
+  color: #FFFFFF;
 }
 
-/* INSTAGRAM */
+.boton-whatsapp:hover span {
+  color: #FFFFFF;
+}
+
+/* ========================================
+   PIE DE CONTACTO
+======================================== */
 
 .contacto-footer {
   display: flex;
@@ -552,11 +657,15 @@ onUnmounted(() => {
   padding-top: 28px;
   border-top: 1px solid #E8DADA;
   color: #666666;
-  font-size: 0.9rem;
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .82rem;
+  font-weight: 400;
 }
 
 .enlace-instagram {
-  color: #BF0000;
+  color: var(--color-principal, #BF0000);
+  font-family: var(--fuente-principal, 'Montserrat', sans-serif);
+  font-size: .82rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -565,24 +674,36 @@ onUnmounted(() => {
   text-decoration: underline;
 }
 
-/* TABLET */
+/* ========================================
+   TABLET
+   521px - 850px
+======================================== */
 
-@media (max-width: 850px) {
-  .pasos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 55px 30px;
-  }
-
+@media (min-width: 521px) and (max-width: 850px) {
   .linea-horizontal {
     display: none;
   }
 
   .linea-vertical {
     display: block;
+    position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: calc(100% - 20px);
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .linea-vertical path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pasos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px 30px;
   }
 
   .paso {
@@ -590,7 +711,10 @@ onUnmounted(() => {
   }
 }
 
-/* MÓVIL */
+/* ========================================
+   MÓVIL
+   HASTA 520px
+======================================== */
 
 @media (max-width: 520px) {
   .proceso-contacto {
@@ -599,6 +723,19 @@ onUnmounted(() => {
 
   .contacto-encabezado {
     margin-bottom: 55px;
+  }
+
+  .contacto-etiqueta {
+    font-size: .68rem;
+    letter-spacing: .15em;
+  }
+
+  .contacto-encabezado h2 {
+    font-size: 2.5rem;
+  }
+
+  .contacto-encabezado p {
+    font-size: .82rem;
   }
 
   .pasos {
@@ -639,11 +776,26 @@ onUnmounted(() => {
     margin-bottom: 15px;
   }
 
+  .paso-enlace {
+    font-size: .76rem;
+  }
+
+  /* LÍNEA VERTICAL A LA IZQUIERDA */
+
+  .linea-horizontal {
+    display: none;
+  }
+
   .linea-vertical {
+    display: block;
+    position: absolute;
     top: 0;
     left: 0;
     width: 65px;
     height: calc(100% - 20px);
+    z-index: 0;
+    overflow: visible;
+    pointer-events: none;
   }
 
   .linea-vertical path {
@@ -654,10 +806,17 @@ onUnmounted(() => {
     flex-direction: column;
     text-align: center;
     margin-top: 55px;
+    font-size: .78rem;
+  }
+
+  .enlace-instagram {
+    font-size: .78rem;
   }
 }
 
-/* ACCESIBILIDAD */
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .paso-icono,
