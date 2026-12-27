@@ -367,9 +367,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 35px 5% 75px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 55%, #FCEEEE 0%, transparent 43%),
-    #FAF7F7;
+  background: #FAF7F7;
   box-sizing: border-box;
 }
 
@@ -391,11 +389,11 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 0.19em;
 }
 
 .sobrelinea i {
@@ -403,28 +401,29 @@ onBeforeUnmount(() => {
   height: 1px;
   background: #CC3535;
 }
-
 .intro-asesorias h2 {
   margin: 0;
-  color: #252525;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 4vw, 46px);
-  font-weight: 700;
-  line-height: 1.25;
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .intro-asesorias h2 span {
   display: block;
-  color: #BF0000;
+  color: var(--color-principal);
+  font-style: italic;
 }
 
 .intro-asesorias p {
-  max-width: 570px;
-  margin: 17px auto 0;
-  color: #777777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
+  max-width: 470px;
+  margin: 23px auto 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 
 /* UNIVERSO */
@@ -845,12 +844,13 @@ onBeforeUnmount(() => {
   }
 
   .intro-asesorias h2 {
-    font-size: 28px;
-  }
+  font-size: 2.5rem;
+}
 
-  .intro-asesorias p {
-    font-size: 12px;
-  }
+.intro-asesorias p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
 
   .universo-asesorias {
     display: flex;

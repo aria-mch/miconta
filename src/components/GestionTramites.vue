@@ -371,13 +371,7 @@ onBeforeUnmount(() => {
   width: 100%;
   padding: 95px 6% 100px;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 50% 42%,
-      rgba(252, 238, 238, .85) 0%,
-      transparent 58%
-    ),
-    #FFFFFF;
+  background: #FAF7F7;
   box-sizing: border-box;
 }
 
@@ -403,45 +397,43 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 19px;
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
+  margin-bottom: 18px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 0.19em;
 }
-
 .tramites-etiqueta i {
   width: 28px;
   height: 1px;
   background: #CC3535;
 }
-
 .tramites-encabezado h2 {
   margin: 0;
-  color: #252525;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 4vw, 46px);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -.8px;
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
-
 .tramites-encabezado h2 span {
   display: block;
   margin-top: 5px;
-  color: #BF0000;
+  color: var(--color-principal);
+  font-size: 0.78em;
+  font-style: italic;
 }
 
 .tramites-encabezado p {
-  max-width: 600px;
-  margin: 19px auto 0;
-  color: #777777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  line-height: 1.9;
+  max-width: 470px;
+  margin: 23px auto 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
-
 /* =========================================
    CUADRÍCULA
 ========================================= */
@@ -655,7 +647,7 @@ onBeforeUnmount(() => {
   display: block;
   margin-bottom: 9px;
   color: #999999;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--fuente-principal);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.25px;
@@ -665,7 +657,7 @@ onBeforeUnmount(() => {
 .tramite-card h3 {
   margin: 0 0 13px;
   color: #A90000;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--fuente-principal);
   font-size: 19px;
   font-weight: 800;
   line-height: 1.4;
@@ -680,9 +672,9 @@ onBeforeUnmount(() => {
   max-width: 100%;
   margin: 0;
   color: #686868;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12.5px;
-  line-height: 1.85;
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
   text-align: justify;
   text-justify: inter-word;
 }
@@ -752,9 +744,9 @@ onBeforeUnmount(() => {
   max-width: 750px;
   margin: 0;
   color: #777777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  line-height: 1.8;
+  font-family: var(--fuente-principal);
+  font-size: 0.88rem;
+  line-height: 1.75;
   text-align: center;
 }
 
@@ -796,8 +788,10 @@ onBeforeUnmount(() => {
 ========================================= */
 
 @media (max-width: 600px) {
-  .seccion-tramites {
-    padding: 65px 20px 65px;
+  .tramites-etiqueta {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    gap: 8px;
   }
 
   .tramites-encabezado {
@@ -815,14 +809,14 @@ onBeforeUnmount(() => {
   }
 
   .tramites-encabezado h2 {
-    font-size: 28px;
-    line-height: 1.35;
+    font-size: 2.5rem;
+    line-height: 1.05;
   }
 
-  .tramites-encabezado p {
+ .tramites-encabezado p {
     margin-top: 14px;
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
 
   .tramites-grid {
