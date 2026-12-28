@@ -173,7 +173,9 @@
               rel="noopener noreferrer"
               class="boton-whatsapp"
             >
-              <span>Escríbeme por WhatsApp</span>
+              <span class="whatsapp-texto">
+  (+52) 494 106 2512 · Escríbeme por WhatsApp
+</span>
               <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -824,5 +826,17 @@ onUnmounted(() => {
   .boton-whatsapp {
     transition: none;
   }
+}
+.boton-whatsapp .whatsapp-texto {
+  color: #FFFFFF;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .015em;
+  text-align: center;
+}
+
+.boton-whatsapp:hover .whatsapp-texto {
+  color: #FFFFFF;
 }
 </style>
