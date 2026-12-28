@@ -159,9 +159,16 @@ const etapas = [
           <!-- FINAL DE LA LÍNEA DEL TIEMPO -->
           <div class="linea-continuacion">
             <span class="continuacion-punto"></span>
+
             <span class="continuacion-flecha">↓</span>
+
             <span class="continuacion-texto">CONTINUAMOS</span>
-            <span class="continuacion-texto">2027</span>
+
+            <span class="continuacion-anio">2027</span>
+
+            <span class="continuacion-detalle">
+              UNA HISTORIA QUE SIGUE CRECIENDO
+            </span>
           </div>
 
         </div>
@@ -1009,6 +1016,81 @@ const etapas = [
 
   .cierre-linea {
     width: 25px;
+  }
+}
+/* ========================================
+   CONTINUACIÓN
+======================================== */
+
+.linea-continuacion {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: -65px;
+  padding: 18px 0 10px;
+  background: #FFFFFF;
+}
+
+.continuacion-punto {
+  width: 13px;
+  height: 13px;
+  border: 3px solid #BF0000;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 6px rgba(191, 0, 0, 0.08);
+}
+
+.continuacion-flecha {
+  color: #BF0000;
+  font-family: var(--fuente-principal);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  animation: flecha-continuacion 1.5s ease-in-out infinite;
+}
+
+.continuacion-texto {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 1px solid #BF0000;
+  background: #BF0000;
+  color: #FFFFFF;
+  font-family: var(--fuente-principal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.continuacion-anio {
+  color: #BF0000;
+  font-family: var(--fuente-marca);
+  font-size: clamp(4rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.continuacion-detalle {
+  color: #666666;
+  font-family: var(--fuente-principal);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+@keyframes flecha-continuacion {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
   }
 }
 
