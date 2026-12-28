@@ -1,43 +1,48 @@
 ﻿
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-
+import galeria1 from '../assets/images/galeria1.jpeg'
+import galeria2 from '../assets/images/galeria2.jpeg'
+import galeria3 from '../assets/images/galeria3.jpeg'
+import galeria4 from '../assets/images/galeria4.jpeg'
+import galeria5 from '../assets/images/galeria5.jpeg'
+import galeria6 from '../assets/images/despacho2.png'
 const fotografias = [
   {
     id: 1,
     titulo: 'Conferencias profesionales',
     categoria: 'CONFERENCIAS',
-    imagen: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria1
   },
   {
     id: 2,
     titulo: 'Encuentros de trabajo',
     categoria: 'REUNIONES',
-    imagen: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria2
   },
   {
     id: 3,
     titulo: 'Intercambio de experiencias',
     categoria: 'NETWORKING',
-    imagen: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria3
   },
   {
     id: 4,
     titulo: 'Capacitación y aprendizaje',
     categoria: 'CAPACITACIÓN',
-    imagen: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria4
   },
   {
     id: 5,
     titulo: 'Colaboración profesional',
     categoria: 'COLABORACIÓN',
-    imagen: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria5
   },
   {
     id: 6,
     titulo: 'Participación en eventos',
     categoria: 'EVENTOS',
-    imagen: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1000&q=85'
+    imagen: galeria6
   }
 ]
 
