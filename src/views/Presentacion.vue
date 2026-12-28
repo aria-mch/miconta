@@ -53,7 +53,7 @@ onUnmounted(() => {
 
         <h1>
           Contabilidad y 
-          <span>asesoria fiscal</span>
+          <span>asesoría fiscal</span>
           con confianza
         </h1>
 
