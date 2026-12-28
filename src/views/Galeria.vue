@@ -7,6 +7,7 @@ import galeria3 from '../assets/images/galeria3.jpeg'
 import galeria4 from '../assets/images/galeria4.jpeg'
 import galeria5 from '../assets/images/galeria5.jpeg'
 import galeria6 from '../assets/images/despacho2.png'
+import Colaboracion from './Colaboraciones.vue'
 const fotografias = [
   {
     id: 1,
@@ -222,6 +223,7 @@ onUnmounted(() => {
       </p>
 
     </div>
+     <Colaboracion />
   </section>
 </template>
 
