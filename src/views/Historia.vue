@@ -57,23 +57,32 @@ const etapas = [
       <!-- ENCABEZADO -->
       <header class="historia-encabezado">
         <div class="encabezado-contenido">
-          <span class="historia-etiqueta">SOBRE NOSOTROS</span>
+          <span class="historia-etiqueta">SOBRE MI | MI CONTA BRENDA</span>
 
           <h2>Una historia construida con esfuerzo y dedicación.</h2>
 
           <p>
-            Cinco años de experiencias, aprendizajes y crecimiento.
-            Un recorrido que refleja el compromiso con nuestros clientes
-            y la evolución de nuestro despacho.
+            Cinco años de trabajo, aprendizaje y crecimiento. 
+            Una trayectoria que comenzó con un proyecto profesional 
+            y que, con el tiempo, se convirtió en un despacho
+             impulsado por la constancia, la confianza y el compromiso con cada cliente.
           </p>
         </div>
 
         <div class="encabezado-aniversario">
-          <span>2022</span>
-          <div class="aniversario-linea"></div>
-          <strong>2026</strong>
-          <small>5 AÑOS DE HISTORIA</small>
-        </div>
+  <span>2022</span>
+
+  <div class="aniversario-trazos">
+    <span class="trazo trazo-1"></span>
+    <span class="trazo trazo-2"></span>
+    <span class="trazo trazo-3"></span>
+    <span class="trazo trazo-4"></span>
+    <span class="trazo trazo-5"></span>
+  </div>
+
+  <strong>2026</strong>
+  <small>5 AÑOS DE HISTORIA</small>
+</div>
       </header>
 
       <!-- HISTORIA -->
@@ -82,7 +91,7 @@ const etapas = [
         <div class="galeria-encabezado">
           <div>
             <span class="galeria-etiqueta">NUESTRA TRAYECTORIA</span>
-            <h3>Un camino de crecimiento</h3>
+            <h3>Cinco años de evolución</h3>
           </div>
 
           <p>
@@ -231,6 +240,7 @@ const etapas = [
   display: inline-block;
   margin-bottom: 15px;
   color: rgba(255, 255, 255, 0.75);
+  font-family: var(--fuente-principal);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -239,7 +249,8 @@ const etapas = [
 .historia-encabezado h2 {
   max-width: 620px;
   margin: 0 0 17px;
-  font-family: 'Cormorant Garamond', serif;
+  color: #FFFFFF;
+  font-family: var(--fuente-marca);
   font-size: clamp(38px, 5vw, 58px);
   font-weight: 600;
   line-height: 1.05;
@@ -249,8 +260,10 @@ const etapas = [
   max-width: 540px;
   margin: 0;
   color: rgba(255, 255, 255, 0.82);
+  font-family: var(--fuente-principal);
   font-size: 14px;
   line-height: 1.8;
+  text-align: justify;
 }
 
 .encabezado-aniversario {
@@ -266,7 +279,7 @@ const etapas = [
 
 .encabezado-aniversario > span,
 .encabezado-aniversario strong {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 35px;
   font-weight: 600;
 }
@@ -275,14 +288,80 @@ const etapas = [
   font-size: 48px;
 }
 
-.aniversario-linea {
-  width: 55px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.6);
+/* ========================================
+   CINCO LÍNEAS DE CRECIMIENTO
+======================================== */
+
+.aniversario-trazos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100px;
+  margin: 2px 0;
+}
+
+.trazo {
+  display: block;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transform-origin: center;
+  animation: crecer-trazo 3s ease-in-out infinite alternate;
+}
+
+/* Cada línea representa un año */
+
+.trazo-1 {
+  width: 22px;
+  transform: rotate(-2deg);
+  animation-delay: 0s;
+}
+
+.trazo-2 {
+  width: 38px;
+  transform: rotate(2deg);
+  animation-delay: 0.15s;
+}
+
+.trazo-3 {
+  width: 54px;
+  transform: rotate(-2deg);
+  animation-delay: 0.3s;
+}
+
+.trazo-4 {
+  width: 70px;
+  transform: rotate(2deg);
+  animation-delay: 0.45s;
+}
+
+.trazo-5 {
+  width: 88px;
+  transform: rotate(-2deg);
+  animation-delay: 0.6s;
+}
+
+/* Movimiento ondulado */
+
+@keyframes crecer-trazo {
+  0% {
+    transform: translateX(-3px) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateX(3px) rotate(3deg);
+  }
+
+  100% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
 }
 
 .encabezado-aniversario small {
   color: rgba(255, 255, 255, 0.75);
+  font-family: var(--fuente-principal);
   font-size: 9px;
   letter-spacing: 1.5px;
 }
@@ -301,6 +380,7 @@ const etapas = [
 
 .galeria-etiqueta {
   color: #BF0000;
+  font-family: var(--fuente-principal);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -308,7 +388,7 @@ const etapas = [
 
 .galeria-encabezado h3 {
   margin: 9px 0 0;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 38px;
   font-weight: 600;
 }
@@ -317,6 +397,7 @@ const etapas = [
   max-width: 250px;
   margin: 0 0 5px;
   color: #666666;
+  font-family: var(--fuente-principal);
   font-size: 12px;
   line-height: 1.7;
   text-align: right;
@@ -363,8 +444,6 @@ const etapas = [
   isolation: isolate;
 }
 
-/* Contenedor de la fotografía */
-
 .etapa-fotografia {
   position: absolute;
   inset: 0 18% 18px 18%;
@@ -376,8 +455,6 @@ const etapas = [
   background: #FFFFFF;
 }
 
-/* Imagen completa con efecto de zoom */
-
 .fotografia-imagen {
   display: block;
   width: 100%;
@@ -387,13 +464,9 @@ const etapas = [
   transition: transform 0.5s ease;
 }
 
-/* Zoom al pasar el cursor */
-
 .etapa-visual:hover .fotografia-imagen {
   transform: scale(1.08);
 }
-
-/* Marco decorativo */
 
 .fotografia-marco {
   position: absolute;
@@ -403,15 +476,13 @@ const etapas = [
   pointer-events: none;
 }
 
-/* Número de fotografía */
-
 .fotografia-numero {
   position: absolute;
   z-index: 2;
   right: 18%;
   bottom: 0;
   color: #BF0000;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 25px;
   font-weight: 600;
 }
@@ -498,7 +569,7 @@ const etapas = [
   display: block;
   margin-bottom: 7px;
   color: #BF0000;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 48px;
   font-weight: 600;
   line-height: 1;
@@ -508,6 +579,7 @@ const etapas = [
   display: block;
   margin-bottom: 10px;
   color: #888888;
+  font-family: var(--fuente-principal);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.7px;
@@ -516,7 +588,7 @@ const etapas = [
 .etapa-texto h4 {
   margin: 0 0 12px;
   color: #252525;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 30px;
   font-weight: 600;
   line-height: 1.15;
@@ -526,6 +598,7 @@ const etapas = [
   max-width: 380px;
   margin: 0;
   color: #666666;
+  font-family: var(--fuente-principal);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -569,7 +642,7 @@ const etapas = [
 .historia-cierre p {
   margin: 0;
   color: #BF0000;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--fuente-marca);
   font-size: 25px;
   font-style: italic;
 }
@@ -715,8 +788,6 @@ const etapas = [
     height: 215px;
   }
 
-  /* Marco compacto para móvil */
-
   .etapa-fotografia {
     inset: 0 10% 18px 10%;
   }
@@ -781,6 +852,58 @@ const etapas = [
   .cierre-linea {
     width: 25px;
   }
+  /* ========================================
+   TRAZOS VERTICALES EN MÓVIL
+======================================== */
+
+.aniversario-trazos {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 55px;
+  gap: 4px;
+}
+
+.trazo {
+  width: 3px;
+  border-radius: 50%;
+  animation: crecer-trazo-vertical 3s ease-in-out infinite alternate;
+}
+
+.trazo-1 {
+  height: 12px;
+}
+
+.trazo-2 {
+  height: 20px;
+}
+
+.trazo-3 {
+  height: 29px;
+}
+
+.trazo-4 {
+  height: 38px;
+}
+
+.trazo-5 {
+  height: 48px;
+}
+
+@keyframes crecer-trazo-vertical {
+  0% {
+    transform: translateY(3px) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+
+  100% {
+    transform: translateY(2px) rotate(-2deg);
+  }
+}
 }
 
 /* ========================================
@@ -792,4 +915,5 @@ const etapas = [
     transition: none;
   }
 }
+
 </style>
