@@ -16,7 +16,7 @@
       <div class="pie-redes">
 
         <a
-          href="https://www.facebook.com/"
+          href="https://www.facebook.com/people/Mi-Conta-Brenda/61578254067614"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"
@@ -40,19 +40,6 @@
             <circle cx="17.5" cy="6.8" r="1"/>
           </svg>
         </a>
-
-        <a
-          href="https://www.linkedin.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="red-social"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.3 9h3.4v11H3.3Zm5.5 0h3.3v1.5h.1A3.6 3.6 0 0 1 15.5 8.7c3.5 0 4.2 2.2 4.2 5V20h-3.4v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H8.8Z"/>
-          </svg>
-        </a>
-
       </div>
 
       <!-- DERECHOS RESERVADOS -->
