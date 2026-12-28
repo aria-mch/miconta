@@ -3,8 +3,8 @@
 import despacho1 from '../assets/images/h1.jpeg'
 import despacho2 from '../assets/images/h2.jpeg'
 import despacho3 from '../assets/images/despacho3.png'
-import despacho4 from '../assets/images/despacho2.png'
-import despacho5 from '../assets/images/despacho4.png'
+import despacho4 from '../assets/images/despacho4.png'
+import despacho5 from '../assets/images/despacho2.png'
 
 const etapas = [
   {
@@ -40,7 +40,7 @@ const etapas = [
     imagen: despacho4
   },
   {
-    anio: '2026',
+    anio: '2027',
     etiqueta: 'CINCO AÑOS DE HISTORIA',
     titulo: 'Una historia que continúa',
     descripcion:
@@ -83,7 +83,7 @@ const etapas = [
             <span class="trazo trazo-5"></span>
           </div>
 
-          <strong>2026</strong>
+          <strong>2027</strong>
           <small>5 AÑOS DE HISTORIA</small>
         </div>
       </header>
