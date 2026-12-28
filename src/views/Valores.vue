@@ -1,4 +1,5 @@
-﻿```vue
+﻿
+```vue
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
@@ -338,8 +339,9 @@ onUnmounted(() => {
   padding: 42px 55px 22px;
   overflow: hidden;
   border-radius: 3px;
-  background: #CC3535;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
 }
 
 .decoracion-valores {
@@ -353,7 +355,7 @@ onUnmounted(() => {
 }
 
 .decoracion-valores > span {
-  color: rgba(255, 255, 255, 0.075);
+  color: rgba(191, 0, 0, 0.055);
   font-family: var(--fuente-marca);
   font-size: 230px;
   font-weight: 600;
@@ -373,7 +375,9 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-bottom: 30px;
+  margin: -42px -55px 30px;
+  padding: 20px 24px;
+  background: #CC3535;
 }
 
 .numero-seccion {
@@ -423,7 +427,7 @@ onUnmounted(() => {
   gap: 13px;
   min-width: 0;
   padding: 22px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-top: 1px solid var(--color-borde);
   transition: padding 0.3s ease;
 }
 
@@ -433,14 +437,14 @@ onUnmounted(() => {
 
 .numero-item {
   padding-top: 4px;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--color-principal);
   font-family: var(--fuente-marca);
   font-size: 16px;
 }
 
 .valor-item h4 {
   margin: 0 0 9px;
-  color: #FFFFFF;
+  color:  var(--color-principal);
   font-family: var(--fuente-principal);
   font-size: 1rem;
   font-weight: 700;
@@ -449,7 +453,7 @@ onUnmounted(() => {
 .valor-item p {
   max-width: 350px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
   font-size: 0.82rem;
   line-height: 1.75;
@@ -458,7 +462,7 @@ onUnmounted(() => {
 
 .simbolo-item {
   padding-top: 3px;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-principal);
   font-size: 17px;
   transition: transform 0.3s ease;
 }
@@ -475,8 +479,8 @@ onUnmounted(() => {
   gap: 15px;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
-  color: rgba(255, 255, 255, 0.65);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-principal);
   font-family: var(--fuente-principal);
   font-size: 0.65rem;
   font-weight: 600;
@@ -700,7 +704,8 @@ onUnmounted(() => {
 
   .encabezado-bloque {
     gap: 13px;
-    margin-bottom: 23px;
+    margin: -30px -22px 23px;
+    padding: 18px 22px;
   }
 
   .numero-seccion {
@@ -803,9 +808,9 @@ onUnmounted(() => {
   }
 }
 
-/* Valores: brillo blanco sobre fondo rojo */
+/* Valores: brillo suave al pasar el cursor */
 .valor-item:hover {
-  background-color: rgba(255, 255, 255, 0.13);
+  background-color: #FCEEEE;
 }
 
 /* Principios: fondo rosa suave */
