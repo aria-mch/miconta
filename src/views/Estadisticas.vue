@@ -436,7 +436,7 @@ const testimonios = [
     servicio: 'DEVOLUCIÓN DE ISR',
     nota: 'RESULTADO COMPARTIDO',
     monto: 47151,
-    opinion: 'Contadora, ya revisé y me realizarán el depósito. Muchas gracias por todo su apoyo.',
+    opinion: 'Contadora, ya cheque y me lo depositaron 😊. Muchas gracias por todo su apoyo.',
     nombre: 'Cliente',
     tipo: 'Devolución de ISR · Cliente remoto'
   },
@@ -445,30 +445,50 @@ const testimonios = [
     etiqueta: 'DESTACADOS 02',
     servicio: 'DEVOLUCIÓN DE ISR',
     nota: 'RESULTADO COMPARTIDO',
-    monto: 47151,
-    opinion: 'Contadora, me devolvieron el dinero, gracias',
+    monto: 32228,
+    opinion: 'Hola Bren, buen día. Solo quería avisarte que ya me depositaron lo del SAT. Muchas gracias por todo',
     nombre: 'Cliente',
     tipo: 'Devolución de ISR · Cliente remoto'
   },
   {
-    id: 3,
+    id:3,
     etiqueta: 'DESTACADOS 03',
-    servicio: 'REGULARIZACIÓN FISCAL',
+    servicio: 'TRÁMITES ANTE EL SAT',
     nota: 'RESULTADO COMPARTIDO',
-    monto: 18650,
-    opinion: 'Contadora, le agradezco su atención se realizo completo el cargo',
+    monto: 36829,
+    opinion: 'Hola Brenda!, Ooye para avisarte que ya me llego el pago del SAT 🙂 muchas graciaaas.',
     nombre: 'Cliente',
-    tipo: 'Gestión fiscal'
+    tipo: 'Acompañamiento contable'
   },
   {
     id: 4,
     etiqueta: 'DESTACADOS 04',
+    servicio: 'REGULARIZACIÓN FISCAL',
+    nota: 'RESULTADO COMPARTIDO',
+    monto: 18118,
+    opinion: 'Acabo de entrar y ya está el deposito 💸. Muchas gracias 😊 por tu apoyo, atención y seguimiento.',
+    nombre: 'Cliente',
+    tipo: 'Gestión fiscal · Cliente remoto'
+  },
+  {
+    id: 5,
+    etiqueta: 'DESTACADOS 05',
     servicio: 'TRÁMITES ANTE EL SAT',
     nota: 'RESULTADO COMPARTIDO',
-    monto: 52900,
-    opinion: 'Conta muchas gracias!! ya me hicieron la devolución.',
+    monto: 12431,
+    opinion: 'Conta buen día 🌞. Nos despertamos con la excelente noticia de la notificación del depósito por parte de hacienda 👏. Muchas gracias por su apoyo en este proceso. Saludos',
     nombre: 'Cliente',
-    tipo: 'Acompañamiento contable'
+    tipo: 'Devolución de ISR · Cliente presencial'
+  },
+  {
+    id: 6,
+    etiqueta: 'DESTACADOS 06',
+    servicio: 'TRÁMITES ANTE EL SAT',
+    nota: 'RESULTADO COMPARTIDO',
+    monto: 10827,
+    opinion: 'Hola Lic. Brenda. Buenas tardes contadora! Solo para agradecerle su excelente servicio, ya me deposito el SAT muy amable 🙂🙏',
+    nombre: 'Cliente',
+    tipo: 'Devolución de ISR · Cliente presencial'
   }
 ]
 
