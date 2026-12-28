@@ -599,9 +599,9 @@ onBeforeUnmount(() => {
 
 .centro-descripcion {
   margin-top: 7px;
-  color: #666666;
+  color: #000000;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .centro-punto {
