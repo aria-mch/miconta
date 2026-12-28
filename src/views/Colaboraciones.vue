@@ -1,6 +1,6 @@
 ```vue
 <script setup>
-const numeroWhatsApp = '524941062512'
+const numeroWhatsApp = '524941126177'
 
 const mensaje = encodeURIComponent(
   'Hola, Brenda. Me interesa proponerte una colaboración.'
@@ -42,10 +42,10 @@ const tiposColaboracion = [
           <span>en conjunto.</span>
         </h2>
 
-        <p>
+        <!-- <p>
           Estoy abierta a conocer nuevas propuestas, conectar con otros
           negocios y crear oportunidades de colaboración.
-        </p>
+        </p>-->
       </header>
 
       <!-- TIPOS DE COLABORACIÓN -->
