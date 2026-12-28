@@ -71,10 +71,15 @@ onUnmounted(() => {
         </p>
 
         <div class="presentacion-firma">
-          <span class="firma-linea"></span>
-          <span>C.P. BRENDA GARCÍA</span>
-          <span class="firma-linea"></span>
-        </div>
+  <span class="firma-linea"></span>
+
+  <div class="firma-datos">
+    <span>C.P. BRENDA GARCÍA</span>
+    <span class="firma-telefono">494 106 2512</span>
+  </div>
+
+  <span class="firma-linea"></span>
+</div>
 
       </div>
 
@@ -414,9 +419,40 @@ onUnmounted(() => {
   letter-spacing: 3px;
 }
 
+/* FIRMA */
+
+.presentacion-firma {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 38px;
+
+  color: var(--blanco);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.firma-datos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.firma-telefono {
+  color: var(--blanco-suave);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
 .firma-linea {
   width: 35px;
   height: 1px;
+  flex-shrink: 0;
   background: var(--rojo-suave);
 }
 
@@ -1050,6 +1086,14 @@ onUnmounted(() => {
   font-size: 18px;
   letter-spacing: 3px;
   line-height: 1.3;
+}
+.firma-datos {
+  align-items: center;
+}
+
+.firma-telefono {
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 }
 
