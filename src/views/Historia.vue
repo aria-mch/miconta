@@ -40,7 +40,7 @@ const etapas = [
     imagen: despacho4
   },
   {
-    anio: '2027',
+    anio: '2026',
     etiqueta: 'CINCO AÑOS DE HISTORIA',
     titulo: 'Una historia que continúa',
     descripcion:
