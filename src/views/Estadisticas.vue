@@ -261,7 +261,7 @@
                         </div>
 
                         <span class="imagen-firma">
-                          Mi Conta Brenda
+                          
                         </span>
                       </div>
                     </div>
