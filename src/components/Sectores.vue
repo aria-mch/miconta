@@ -11,7 +11,7 @@ const sectores = [
   {
     numero: '01',
     nombre: 'Sector agropecuario',
-    descripcion: 'Agricultura, ganadería, insumos agropecuarios y organizaciones del sector.',
+    descripcion: 'Agricultura, ganadería, insumos agropecuarios y unidades de riesgo (A.C.).',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M17 76H83M25 76V48L50 34L75 48V76" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M38 76V57H62V76M50 34V20" stroke="currentColor" stroke-width="3"/>
@@ -21,8 +21,8 @@ const sectores = [
   },
   {
     numero: '02',
-    nombre: 'Comercio y establecimientos comerciales',
-    descripcion: 'Abarrotes, papelerías, ropa, joyerías, materiales para construcción y desechables.',
+    nombre: 'Sector comercial',
+    descripcion: 'Abarrotes, papelerías, ropa, joyerías, materiales para construcción (vitropiso y azulejo) y desechables.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 42L26 20H74L82 42V79H18V42Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M14 42C14 53 29 53 29 42C29 53 43 53 43 42C43 53 57 53 57 42C57 53 71 53 71 42C71 53 86 53 86 42" stroke="currentColor" stroke-width="3"/>
@@ -31,8 +31,8 @@ const sectores = [
   },
   {
     numero: '03',
-    nombre: 'Alimentos y bebidas',
-    descripcion: 'Panaderías, carnicerías, cafeterías, jugos, chorizo, chicharrones, granos y productos secos.',
+    nombre: 'Sector alimentario',
+    descripcion: 'Panaderías, carnicerías, chorizos, chicharrones, cafeterías, jugos, granos, semillas y productos secos.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 52H82C82 69 68 81 50 81C32 81 18 69 18 52Z" stroke="currentColor" stroke-width="3"/>
       <path d="M13 48H87M34 38C28 30 38 26 34 18M50 38C44 30 54 26 50 18M66 38C60 30 70 26 66 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -41,8 +41,8 @@ const sectores = [
   },
   {
     numero: '04',
-    nombre: 'Servicios profesionales de salud',
-    descripcion: 'Neumología, medicina interna, cardiología, oftalmología, cirugía cardiotorácica y pediatría.',
+    nombre: 'Sector Salud',
+    descripcion: 'Neumología, medicina interna, cardiología, oftalmología, cirugía cardiotorácica, pediatría y médico general.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="3"/>
       <path d="M50 30V70M30 50H70" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
@@ -51,8 +51,8 @@ const sectores = [
   },
   {
     numero: '05',
-    nombre: 'Servicios profesionales, técnicos y especializados',
-    descripcion: 'Arquitectura, pintura, mantenimiento eléctrico, mecánica automotriz, reparación de radiadores, fotografía y publicidad.',
+    nombre: 'Sector de servicios profesionales, técnicos y especializados',
+    descripcion: 'Arquitectura, pintura, mantenimiento de equipos eléctricos, mecánica automotriz, reparación de radiadores, fotografía y publicidad.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="50" r="13" stroke="currentColor" stroke-width="3"/>
       <path d="M50 13V23M50 77V87M13 50H23M77 50H87M24 24L31 31M69 69L76 76M76 24L69 31M31 69L24 76" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
@@ -62,8 +62,8 @@ const sectores = [
   },
   {
     numero: '06',
-    nombre: 'Educación y capacitación',
-    descripcion: 'Elaboración de guías de estudio y preparación para ENARM y otros exámenes.',
+    nombre: 'Sector educativo',
+    descripcion: 'Elaboración de guías de estudio y preparación para ENARM y docencia especializada en ciencias de la salud.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 27C30 21 41 23 50 30V78C41 71 30 69 18 75V27Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <path d="M82 27C70 21 59 23 50 30V78C59 71 70 69 82 75V27Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
@@ -72,7 +72,7 @@ const sectores = [
   },
   {
     numero: '07',
-    nombre: 'Servicios financieros y de intermediación',
+    nombre: 'Sector financiero',
     descripcion: 'Intermediación y servicios relacionados con comisiones bancarias.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M13 37L50 17L87 37H13Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
@@ -82,7 +82,7 @@ const sectores = [
   },
   {
     numero: '08',
-    nombre: 'Personas físicas con ingresos por salarios',
+    nombre: 'Sector laboral y de sueldos y salarios ',
     descripcion: 'Maestros y trabajadores bajo el régimen de sueldos y salarios.',
     icono: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="50" cy="32" r="15" stroke="currentColor" stroke-width="3"/>
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
               <span class="emblema-punto"></span>
             </div>
 
-            <h3>Atención <span>contable</span></h3>
+            <h3>Atención <span>contable y fiscal</span></h3>
             <p>Soluciones para cada actividad</p>
             <span class="nucleo-linea"></span>
           </div>
