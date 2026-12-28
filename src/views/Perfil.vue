@@ -91,7 +91,7 @@ onUnmounted(() => {
 
           <h3>Formación académica</h3>
           <p>Licenciatura en Contador Público.</p>
-        
+          <p><strong>Céd. Prof. 15549765</strong></p>
           <span class="tarjeta-linea"></span>
         </article>
 
@@ -175,9 +175,9 @@ onUnmounted(() => {
             CONTADOR PÚBLICO
             <i></i>
           </span>
-          <span class="sello-cedula">
+          <!--<span class="sello-cedula">
             Céd. Prof. 15549765
-          </span>
+          </span>-->
 
           
         </div>
