@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
         </article>
 
         <!-- 07 REGULARIZACIÓN -->
-        <article class="tramite-card tramite-destacado">
+        <article class="tramite-card ">
           <div class="tramite-superior">
             <span class="tramite-numero">07</span>
 
