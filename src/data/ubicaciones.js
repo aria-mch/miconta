@@ -95,15 +95,6 @@ export const ubicaciones = [
   },
   {
     id: 11,
-    nombre: 'Veracruz',
-    estado: 'Veracruz',
-    pais: 'México',
-    tipo: 'anterior',
-    lat: 19.1738,
-    lng: -96.1342
-  },
-  {
-    id: 12,
     nombre: 'Yucatán',
     estado: 'Yucatán',
     pais: 'México',
@@ -112,7 +103,7 @@ export const ubicaciones = [
     lng: -89.5926
   },
   {
-    id: 13,
+    id: 12,
     nombre: 'California',
     estado: 'California',
     pais: 'Estados Unidos',
@@ -121,7 +112,7 @@ export const ubicaciones = [
     lng: -119.4179
   },
   {
-    id: 14,
+    id: 13,
     nombre: 'Nebraska',
     estado: 'Nebraska',
     pais: 'Estados Unidos',
@@ -130,7 +121,7 @@ export const ubicaciones = [
     lng: -99.9018
   },
   {
-    id: 15,
+    id: 14,
     nombre: 'Colorado',
     estado: 'Colorado',
     pais: 'Estados Unidos',
