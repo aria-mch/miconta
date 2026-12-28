@@ -1,10 +1,10 @@
-﻿
+﻿```vue
 <script setup>
-import despacho1 from '../assets/images/despacho1.png'
-import despacho2 from '../assets/images/despacho2.png'
+import despacho1 from '../assets/images/h1.jpeg'
+import despacho2 from '../assets/images/h2.jpeg'
 import despacho3 from '../assets/images/despacho3.png'
-import despacho4 from '../assets/images/despacho4.png'
-import despacho5 from '../assets/images/despacho5.png'
+import despacho4 from '../assets/images/despacho2.png'
+import despacho5 from '../assets/images/despacho4.png'
 
 const etapas = [
   {
@@ -57,35 +57,38 @@ const etapas = [
       <!-- ENCABEZADO -->
       <header class="historia-encabezado">
         <div class="encabezado-contenido">
-          <span class="historia-etiqueta">SOBRE MI | MI CONTA BRENDA</span>
+          <span class="historia-etiqueta">
+            SOBRE MÍ | MI CONTA BRENDA
+          </span>
 
           <h2>Una historia construida con esfuerzo y dedicación.</h2>
 
           <p>
-            Cinco años de trabajo, aprendizaje y crecimiento. 
-            Una trayectoria que comenzó con un proyecto profesional 
+            Cinco años de trabajo, aprendizaje y crecimiento.
+            Una trayectoria que comenzó con un proyecto profesional
             y que, con el tiempo, se convirtió en un despacho
-             impulsado por la constancia, la confianza y el compromiso con cada cliente.
+            impulsado por la constancia, la confianza y el compromiso
+            con cada cliente.
           </p>
         </div>
 
         <div class="encabezado-aniversario">
-  <span>2022</span>
+          <span>2022</span>
 
-  <div class="aniversario-trazos">
-    <span class="trazo trazo-1"></span>
-    <span class="trazo trazo-2"></span>
-    <span class="trazo trazo-3"></span>
-    <span class="trazo trazo-4"></span>
-    <span class="trazo trazo-5"></span>
-  </div>
+          <div class="aniversario-trazos">
+            <span class="trazo trazo-1"></span>
+            <span class="trazo trazo-2"></span>
+            <span class="trazo trazo-3"></span>
+            <span class="trazo trazo-4"></span>
+            <span class="trazo trazo-5"></span>
+          </div>
 
-  <strong>2026</strong>
-  <small>5 AÑOS DE HISTORIA</small>
-</div>
+          <strong>2026</strong>
+          <small>5 AÑOS DE HISTORIA</small>
+        </div>
       </header>
 
-      <!-- HISTORIA -->
+      <!-- TRAYECTORIA -->
       <div class="historia-contenido">
 
         <div class="galeria-encabezado">
@@ -100,17 +103,17 @@ const etapas = [
           </p>
         </div>
 
-        <!-- ETAPAS -->
-        <div class="historia-etapas">
+        <!-- LÍNEA DEL TIEMPO -->
+        <div class="historia-linea-tiempo">
 
           <article
             v-for="(etapa, index) in etapas"
             :key="etapa.anio"
             class="etapa"
-            :class="[
-              `etapa-${index + 1}`,
-              { 'etapa-invertida': index % 2 !== 0 }
-            ]"
+            :class="{
+              'etapa-derecha': index % 2 === 0,
+              'etapa-izquierda': index % 2 !== 0
+            }"
           >
 
             <!-- FOTOGRAFÍA -->
@@ -133,40 +136,36 @@ const etapas = [
 
             </div>
 
+            <!-- NODO CENTRAL -->
+            <div class="etapa-eje">
+              <span class="eje-punto"></span>
+            </div>
+
             <!-- INFORMACIÓN -->
             <div class="etapa-informacion">
+              <span class="etapa-anio">{{ etapa.anio }}</span>
 
-              <div class="etapa-indicador">
-                <span class="indicador-punto"></span>
-                <span class="indicador-linea"></span>
-              </div>
+              <span class="etapa-etiqueta">
+                {{ etapa.etiqueta }}
+              </span>
 
-              <div class="etapa-texto">
-                <span class="etapa-anio">{{ etapa.anio }}</span>
+              <h4>{{ etapa.titulo }}</h4>
 
-                <span class="etapa-etiqueta">
-                  {{ etapa.etiqueta }}
-                </span>
-
-                <h4>{{ etapa.titulo }}</h4>
-
-                <p>{{ etapa.descripcion }}</p>
-              </div>
-
+              <p>{{ etapa.descripcion }}</p>
             </div>
 
           </article>
 
+          <!-- FINAL DE LA LÍNEA DEL TIEMPO -->
+          <div class="linea-continuacion">
+            <span class="continuacion-punto"></span>
+            <span class="continuacion-flecha">↓</span>
+            <span class="continuacion-texto">CONTINUAMOS</span>
+            <span class="continuacion-texto">2027</span>
+          </div>
+
         </div>
       </div>
-
-      <!-- CIERRE -->
-      <footer class="historia-cierre">
-        <span class="cierre-linea"></span>
-        <p>Y esta historia continúa...</p>
-        <span class="cierre-linea"></span>
-      </footer>
-
     </div>
   </section>
 </template>
@@ -189,7 +188,7 @@ const etapas = [
 }
 
 /* ========================================
-   ENCABEZADO VINO
+   ENCABEZADO
 ======================================== */
 
 .historia-encabezado {
@@ -241,9 +240,9 @@ const etapas = [
   margin-bottom: 15px;
   color: rgba(255, 255, 255, 0.75);
   font-family: var(--fuente-principal);
-  font-size: 10px;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 0.19em;
 }
 
 .historia-encabezado h2 {
@@ -251,9 +250,10 @@ const etapas = [
   margin: 0 0 17px;
   color: #FFFFFF;
   font-family: var(--fuente-marca);
-  font-size: clamp(38px, 5vw, 58px);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
   font-weight: 600;
   line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .historia-encabezado p {
@@ -261,10 +261,14 @@ const etapas = [
   margin: 0;
   color: rgba(255, 255, 255, 0.82);
   font-family: var(--fuente-principal);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 0.88rem;
+  line-height: 1.75;
   text-align: justify;
 }
+
+/* ========================================
+   ANIVERSARIO
+======================================== */
 
 .encabezado-aniversario {
   position: relative;
@@ -280,17 +284,13 @@ const etapas = [
 .encabezado-aniversario > span,
 .encabezado-aniversario strong {
   font-family: var(--fuente-marca);
-  font-size: 35px;
+  font-size: 2.2rem;
   font-weight: 600;
 }
 
 .encabezado-aniversario strong {
-  font-size: 48px;
+  font-size: 3rem;
 }
-
-/* ========================================
-   CINCO LÍNEAS DE CRECIMIENTO
-======================================== */
 
 .aniversario-trazos {
   display: flex;
@@ -311,39 +311,30 @@ const etapas = [
   animation: crecer-trazo 3s ease-in-out infinite alternate;
 }
 
-/* Cada línea representa un año */
-
 .trazo-1 {
   width: 22px;
-  transform: rotate(-2deg);
   animation-delay: 0s;
 }
 
 .trazo-2 {
   width: 38px;
-  transform: rotate(2deg);
   animation-delay: 0.15s;
 }
 
 .trazo-3 {
   width: 54px;
-  transform: rotate(-2deg);
   animation-delay: 0.3s;
 }
 
 .trazo-4 {
   width: 70px;
-  transform: rotate(2deg);
   animation-delay: 0.45s;
 }
 
 .trazo-5 {
   width: 88px;
-  transform: rotate(-2deg);
   animation-delay: 0.6s;
 }
-
-/* Movimiento ondulado */
 
 @keyframes crecer-trazo {
   0% {
@@ -362,8 +353,8 @@ const etapas = [
 .encabezado-aniversario small {
   color: rgba(255, 255, 255, 0.75);
   font-family: var(--fuente-principal);
-  font-size: 9px;
-  letter-spacing: 1.5px;
+  font-size: 0.56rem;
+  letter-spacing: 0.15em;
 }
 
 /* ========================================
@@ -375,22 +366,23 @@ const etapas = [
   justify-content: space-between;
   align-items: flex-end;
   gap: 30px;
-  margin-bottom: 65px;
+  margin-bottom: 75px;
 }
 
 .galeria-etiqueta {
   color: #BF0000;
   font-family: var(--fuente-principal);
-  font-size: 10px;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.19em;
 }
 
 .galeria-encabezado h3 {
   margin: 9px 0 0;
   font-family: var(--fuente-marca);
-  font-size: 38px;
+  font-size: 2.8rem;
   font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 .galeria-encabezado p {
@@ -398,39 +390,116 @@ const etapas = [
   margin: 0 0 5px;
   color: #666666;
   font-family: var(--fuente-principal);
-  font-size: 12px;
-  line-height: 1.7;
-  text-align: right;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  text-align: justify;
 }
 
 /* ========================================
-   COMPOSICIÓN EDITORIAL
+   LÍNEA DEL TIEMPO
 ======================================== */
 
-.historia-etapas {
+.historia-linea-tiempo {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 75px;
+  gap: 95px;
+  padding: 15px 0 0;
 }
+
+.historia-linea-tiempo::before {
+  position: absolute;
+  top: 45px;
+  bottom: 30px;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(191, 0, 0, 0.18),
+    #BF0000 15%,
+    #BF0000 85%,
+    rgba(191, 0, 0, 0.18)
+  );
+  content: '';
+  transform: translateX(-50%);
+}
+
+/* ========================================
+   ETAPAS
+======================================== */
 
 .etapa {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr);
   align-items: center;
-  gap: 75px;
-  min-height: 265px;
+  gap: 35px;
+  min-height: 290px;
 }
 
-.etapa-invertida {
-  grid-template-columns: 0.85fr 1.15fr;
+.etapa-derecha .etapa-visual {
+  grid-column: 1;
+  grid-row: 1;
 }
 
-.etapa-invertida .etapa-visual {
-  order: 2;
+.etapa-derecha .etapa-eje {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-.etapa-invertida .etapa-informacion {
-  order: 1;
+.etapa-derecha .etapa-informacion {
+  grid-column: 3;
+  grid-row: 1;
+  padding-left: 12px;
+}
+
+.etapa-izquierda .etapa-visual {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.etapa-izquierda .etapa-eje {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.etapa-izquierda .etapa-informacion {
+  grid-column: 1;
+  grid-row: 1;
+  padding-right: 12px;
+  text-align: justify;
+}
+
+/* ========================================
+   NODOS
+======================================== */
+
+.etapa-eje {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.eje-punto {
+  position: relative;
+  display: block;
+  width: 19px;
+  height: 19px;
+  border: 4px solid #BF0000;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 7px rgba(191, 0, 0, 0.08);
+}
+
+.eje-punto::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #BF0000;
+  content: '';
 }
 
 /* ========================================
@@ -439,20 +508,21 @@ const etapas = [
 
 .etapa-visual {
   position: relative;
+  width: 100%;
+  height: 270px;
   min-width: 0;
-  height: 260px;
   isolation: isolate;
 }
 
 .etapa-fotografia {
   position: absolute;
-  inset: 0 18% 18px 18%;
+  inset: 0 35px 20px 15px;
   z-index: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background: #FFFFFF;
+  background: #FAF7F7;
 }
 
 .fotografia-imagen {
@@ -461,48 +531,64 @@ const etapas = [
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s ease;
 }
 
 .etapa-visual:hover .fotografia-imagen {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .fotografia-marco {
   position: absolute;
   z-index: 0;
-  inset: 17px 18% 0 18%;
-  border: 2px solid #BF0000;
+  inset: 17px 15px 0 35px;
+  border: 1px solid #BF0000;
   pointer-events: none;
 }
 
 .fotografia-numero {
   position: absolute;
-  z-index: 2;
-  right: 18%;
-  bottom: 0;
+  z-index: 3;
+  right: 0;
+  bottom: -8px;
+  padding: 5px 10px;
   color: #BF0000;
+  background: #FFFFFF;
   font-family: var(--fuente-marca);
-  font-size: 25px;
+  font-size: 1.55rem;
   font-weight: 600;
+  line-height: 1;
 }
 
-/* Variación de tamaños */
+.etapa-izquierda .etapa-fotografia {
+  inset: 0 15px 20px 35px;
+}
+
+.etapa-izquierda .fotografia-marco {
+  inset: 17px 35px 0 15px;
+}
+
+.etapa-izquierda .fotografia-numero {
+  right: auto;
+  left: 0;
+}
+
+/* Variación de alturas */
 
 .etapa-1 .etapa-visual {
-  height: 310px;
+  height: 300px;
 }
 
 .etapa-2 .etapa-visual {
-  height: 230px;
+  height: 250px;
 }
 
 .etapa-3 .etapa-visual {
-  height: 275px;
+  height: 285px;
 }
 
 .etapa-4 .etapa-visual {
-  height: 225px;
+  height: 255px;
 }
 
 .etapa-5 .etapa-visual {
@@ -510,121 +596,102 @@ const etapas = [
 }
 
 /* ========================================
-   ETAPAS INVERTIDAS
-======================================== */
-
-.etapa-invertida .etapa-fotografia {
-  inset: 0 18% 18px 18%;
-}
-
-.etapa-invertida .fotografia-marco {
-  inset: 17px 18% 0 18%;
-}
-
-.etapa-invertida .fotografia-numero {
-  right: 18%;
-  left: auto;
-}
-
-/* ========================================
-   INFORMACIÓN DE CADA ETAPA
+   INFORMACIÓN
 ======================================== */
 
 .etapa-informacion {
-  display: grid;
-  grid-template-columns: 35px minmax(0, 1fr);
-  align-items: start;
-  gap: 20px;
   min-width: 0;
-}
-
-.etapa-indicador {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 8px;
-}
-
-.indicador-punto {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  border: 3px solid #BF0000;
-  border-radius: 50%;
-  background: #FFFFFF;
-}
-
-.indicador-linea {
-  width: 32px;
-  height: 1px;
-  margin-top: 0;
-  background: #E8DADA;
-}
-
-.etapa-texto {
-  max-width: 390px;
+  max-width: 410px;
 }
 
 .etapa-anio {
   display: block;
-  margin-bottom: 7px;
+  margin-bottom: 9px;
   color: #BF0000;
   font-family: var(--fuente-marca);
-  font-size: 48px;
+  font-size: 3.3rem;
   font-weight: 600;
   line-height: 1;
 }
 
 .etapa-etiqueta {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   color: #888888;
   font-family: var(--fuente-principal);
-  font-size: 9px;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 1.7px;
+  letter-spacing: 0.15em;
 }
 
-.etapa-texto h4 {
+.etapa-informacion h4 {
   margin: 0 0 12px;
   color: #252525;
   font-family: var(--fuente-marca);
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.15;
 }
 
-.etapa-texto p {
-  max-width: 380px;
+.etapa-informacion p {
+  max-width: 390px;
   margin: 0;
   color: #666666;
   font-family: var(--fuente-principal);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 0.88rem;
+  line-height: 1.75;
 }
 
 /* ========================================
-   DIFERENCIAS ENTRE ETAPAS
+   CONTINUACIÓN
 ======================================== */
 
-.etapa-1 {
-  padding-right: 35px;
+.linea-continuacion {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: -65px;
+  padding: 8px 0 0;
+  background: #FFFFFF;
 }
 
-.etapa-2 {
-  padding-left: 45px;
+.continuacion-punto {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #BF0000;
+  border-radius: 50%;
+  background: #FFFFFF;
 }
 
-.etapa-3 {
-  padding-right: 20px;
+.continuacion-flecha {
+  color: #BF0000;
+  font-family: var(--fuente-principal);
+  font-size: 1.4rem;
+  line-height: 1;
+  animation: flecha-continuacion 1.5s ease-in-out infinite;
 }
 
-.etapa-4 {
-  padding-left: 55px;
+.continuacion-texto {
+  color: #BF0000;
+  font-family: var(--fuente-principal);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
 }
 
-.etapa-5 {
-  padding-right: 30px;
+@keyframes flecha-continuacion {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
 }
 
 /* ========================================
@@ -643,7 +710,7 @@ const etapas = [
   margin: 0;
   color: #BF0000;
   font-family: var(--fuente-marca);
-  font-size: 25px;
+  font-size: 1.55rem;
   font-style: italic;
 }
 
@@ -657,24 +724,28 @@ const etapas = [
    TABLET
 ======================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 850px) and (min-width: 521px) {
   .seccion-historia {
-    padding: 85px 5%;
+    padding: 80px 5%;
   }
 
   .historia-encabezado {
-    padding: 45px;
+    padding: 42px;
+    gap: 30px;
   }
 
-  .historia-etapas {
-    gap: 60px;
+  .historia-encabezado h2 {
+    font-size: 2.7rem;
   }
 
-  .etapa,
-  .etapa-invertida {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    padding: 0;
+  .historia-linea-tiempo {
+    gap: 75px;
+  }
+
+  .etapa {
+    grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+    gap: 20px;
+    min-height: 240px;
   }
 
   .etapa-visual,
@@ -683,20 +754,27 @@ const etapas = [
   .etapa-3 .etapa-visual,
   .etapa-4 .etapa-visual,
   .etapa-5 .etapa-visual {
-    height: 220px;
+    height: 210px;
   }
 
   .etapa-anio {
-    font-size: 40px;
+    font-size: 2.7rem;
   }
 
-  .etapa-texto h4 {
-    font-size: 26px;
+  .etapa-informacion h4 {
+    font-size: 1.7rem;
   }
 
-  .etapa-informacion {
-    grid-template-columns: 25px minmax(0, 1fr);
-    gap: 12px;
+  .etapa-informacion p {
+    font-size: 0.82rem;
+  }
+
+  .etapa-etiqueta {
+    font-size: 0.52rem;
+  }
+
+  .fotografia-numero {
+    font-size: 1.4rem;
   }
 }
 
@@ -717,13 +795,21 @@ const etapas = [
     padding: 35px 25px;
     margin-bottom: 60px;
   }
+  .historia-encabezado p,
+.galeria-encabezado p,
+.etapa-informacion p,
+.historia-cierre p {
+  text-align: justify;
+}
 
   .historia-encabezado h2 {
-    font-size: 39px;
+    font-size: 2.5rem;
   }
 
   .historia-encabezado p {
-    font-size: 13px;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    text-align: justify;
   }
 
   .encabezado-aniversario {
@@ -734,49 +820,105 @@ const etapas = [
   }
 
   .encabezado-aniversario > span {
-    font-size: 25px;
+    font-size: 1.6rem;
   }
 
   .encabezado-aniversario strong {
-    font-size: 34px;
+    font-size: 2.1rem;
   }
 
-  .aniversario-linea {
-    width: 30px;
+  .aniversario-trazos {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 55px;
+    gap: 4px;
+  }
+
+  .trazo {
+    width: 3px;
+    border-radius: 50%;
+    animation: crecer-trazo-vertical 3s ease-in-out infinite alternate;
+  }
+
+  .trazo-1 { height: 12px; }
+  .trazo-2 { height: 20px; }
+  .trazo-3 { height: 29px; }
+  .trazo-4 { height: 38px; }
+  .trazo-5 { height: 48px; }
+
+  @keyframes crecer-trazo-vertical {
+    0% {
+      transform: translateY(3px);
+    }
+
+    50% {
+      transform: translateY(-3px);
+    }
+
+    100% {
+      transform: translateY(2px);
+    }
   }
 
   .galeria-encabezado {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    margin-bottom: 45px;
+    margin-bottom: 50px;
   }
 
   .galeria-encabezado h3 {
-    font-size: 32px;
+    font-size: 2.2rem;
   }
 
   .galeria-encabezado p {
-    text-align: left;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    text-align: justify;
   }
 
-  .historia-etapas {
-    gap: 48px;
+  /* LÍNEA VERTICAL LATERAL */
+
+  .historia-linea-tiempo {
+    gap: 65px;
+    padding: 0 0 0 23px;
+  }
+
+  .historia-linea-tiempo::before {
+    top: 15px;
+    bottom: 30px;
+    left: 8px;
+    transform: none;
   }
 
   .etapa,
-  .etapa-invertida {
+  .etapa-derecha,
+  .etapa-izquierda {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 25px;
-    padding: 0;
+    gap: 22px;
+    min-height: auto;
   }
 
-  .etapa-invertida .etapa-visual,
-  .etapa-invertida .etapa-informacion {
-    order: initial;
+  .etapa-eje {
+    position: absolute;
+    top: 8px;
+    left: -23px;
+    width: 17px;
+    height: 20px;
   }
+
+  .eje-punto {
+    width: 15px;
+    height: 15px;
+    border-width: 3px;
+    box-shadow: 0 0 0 5px rgba(191, 0, 0, 0.08);
+  }
+
+  /* FOTOGRAFÍAS */
 
   .etapa-visual,
   .etapa-1 .etapa-visual,
@@ -784,126 +926,90 @@ const etapas = [
   .etapa-3 .etapa-visual,
   .etapa-4 .etapa-visual,
   .etapa-5 .etapa-visual {
-    width: 88%;
-    height: 215px;
+    width: 100%;
+    height: 220px;
+    align-self: stretch;
   }
 
   .etapa-fotografia {
-    inset: 0 10% 18px 10%;
+    inset: 0 30px 17px 0;
   }
 
   .fotografia-marco {
-    inset: 17px 10% 0 10%;
+    inset: 15px 0 0 30px;
   }
 
   .fotografia-numero {
-    right: 10%;
+    right: 5px;
+    bottom: -5px;
+    padding: 5px 8px;
+    font-size: 1.4rem;
   }
 
-  .etapa-invertida .etapa-fotografia {
-    inset: 0 10% 18px 10%;
+  .etapa-izquierda .etapa-fotografia {
+    inset: 0 0 17px 30px;
   }
 
-  .etapa-invertida .fotografia-marco {
-    inset: 17px 10% 0 10%;
+  .etapa-izquierda .fotografia-marco {
+    inset: 15px 30px 0 0;
   }
 
-  .etapa-invertida .fotografia-numero {
-    right: 10%;
-    left: auto;
+  .etapa-izquierda .fotografia-numero {
+    right: auto;
+    left: 5px;
   }
 
-  .etapa:nth-child(even) .etapa-visual {
-    align-self: flex-end;
-  }
+  /* INFORMACIÓN */
 
-  .etapa:nth-child(odd) .etapa-visual {
-    align-self: flex-start;
-  }
-
-  .etapa-informacion {
-    grid-template-columns: 25px minmax(0, 1fr);
-    gap: 12px;
-    padding: 0 5px;
+  .etapa-informacion,
+  .etapa-izquierda .etapa-informacion,
+  .etapa-derecha .etapa-informacion {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    text-align: left;
   }
 
   .etapa-anio {
-    font-size: 40px;
+    font-size: 2.6rem;
   }
 
-  .etapa-texto h4 {
-    font-size: 28px;
+  .etapa-informacion h4 {
+    font-size: 1.8rem;
   }
 
-  .etapa-texto p {
-    font-size: 13px;
+  .etapa-informacion p {
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
+
+  .etapa-etiqueta {
+    font-size: 0.52rem;
+  }
+
+  /* FINAL DE LA LÍNEA */
+
+  .linea-continuacion {
+    width: calc(100% + 23px);
+    margin-top: -40px;
+    margin-left: -23px;
+  }
+
+  /* CIERRE */
 
   .historia-cierre {
     gap: 12px;
-    margin-top: 60px;
+    margin-top: 70px;
   }
 
   .historia-cierre p {
-    font-size: 21px;
+    font-size: 1.35rem;
     white-space: nowrap;
   }
 
   .cierre-linea {
     width: 25px;
   }
-  /* ========================================
-   TRAZOS VERTICALES EN MÓVIL
-======================================== */
-
-.aniversario-trazos {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  width: 75px;
-  height: 55px;
-  gap: 4px;
-}
-
-.trazo {
-  width: 3px;
-  border-radius: 50%;
-  animation: crecer-trazo-vertical 3s ease-in-out infinite alternate;
-}
-
-.trazo-1 {
-  height: 12px;
-}
-
-.trazo-2 {
-  height: 20px;
-}
-
-.trazo-3 {
-  height: 29px;
-}
-
-.trazo-4 {
-  height: 38px;
-}
-
-.trazo-5 {
-  height: 48px;
-}
-
-@keyframes crecer-trazo-vertical {
-  0% {
-    transform: translateY(3px) rotate(-3deg);
-  }
-
-  50% {
-    transform: translateY(-3px) rotate(3deg);
-  }
-
-  100% {
-    transform: translateY(2px) rotate(-2deg);
-  }
-}
 }
 
 /* ========================================
@@ -911,9 +1017,12 @@ const etapas = [
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .fotografia-imagen {
+  .fotografia-imagen,
+  .trazo,
+  .continuacion-flecha {
     transition: none;
+    animation: none;
   }
 }
-
 </style>
+```
