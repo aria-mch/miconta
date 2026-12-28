@@ -83,8 +83,8 @@ onBeforeUnmount(() => {
         </span>
 
         <h2>
-          SERVICIOS Y GESTIONES
-          <span>Gestión de trámites y obligaciones.</span>
+          Servicios y gestiones
+          <span>de trámites y obligaciones.</span>
         </h2>
 
         <p>
