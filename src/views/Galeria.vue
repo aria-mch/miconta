@@ -114,14 +114,14 @@ onUnmounted(() => {
         </span>
 
         <h2>
-          Presente en espacios
-          <span>que generan experiencias.</span>
+          Galería
+          <span>MI CONTA BRENDA</span>
         </h2>
 
-        <p>
+        <!-- <p>
           Una mirada a los encuentros, actividades y espacios
           de aprendizaje y colaboración profesional.
-        </p>
+        </p>-->
       </header>
 
       <!-- CARRUSEL -->
