@@ -42,10 +42,12 @@ const tiposColaboracion = [
           <span>en conjunto.</span>
         </h2>
 
-        <!-- <p>
+        <!--
+        <p>
           Estoy abierta a conocer nuevas propuestas, conectar con otros
           negocios y crear oportunidades de colaboración.
-        </p>-->
+        </p>
+        -->
       </header>
 
       <!-- TIPOS DE COLABORACIÓN -->
@@ -102,12 +104,15 @@ const tiposColaboracion = [
 </template>
 
 <style scoped>
-/* SECCIÓN */
+
+/* =================================
+   SECCIÓN
+================================= */
 
 .seccion-colaboraciones {
   width: 100%;
   padding: 75px 4% 60px;
-  background: #FAF7F7;
+  background: #ffffff;
   overflow: hidden;
 }
 
@@ -117,7 +122,9 @@ const tiposColaboracion = [
   margin: 0 auto;
 }
 
-/* ENCABEZADO */
+/* =================================
+   ENCABEZADO
+================================= */
 
 .colaboraciones-encabezado {
   width: 100%;
@@ -149,6 +156,8 @@ const tiposColaboracion = [
 .colaboraciones-encabezado h2 span {
   display: block;
   color: var(--color-principal);
+  font-family: var(--fuente-marca);
+  font-weight: 600;
 }
 
 .colaboraciones-encabezado p {
@@ -157,10 +166,13 @@ const tiposColaboracion = [
   color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
   font-size: 0.88rem;
+  font-weight: 400;
   line-height: 1.75;
 }
 
-/* TARJETAS */
+/* =================================
+   TARJETAS
+================================= */
 
 .colaboraciones-lista {
   display: grid;
@@ -207,10 +219,13 @@ const tiposColaboracion = [
   color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
   font-size: 0.84rem;
+  font-weight: 400;
   line-height: 1.7;
 }
 
-/* INVITACIÓN */
+/* =================================
+   INVITACIÓN
+================================= */
 
 .colaboraciones-contacto {
   display: flex;
@@ -240,10 +255,13 @@ const tiposColaboracion = [
   color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
   font-size: 0.85rem;
+  font-weight: 400;
   line-height: 1.6;
 }
 
-/* BOTÓN WHATSAPP */
+/* =================================
+   BOTÓN WHATSAPP
+================================= */
 
 .colaboraciones-boton {
   display: inline-flex;
@@ -278,6 +296,7 @@ const tiposColaboracion = [
 
 .colaboraciones-boton span {
   color: #FFFFFF !important;
+  font-family: var(--fuente-principal);
 }
 
 .whatsapp-icono {
@@ -287,9 +306,12 @@ const tiposColaboracion = [
   color: #FFFFFF !important;
 }
 
-/* TABLET */
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 768px) {
+
   .colaboraciones-lista {
     grid-template-columns: 1fr;
     gap: 15px;
@@ -308,11 +330,15 @@ const tiposColaboracion = [
   .colaboraciones-boton {
     width: 100%;
   }
+
 }
 
-/* MÓVIL */
+/* =================================
+   MÓVIL
+================================= */
 
 @media (max-width: 480px) {
+
   .seccion-colaboraciones {
     padding: 65px 16px 50px;
   }
@@ -372,15 +398,21 @@ const tiposColaboracion = [
     padding: 0 12px;
     font-size: 0.76rem;
   }
+
 }
 
-/* ACCESIBILIDAD */
+/* =================================
+   ACCESIBILIDAD
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .colaboracion-item,
   .colaboraciones-boton {
     transition: none;
   }
+
 }
+
 </style>
 ```

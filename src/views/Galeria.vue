@@ -1,93 +1,86 @@
-﻿
+﻿```vue
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import galeria1 from '../assets/images/galeria1.jpeg'
-import galeria2 from '../assets/images/galeria2.jpeg'
-import galeria3 from '../assets/images/galeria3.jpeg'
-import galeria4 from '../assets/images/galeria4.jpeg'
-import galeria5 from '../assets/images/galeria5.jpeg'
-import galeria6 from '../assets/images/despacho2.png'
+import { gsap } from 'gsap'
+
+import galeria1 from '../assets/images/galeria1.png'
+import galeria2 from '../assets/images/galeria2.png'
+import galeria3 from '../assets/images/galeria3.png'
+import galeria4 from '../assets/images/galeria10.png'
+import galeria5 from '../assets/images/foto4.jpeg'
+import galeria11 from '../assets/images/galeria11.png'
+import galeria9 from '../assets/images/galeria9.png'
 import Colaboracion from './Colaboraciones.vue'
+
+/* ========================================
+   FOTOGRAFÍAS
+======================================== */
+
 const fotografias = [
-  {
-    id: 1,
-    titulo: 'Conferencias profesionales',
-    categoria: 'CONFERENCIAS',
-    imagen: galeria1
-  },
-  {
-    id: 2,
-    titulo: 'Encuentros de trabajo',
-    categoria: 'REUNIONES',
-    imagen: galeria2
-  },
-  {
-    id: 3,
-    titulo: 'Intercambio de experiencias',
-    categoria: 'NETWORKING',
-    imagen: galeria3
-  },
-  {
-    id: 4,
-    titulo: 'Capacitación y aprendizaje',
-    categoria: 'CAPACITACIÓN',
-    imagen: galeria4
-  },
-  {
-    id: 5,
-    titulo: 'Colaboración profesional',
-    categoria: 'COLABORACIÓN',
-    imagen: galeria5
-  },
-  {
-    id: 6,
-    titulo: 'Participación en eventos',
-    categoria: 'EVENTOS',
-    imagen: galeria6
-  }
+  galeria9,
+  galeria4,
+  galeria5,
+  galeria2,
+  galeria11,
+  galeria3,
+  galeria1
+  
 ]
 
-const indiceActual = ref(0)
+/* ========================================
+   ACTIVIDADES INDEPENDIENTES
+======================================== */
+
+const actividades = [
+  'CONFERENCIAS',
+  'REUNIONES',
+  'NETWORKING',
+  'CAPACITACIÓN',
+  'COLABORACIÓN',
+  'EVENTOS'
+]
+
+const fotografiaActual = ref(0)
 
 let intervalo = null
 
-// AVANCE AUTOMÁTICO
+// NAVEGACIÓN
 
-function iniciarAutoplay() {
-  detenerAutoplay()
-
-  intervalo = setInterval(() => {
-    cambiarFotografia(1)
-  }, 5000)
+const cambiarFotografia = (indice) => {
+  fotografiaActual.value =
+    (indice + fotografias.length) % fotografias.length
 }
 
-function detenerAutoplay() {
+const siguiente = () => {
+  cambiarFotografia(fotografiaActual.value + 1)
+}
+
+const anterior = () => {
+  cambiarFotografia(fotografiaActual.value - 1)
+}
+
+const seleccionar = (indice) => {
+  cambiarFotografia(indice)
+  reiniciarAutoplay()
+}
+
+// AUTOPLAY
+
+const iniciarAutoplay = () => {
+  if (intervalo || fotografias.length <= 1) return
+
+  intervalo = setInterval(siguiente, 5000)
+}
+
+const detenerAutoplay = () => {
   if (intervalo !== null) {
     clearInterval(intervalo)
     intervalo = null
   }
 }
 
-// CAMBIAR FOTOGRAFÍA
-
-function cambiarFotografia(direccion) {
-  indiceActual.value =
-    (indiceActual.value + direccion + fotografias.length) %
-    fotografias.length
-}
-
-function siguiente() {
-  cambiarFotografia(1)
-  iniciarAutoplay()
-}
-
-function anterior() {
-  cambiarFotografia(-1)
-  iniciarAutoplay()
-}
-
-function seleccionar(indice) {
-  indiceActual.value = indice
+const reiniciarAutoplay = () => {
+  detenerAutoplay()
   iniciarAutoplay()
 }
 
@@ -95,6 +88,21 @@ function seleccionar(indice) {
 
 onMounted(() => {
   iniciarAutoplay()
+
+  gsap.from('.galeria-encabezado', {
+    opacity: 0,
+    y: 25,
+    duration: 0.8,
+    ease: 'power2.out'
+  })
+
+  gsap.from('.galeria-contenido', {
+    opacity: 0,
+    y: 30,
+    duration: 0.9,
+    delay: 0.2,
+    ease: 'power2.out'
+  })
 })
 
 onUnmounted(() => {
@@ -103,12 +111,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="galeria" class="seccion-galeria">
+  <section id="galeria" class="galeria-seccion">
 
     <div class="galeria-contenedor">
 
       <!-- ENCABEZADO -->
+
       <header class="galeria-encabezado">
+
         <span class="galeria-etiqueta">
           EXPERIENCIAS QUE SUMAN
         </span>
@@ -118,280 +128,436 @@ onUnmounted(() => {
           <span>MI CONTA BRENDA</span>
         </h2>
 
-        <!-- <p>
-          Una mirada a los encuentros, actividades y espacios
-          de aprendizaje y colaboración profesional.
-        </p>-->
       </header>
 
-      <!-- CARRUSEL -->
-      <div class="galeria-carrusel">
+      <!-- CONTENIDO PRINCIPAL -->
 
-        <div class="galeria-fotografia">
+      <div class="galeria-contenido">
 
-          <Transition name="cambio-foto" mode="out-in">
-            <div
-              :key="fotografias[indiceActual].id"
-              class="fotografia-principal"
-            >
+        <!-- CARRUSEL -->
+
+        <div
+          class="galeria-visor"
+          @mouseenter="detenerAutoplay"
+          @mouseleave="iniciarAutoplay"
+        >
+
+          <div class="galeria-fotografia">
+
+            <Transition name="cambio-foto" mode="out-in">
+
               <img
-                :src="fotografias[indiceActual].imagen"
-                :alt="fotografias[indiceActual].titulo"
+                :key="fotografiaActual"
+                :src="fotografias[fotografiaActual]"
+                :alt="`Fotografía ${fotografiaActual + 1} de Mi Conta Brenda`"
+                class="fotografia-principal"
+              />
+
+            </Transition>
+
+            <!-- LOGOTIPO SIN CUADRO BLANCO -->
+
+            <div class="fotografia-marca">
+
+              <img
+                src="/logo-sitio2.png"
+                alt="Mi Conta Brenda"
+                class="fotografia-logo"
+              />
+
+            </div>
+
+            <!-- NAVEGACIÓN -->
+
+            <button
+              class="galeria-flecha galeria-anterior"
+              aria-label="Fotografía anterior"
+              @click="anterior"
+            >
+              &#10094;
+            </button>
+
+            <button
+              class="galeria-flecha galeria-siguiente"
+              aria-label="Fotografía siguiente"
+              @click="siguiente"
+            >
+              &#10095;
+            </button>
+
+            <!-- CONTADOR -->
+
+            <div class="fotografia-contador">
+              <span>{{ String(fotografiaActual + 1).padStart(2, '0') }}</span>
+              <i></i>
+              <span>{{ String(fotografias.length).padStart(2, '0') }}</span>
+            </div>
+
+          </div>
+
+          <!-- INDICADORES -->
+
+          <div class="galeria-controles">
+
+            <span class="galeria-control-etiqueta">
+              EXPLORA NUESTRA GALERÍA
+            </span>
+
+            <div class="galeria-indicadores">
+
+              <button
+                v-for="(foto, indice) in fotografias"
+                :key="indice"
+                :class="{ activo: fotografiaActual === indice }"
+                :aria-label="`Ver fotografía ${indice + 1}`"
+                :aria-current="fotografiaActual === indice ? 'true' : undefined"
+                @click="seleccionar(indice)"
+              />
+
+            </div>
+
+          </div>
+
+          <!-- MINIATURAS -->
+
+          <div class="galeria-miniaturas">
+
+            <button
+              v-for="(foto, indice) in fotografias"
+              :key="indice"
+              class="miniatura"
+              :class="{ seleccionada: fotografiaActual === indice }"
+              :aria-label="`Seleccionar fotografía ${indice + 1}`"
+              @click="seleccionar(indice)"
+            >
+
+              <img
+                :src="foto"
+                :alt="`Miniatura ${indice + 1}`"
                 loading="lazy"
               />
 
-              <div class="fotografia-overlay"></div>
+            </button>
 
-              <div class="fotografia-informacion">
-                <span>
-                  {{ fotografias[indiceActual].categoria }}
-                </span>
+          </div>
 
-                <h3>
-                  {{ fotografias[indiceActual].titulo }}
-                </h3>
-              </div>
+        </div>
+
+        <!-- PANEL DE ACTIVIDADES -->
+
+        <aside class="galeria-panel">
+
+          <div class="panel-superior">
+
+            <span class="panel-etiqueta">
+              ESPACIOS DE ENCUENTRO
+            </span>
+
+            <span class="panel-acento"></span>
+
+          </div>
+
+          <div class="galeria-lista">
+
+            <div
+              v-for="(actividad, indice) in actividades"
+              :key="actividad"
+              class="galeria-actividad"
+            >
+
+              <span class="actividad-numero">
+                {{ String(indice + 1).padStart(2, '0') }}
+              </span>
+
+              <span class="actividad-titulo">
+                {{ actividad }}
+              </span>
+
+              <span class="actividad-flecha">
+                ↗
+              </span>
+
             </div>
-          </Transition>
 
-          <span class="galeria-decoracion"></span>
-
-        </div>
-
-        <!-- CONTROLES -->
-        <div class="galeria-controles">
-
-          <span class="galeria-contador">
-            {{ String(indiceActual + 1).padStart(2, '0') }}
-            <span>/</span>
-            {{ String(fotografias.length).padStart(2, '0') }}
-          </span>
-
-          <div class="galeria-indicadores">
-            <button
-              v-for="(foto, indice) in fotografias"
-              :key="foto.id"
-              :class="{ activo: indiceActual === indice }"
-              @click="seleccionar(indice)"
-              :aria-label="`Ver fotografía ${indice + 1}`"
-              :aria-current="indiceActual === indice ? 'true' : undefined"
-            ></button>
           </div>
 
-          <div class="galeria-flechas">
-            <button
-              @click="anterior"
-              aria-label="Fotografía anterior"
-            >
-              ←
-            </button>
+          <!-- PIE DEL PANEL -->
 
-            <button
-              @click="siguiente"
-              aria-label="Fotografía siguiente"
-            >
-              →
-            </button>
+          <div class="panel-decoracion">
+
+            <span class="decoracion-linea"></span>
+
+            <span class="decoracion-texto">
+              EXPERIENCIAS QUE SUMAN
+            </span>
+
           </div>
 
-        </div>
+        </aside>
 
       </div>
 
-      <!-- MINIATURAS -->
-      <div class="galeria-miniaturas">
+      <!-- FRASE DE CIERRE -->
 
-        <button
-          v-for="(foto, indice) in fotografias"
-          :key="foto.id"
-          class="miniatura"
-          :class="{ seleccionada: indiceActual === indice }"
-          @click="seleccionar(indice)"
-          :aria-label="`Seleccionar ${foto.titulo}`"
-        >
-          <img
-            :src="foto.imagen"
-            :alt="foto.titulo"
-            loading="lazy"
-          />
-        </button>
+      <div class="galeria-cierre">
+
+        <span class="cierre-linea"></span>
+
+        <p>
+          Cada paso cuenta.
+          <strong>Cada experiencia nos impulsa.</strong>
+        </p>
+
+        <span class="cierre-linea"></span>
 
       </div>
-
-      <p class="galeria-nota">
-        
-      </p>
 
     </div>
-     <Colaboracion />
+
+    <!-- COLABORACIONES -->
+
+    <Colaboracion />
+
   </section>
 </template>
 
 <style scoped>
-.seccion-galeria {
+
+/* ========================================
+   SECCIÓN GENERAL
+======================================== */
+
+.galeria-seccion {
   position: relative;
-  padding: 90px 5%;
-  background: #FFFFFF;
+  width: 100%;
+  padding: 105px 6%;
   overflow: hidden;
+  background: #FAF7F7;
+  color: #252525;
 }
 
 .galeria-contenedor {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1250px;
   margin: 0 auto;
 }
 
-/* ENCABEZADO */
+/* ========================================
+   ENCABEZADO
+======================================== */
 
 .galeria-encabezado {
-  max-width: 720px;
-  margin: 0 auto 55px;
+  max-width: 750px;
+  margin: 0 auto 60px;
   text-align: center;
 }
 
 .galeria-etiqueta {
   display: inline-block;
-  margin-bottom: 17px;
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
 }
 
 .galeria-encabezado h2 {
   margin: 0;
-  color: #252525;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 700;
-  line-height: 1.3;
+  color: var(--color-texto);
+  font-family: var(--fuente-marca);
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .galeria-encabezado h2 span {
   display: block;
-  color: #BF0000;
+  margin-top: 12px;
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
 }
 
-.galeria-encabezado p {
-  max-width: 560px;
-  margin: 18px auto 0;
-  color: #777777;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  line-height: 1.9;
+/* ========================================
+   DISTRIBUCIÓN PRINCIPAL
+======================================== */
+
+.galeria-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.75fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
-/* FOTOGRAFÍA PRINCIPAL */
-
-.galeria-carrusel {
-  max-width: 900px;
-  margin: 0 auto;
+.galeria-visor {
+  min-width: 0;
 }
+
+/* ========================================
+   FOTOGRAFÍA PRINCIPAL
+======================================== */
 
 .galeria-fotografia {
   position: relative;
-  padding: 0 15px 15px 0;
+  width: 100%;
+  height: 465px;
+  overflow: hidden;
+  background: #E8DADA;
+  border: 1px solid #E8DADA;
 }
 
 .fotografia-principal {
-  position: relative;
-  height: 480px;
-  overflow: hidden;
-  background: #F5EEEE;
-  border-radius: 4px;
-}
-
-.fotografia-principal img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
-.fotografia-overlay {
+/* ========================================
+   LOGOTIPO TRANSPARENTE
+======================================== */
+
+.fotografia-marca {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(30, 0, 0, .75),
-    transparent 65%
-  );
+  right: 22px;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Sin placa blanca */
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-.fotografia-informacion {
+.fotografia-logo {
+  display: block;
+  width: 115px;
+  max-height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
+
+/* ========================================
+   CONTADOR
+======================================== */
+
+.fotografia-contador {
   position: absolute;
-  left: 45px;
-  right: 30px;
-  bottom: 38px;
-}
-
-.fotografia-informacion span {
-  display: inline-block;
-  margin-bottom: 12px;
+  left: 22px;
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  background: rgba(30, 25, 25, 0.55);
   color: #FFFFFF;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-family: var(--fuente-principal);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(5px);
 }
 
-.fotografia-informacion h3 {
-  margin: 0;
-  color: #FFFFFF;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 700;
+.fotografia-contador i {
+  width: 17px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.75);
 }
 
-.galeria-decoracion {
-  position: absolute;
-  top: 15px;
-  right: 0;
-  bottom: 0;
-  left: 15px;
-  z-index: -1;
-  border: 2px solid #BF0000;
-}
-
-/* TRANSICIÓN */
+/* ========================================
+   TRANSICIÓN
+======================================== */
 
 .cambio-foto-enter-active,
 .cambio-foto-leave-active {
-  transition: opacity .3s ease;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
 }
 
-.cambio-foto-enter-from,
+.cambio-foto-enter-from {
+  opacity: 0;
+  transform: scale(1.025);
+}
+
 .cambio-foto-leave-to {
   opacity: 0;
+  transform: scale(0.985);
 }
 
-/* CONTROLES */
+/* ========================================
+   FLECHAS
+======================================== */
+
+.galeria-flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(191, 0, 0, 0.88);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.galeria-flecha:hover {
+  background: #990000;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.galeria-anterior {
+  left: 18px;
+}
+
+.galeria-siguiente {
+  right: 18px;
+}
+
+/* ========================================
+   INDICADORES
+======================================== */
 
 .galeria-controles {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 870px;
-  margin: 28px auto 0;
+  gap: 15px;
+  padding: 17px 2px;
+  border-bottom: 1px solid #E8DADA;
 }
 
-.galeria-contador {
-  color: #BF0000;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.galeria-contador span {
-  margin: 0 5px;
-  color: #BBBBBB;
+.galeria-control-etiqueta {
+  color: #777777;
+  font-family: var(--fuente-principal);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
 }
 
 .galeria-indicadores {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
 
 .galeria-indicadores button {
@@ -400,153 +566,379 @@ onUnmounted(() => {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #DDCACA;
+  background: #CCBDBD;
   cursor: pointer;
-  transition: all .3s ease;
+  transition: all 0.3s ease;
 }
 
 .galeria-indicadores button.activo {
-  width: 25px;
-  border-radius: 10px;
-  background: #BF0000;
+  width: 23px;
+  border-radius: 8px;
+  background: var(--color-principal);
 }
 
-.galeria-flechas {
-  display: flex;
-  gap: 10px;
-}
-
-.galeria-flechas button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #E8DADA;
-  border-radius: 50%;
-  background: #FFFFFF;
-  color: #BF0000;
-  font-size: 20px;
-  cursor: pointer;
-  transition: .3s ease;
-}
-
-.galeria-flechas button:hover {
-  color: #FFFFFF;
-  background: #BF0000;
-  border-color: #BF0000;
-}
-
-/* MINIATURAS */
+/* ========================================
+   MINIATURAS
+======================================== */
 
 .galeria-miniaturas {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
-  max-width: 870px;
-  margin: 28px auto 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 15px;
 }
 
 .miniatura {
   position: relative;
-  height: 85px;
+  height: 65px;
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
-  background: #F5EEEE;
+  background: #E8DADA;
   cursor: pointer;
-  opacity: .65;
-  transition: .3s ease;
+  opacity: 0.68;
+  transition:
+    opacity 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .miniatura img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.miniatura:hover,
-.miniatura.seleccionada {
-  border-color: #BF0000;
+.miniatura:hover {
   opacity: 1;
 }
 
-.galeria-nota {
-  margin: 22px 0 0;
+.miniatura.seleccionada {
+  border-color: var(--color-principal);
+  opacity: 1;
+}
+
+/* ========================================
+   PANEL LATERAL
+======================================== */
+
+.galeria-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 465px;
+  padding: 29px 27px 25px;
+  overflow: hidden;
+  border: 1px solid #E8DADA;
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(54, 30, 28, 0.045);
+}
+
+.panel-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #E8DADA;
+}
+
+.panel-etiqueta {
+  color: var(--color-principal);
+  font-family: var(--fuente-principal);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.panel-acento {
+  width: 27px;
+  height: 2px;
+  background: var(--color-principal);
+}
+
+/* ========================================
+   LISTA DE ACTIVIDADES
+======================================== */
+
+.galeria-lista {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.galeria-actividad {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  border-bottom: 1px solid #F0E9E9;
+  transition:
+    padding 0.25s ease,
+    background 0.25s ease;
+}
+
+.galeria-actividad:last-child {
+  border-bottom: none;
+}
+
+.galeria-actividad:hover {
+  padding-left: 5px;
+  background: #FCF9F9;
+}
+
+.actividad-numero {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #E8DADA;
+  border-radius: 50%;
   color: #999999;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-family: var(--fuente-principal);
+  font-size: 0.62rem;
+  font-weight: 600;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.galeria-actividad:hover .actividad-numero {
+  border-color: var(--color-principal);
+  background: var(--color-principal);
+  color: #FFFFFF;
+}
+
+.actividad-titulo {
+  color: #555555;
+  font-family: var(--fuente-principal);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.085em;
+  transition: color 0.25s ease;
+}
+
+.galeria-actividad:hover .actividad-titulo {
+  color: var(--color-principal);
+}
+
+.actividad-flecha {
+  color: #BF0000;
+  font-size: 0.95rem;
+  text-align: right;
+  opacity: 0.65;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.galeria-actividad:hover .actividad-flecha {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* ========================================
+   PIE DEL PANEL
+======================================== */
+
+.panel-decoracion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 19px;
+  border-top: 1px solid #E8DADA;
+}
+
+.decoracion-linea {
+  width: 32px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--color-principal);
+}
+
+.decoracion-texto {
+  color: #888888;
+  font-family: var(--fuente-principal);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ========================================
+   FRASE DE CIERRE
+======================================== */
+
+.galeria-cierre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin: 70px auto 0;
+}
+
+.galeria-cierre p {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-family: var(--fuente-marca);
+  font-size: 1.5rem;
   text-align: center;
 }
 
-/* RESPONSIVE */
+.galeria-cierre strong {
+  color: var(--color-principal);
+  font-weight: 600;
+}
 
-@media (max-width: 650px) {
-  .seccion-galeria {
-    padding: 65px 20px;
+.cierre-linea {
+  width: 55px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--color-principal);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 950px) {
+
+  .galeria-contenido {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .galeria-panel {
+    min-height: 420px;
+    padding: 25px 30px;
+  }
+
+  .galeria-actividad {
+    min-height: 52px;
+  }
+
+}
+
+/* ========================================
+   MÓVIL
+======================================== */
+
+@media (max-width: 600px) {
+
+  .galeria-seccion {
+    padding: 75px 5%;
   }
 
   .galeria-encabezado {
-    margin-bottom: 35px;
+    margin-bottom: 40px;
+  }
+
+  .galeria-etiqueta {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
   }
 
   .galeria-encabezado h2 {
-    font-size: 27px;
+    font-size: 2.5rem;
   }
 
-  .galeria-encabezado p {
-    font-size: 12px;
+  .galeria-encabezado h2 span {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
   }
 
   .galeria-fotografia {
-    padding: 0 9px 9px 0;
+    height: 350px;
   }
 
-  .fotografia-principal {
-    height: 340px;
+  .fotografia-marca {
+    right: 12px;
+    bottom: 12px;
   }
 
-  .fotografia-informacion {
-    left: 22px;
-    right: 15px;
-    bottom: 25px;
+  .fotografia-logo {
+    width: 90px;
+    max-height: 46px;
   }
 
-  .fotografia-informacion h3 {
-    font-size: 21px;
+  .fotografia-contador {
+    left: 12px;
+    bottom: 13px;
+    font-size: 0.62rem;
   }
 
-  .galeria-controles {
-    margin-top: 22px;
+  .galeria-flecha {
+    width: 37px;
+    height: 37px;
+    font-size: 0.75rem;
   }
 
-  .galeria-indicadores {
-    gap: 6px;
-  }
-
-  .galeria-flechas button {
-    width: 36px;
-    height: 36px;
+  .galeria-control-etiqueta {
+    font-size: 0.56rem;
+    letter-spacing: 0.09em;
   }
 
   .galeria-miniaturas {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-top: 22px;
   }
 
   .miniatura {
-    height: 75px;
+    height: 65px;
   }
+
+  .galeria-panel {
+    min-height: 415px;
+    padding: 23px 22px;
+  }
+
+  .galeria-actividad {
+    min-height: 52px;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+  }
+
+  .actividad-titulo {
+    font-size: 0.68rem;
+  }
+
+  .galeria-cierre {
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  .galeria-cierre p {
+    font-size: 1.2rem;
+  }
+
+  .cierre-linea {
+    width: 20px;
+  }
+
 }
+
+/* ========================================
+   MOVIMIENTO REDUCIDO
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .cambio-foto-enter-active,
   .cambio-foto-leave-active,
+  .galeria-flecha,
+  .miniatura,
   .galeria-indicadores button,
-  .galeria-flechas button,
-  .miniatura {
+  .galeria-actividad,
+  .actividad-numero,
+  .actividad-titulo,
+  .actividad-flecha {
     transition: none;
   }
+
 }
+
 </style>
+```
