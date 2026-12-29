@@ -2,7 +2,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
-
 import galeria1 from '../assets/images/galeria1.png'
 import galeria2 from '../assets/images/galeria2.png'
 import galeria3 from '../assets/images/galeria3.png'
