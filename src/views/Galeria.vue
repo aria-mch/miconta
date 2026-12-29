@@ -2,12 +2,12 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { gsap } from 'gsap'
-import galeria2 from '../assets/images/galeria2.png'
-import galeria3 from '../assets/images/galeria3.png'
-import galeria4 from '../assets/images/galeria10.png'
-import galeria5 from '../assets/images/foto4.jpeg'
-import galeria11 from '../assets/images/galeria11.png'
-import galeria9 from '../assets/images/galeria9.png'
+import galeria01 from '../assets/images/galeria01.png'
+import galeria02 from '../assets/images/galeria02.png'
+import galeria03 from '../assets/images/galeria03.jpeg'
+import galeria04 from '../assets/images/galeria04.png'
+import galeria05 from '../assets/images/galeria05.png'
+import galeria06 from '../assets/images/galeria06.png'
 import Colaboracion from './Colaboraciones.vue'
 
 /* ========================================
@@ -15,12 +15,12 @@ import Colaboracion from './Colaboraciones.vue'
 ======================================== */
 
 const fotografias = [
-  galeria9,
-  galeria4,
-  galeria5,
-  galeria2,
-  galeria11,
-  galeria3
+  galeria01,
+  galeria02,
+  galeria03,
+  galeria04,
+  galeria05,
+  galeria06
   
 ]
 
