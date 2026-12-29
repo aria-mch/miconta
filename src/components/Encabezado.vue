@@ -819,4 +819,60 @@ button {
     height: 0;
   }
 }
+/* ========================================
+   CELULAR EN POSICIÓN HORIZONTAL
+   NAVEGACIÓN CON BOTONES CIRCULARES
+======================================== */
+
+@media (min-width: 600px) and (max-width: 950px)
+  and (orientation: landscape)
+  and (max-height: 600px) {
+
+  .tablet-superior {
+    min-height: 65px;
+    padding: 4px 16px;
+  }
+
+  .tablet-logo {
+    width: 65px;
+    height: 45px;
+  }
+
+  .tablet-seccion strong {
+    font-size: 20px;
+  }
+
+  .navegacion-tablet {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 12px;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .tablet-enlace {
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .tablet-numero {
+    font-size: 11px;
+  }
+
+  .tablet-nombre {
+    display: none;
+  }
+}
 </style>
