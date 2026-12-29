@@ -971,4 +971,13 @@ onBeforeUnmount(() => {
     scroll-behavior: auto !important;
   }
 }
+@media (max-width: 480px) {
+  .centro-descripcion {
+    font-size: 0.72rem;
+    line-height: 1.2;
+    max-width: 85%;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+}
 </style>
