@@ -558,40 +558,67 @@ onUnmounted(() => {
    TABLET
 ======================================== */
 
-@media (max-width: 950px) {
+@media (min-width: 651px) and (max-width: 950px) {
 
   .seccion-perfil {
     padding: 75px 25px 85px;
   }
 
   .perfil-escenario {
+    width: 100%;
     max-width: 820px;
     height: 640px;
   }
 
+  /* FOTOGRAFÍA */
+
   .perfil-marco {
-    width: 380px;
-    height: 600px;
-    border-radius: 195px 195px 0 0;
+    width: clamp(300px, 44vw, 360px);
+    height: 580px;
+    padding: 9px;
+    border-radius: 190px 190px 0 0;
   }
 
   .perfil-fotografia {
-    border-radius: 185px 185px 0 0;
+    border-radius: 180px 180px 0 0;
   }
 
+  /* TARJETAS */
+
   .perfil-tarjeta {
-    width: 195px;
-    min-height: 265px;
-    padding: 20px 14px;
+    width: clamp(145px, 22vw, 175px);
+    min-height: 250px;
+    padding: 19px 10px 17px;
+    border-radius: 15px;
+  }
+
+  .tarjeta-numero {
+    font-size: .59rem;
+    letter-spacing: .11em;
+  }
+
+  .perfil-tarjeta svg {
+    width: 43px;
+    height: 43px;
+    margin: 14px 0 10px;
   }
 
   .perfil-tarjeta h3 {
-    font-size: .95rem;
+    font-size: .88rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
   }
 
   .perfil-tarjeta p {
-    font-size: .78rem;
+    font-size: .73rem;
+    line-height: 1.65;
   }
+
+  .tarjeta-linea {
+    width: 55px;
+  }
+
+  /* POSICIONES */
 
   .tarjeta-formacion,
   .tarjeta-experiencia {
@@ -603,9 +630,23 @@ onUnmounted(() => {
     top: 350px;
   }
 
+  .tarjeta-formacion,
+  .tarjeta-especializacion {
+    left: 0;
+  }
+
+  .tarjeta-experiencia,
+  .tarjeta-enfoque {
+    right: 0;
+  }
+
+  /* IDENTIFICACIÓN */
+
   .perfil-sello {
     bottom: -12px;
   }
+
+  /* DESCRIPCIÓN */
 
   .perfil-descripcion {
     margin-top: 75px;
@@ -799,5 +840,6 @@ onUnmounted(() => {
     transition: none !important;
   }
 }
+
 </style>
 ```
