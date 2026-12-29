@@ -800,4 +800,19 @@ const textoFechaSeleccionada = computed(() => {
     font-size: .7rem;
   }
 }
+/* ========================================
+   TABLET VERTICAL 1080 × 1920
+   CORREGIR ALTURA DE DISPONIBILIDAD
+======================================== */
+
+@media (min-width: 1001px) and (max-width: 1100px)
+  and (orientation: portrait) {
+
+  .seccion-disponibilidad {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

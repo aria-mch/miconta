@@ -26,9 +26,32 @@ function irASeccion(id) {
   const elemento = document.getElementById(id)
   if (!elemento) return
 
-  elemento.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
+  const esMovil = window.matchMedia('(max-width: 599px)').matches
+  const esTablet = window.matchMedia(
+    '(min-width: 600px) and (max-width: 1100px)'
+  ).matches
+
+  let alturaMenu = 0
+
+  if (esMovil) {
+    const menu = document.querySelector('.indice-movil')
+    alturaMenu = menu?.getBoundingClientRect().height || 0
+  } else if (esTablet) {
+    const menu = document.querySelector('.indice-tablet')
+    alturaMenu = menu?.getBoundingClientRect().height || 0
+  }
+
+  const margen = 12
+
+  const posicion =
+    elemento.getBoundingClientRect().top +
+    window.scrollY -
+    alturaMenu -
+    margen
+
+  window.scrollTo({
+    top: Math.max(0, posicion),
+    behavior: 'smooth'
   })
 }
 

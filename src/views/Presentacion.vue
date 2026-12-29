@@ -1,5 +1,4 @@
-﻿
-<script setup>
+﻿<script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import logoSitio from '../assets/images/logo-sitioB.png'
 
@@ -1413,5 +1412,274 @@ onUnmounted(() => {
   width: 100%;
   text-align: center;
 }
+/* ========================================
+   TABLET VERTICAL 1080 × 1920
+   AJUSTE DE ESPACIOS VERTICALES
+======================================== */
 
+@media (min-width: 1001px) and (max-width: 1100px)
+  and (orientation: portrait) {
+
+  .presentacion {
+    min-height: auto;
+    height: auto;
+  }
+
+  .presentacion-contenido {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .presentacion-texto h1 {
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+
+  .presentacion-texto p {
+    margin-top: 18px;
+  }
+
+  .presentacion-firma {
+    margin-top: 25px;
+  }
+
+  .presentacion-grafico {
+    min-height: 420px;
+  }
+}
+/* ========================================
+   PANTALLA GRANDE 1920 × 1080
+======================================== */
+
+@media (min-width: 1500px) and (min-height: 900px) {
+
+  .presentacion-contenido {
+    max-width: 1700px;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 100px;
+    padding: 80px 7%;
+  }
+
+  .presentacion-texto {
+    max-width: 780px;
+  }
+
+  .presentacion-texto h1 {
+    font-size: 76px;
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+
+  .concepto-animado {
+    font-size: 30px;
+    min-height: 45px;
+  }
+
+  .presentacion-texto p {
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 2;
+    margin-top: 28px;
+  }
+
+  .presentacion-firma {
+    margin-top: 42px;
+  }
+
+  .presentacion-grafico {
+    min-height: 620px;
+  }
+
+  .orbita-externa {
+    width: 510px;
+    height: 510px;
+  }
+
+  .orbita-media {
+    width: 410px;
+    height: 410px;
+  }
+
+  .orbita-interna {
+    width: 310px;
+    height: 310px;
+  }
+
+  .grafico-logo {
+    width: 280px;
+    height: 330px;
+  }
+
+  .grafico-rayo {
+    width: 68px;
+    height: 110px;
+    left: calc(50% + 105px);
+  }
+
+  .grafico-iniciales {
+    bottom: 15px;
+  }
+
+  .grafico-iniciales span:first-child {
+    font-size: 30px;
+    letter-spacing: 5px;
+  }
+
+  .grafico-iniciales span:last-child {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  .circulo-grande {
+    width: 950px;
+    height: 950px;
+    right: -280px;
+  }
+
+  .circulo-mediano {
+    width: 730px;
+    height: 730px;
+    right: -190px;
+  }
+
+  .circulo-pequeno {
+    width: 520px;
+    height: 520px;
+    right: -85px;
+  }
+
+  .fondo-brillo {
+    width: 800px;
+    height: 800px;
+    right: -250px;
+  }
+}
+/* ========================================
+   TABLETS
+   AJUSTE DE ESPACIOS
+======================================== */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .presentacion {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+  .presentacion-contenido {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .presentacion-texto h1 {
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+
+  .presentacion-texto p {
+    margin-top: 18px;
+  }
+
+  .presentacion-firma {
+    margin-top: 25px;
+  }
+
+  .presentacion-grafico {
+    min-height: 350px;
+  }
+}
+
+
+/* AJUSTE SUPERIOR EN PANTALLAS HORIZONTALES Y MÓVILES */
+
+@media (max-width: 700px),
+       (min-width: 701px) and (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+
+  .presentacion {
+    margin-top: -106px !important;
+  }
+
+}
+/* ========================================
+   PANTALLAS HORIZONTALES
+======================================== */
+
+@media (max-width: 950px) and (orientation: landscape) {
+
+  .presentacion {
+    margin-top: -106px !important;
+  }
+
+  .presentacion-contenido {
+    grid-template-columns: 1.1fr .9fr;
+    padding: 25px 5%;
+    gap: 12px;
+  }
+
+  .presentacion-texto h1 {
+    font-size: clamp(30px, 4.5vw, 44px);
+    margin: 0 0 10px;
+    line-height: 1;
+  }
+
+  .concepto-animado {
+    font-size: clamp(16px, 2vw, 20px);
+    min-height: 25px;
+  }
+
+  .presentacion-texto p {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .presentacion-firma {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .presentacion-grafico {
+    min-height: 240px;
+  }
+
+  .orbita-externa {
+    width: 220px;
+    height: 220px;
+  }
+
+  .orbita-media {
+    width: 175px;
+    height: 175px;
+  }
+
+  .orbita-interna {
+    width: 130px;
+    height: 130px;
+  }
+
+  .grafico-logo {
+    width: 125px;
+    height: 150px;
+  }
+
+  .grafico-rayo {
+    width: 34px;
+    height: 55px;
+    left: calc(50% + 43px);
+  }
+
+  .grafico-iniciales {
+    bottom: 0;
+  }
+
+  .grafico-iniciales span:first-child {
+    font-size: 16px;
+  }
+
+  .grafico-iniciales span:last-child {
+    font-size: 7px;
+  }
+
+}
 </style>

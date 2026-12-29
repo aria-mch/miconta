@@ -763,44 +763,191 @@ onBeforeUnmount(() => {
   opacity: .5;
 }
 
+
 /* =========================================
-   TABLET
+   RESPONSIVE
 ========================================= */
 
-@media (max-width: 950px) {
+/* PANTALLAS GRANDES: 1500 px en adelante */
+@media (min-width: 1800px) {
   .seccion-tramites {
-    padding: 80px 5% 85px;
+    padding: 105px 5% 110px;
+  }
+
+  .tramites-contenido {
+    max-width: 1580px;
+  }
+
+  .tramites-encabezado {
+    max-width: 900px;
+    margin-bottom: 68px;
+  }
+
+  .tramites-encabezado h2 {
+    font-size: clamp(3.5rem, 3.5vw, 4.5rem);
+  }
+
+  .tramites-encabezado p {
+    max-width: 600px;
+    font-size: 1rem;
+  }
+
+  .tramites-grid {
+    gap: 28px;
+  }
+
+  .tramite-card {
+    min-height: 300px;
+    padding: 32px 30px 42px;
+  }
+
+  .tramite-superior {
+    margin-bottom: 28px;
+  }
+
+  .tramite-icono {
+    width: 60px;
+    height: 60px;
+  }
+
+  .tramite-icono svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tramite-categoria {
+    font-size: 11px;
+  }
+
+  .tramite-card h3 {
+    font-size: 21px;
+  }
+
+  .tramite-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .tramites-cierre {
+    margin-top: 58px;
+  }
+
+  .tramites-cierre p {
+    font-size: 0.95rem;
+  }
+}
+
+/* LAPTOP Y ESCRITORIOS MEDIANOS */
+@media (min-width: 951px) and (max-width: 1499px) {
+  .seccion-tramites {
+    padding: 85px 5% 90px;
+  }
+
+  .tramites-contenido {
+    max-width: 1250px;
+  }
+
+  .tramites-grid {
+    gap: 20px;
+  }
+
+  .tramite-card {
+    padding: 25px 22px 35px;
+  }
+
+  .tramite-card h3 {
+    font-size: 18px;
+  }
+
+  .tramite-card p {
+    font-size: 0.84rem;
+  }
+}
+
+/* TABLET */
+@media (min-width: 601px) and (max-width: 950px) {
+  .seccion-tramites {
+    padding: 75px 5% 80px;
+  }
+
+  .tramites-contenido {
+    max-width: 760px;
+  }
+
+  .tramites-encabezado {
+    max-width: 650px;
+    margin-bottom: 42px;
+  }
+
+  .tramites-encabezado h2 {
+    font-size: clamp(2.5rem, 5vw, 3.2rem);
+  }
+
+  .tramites-encabezado p {
+    max-width: 540px;
+    font-size: 0.85rem;
   }
 
   .tramites-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 19px;
+    gap: 18px;
   }
 
   .tramite-card {
-    min-height: 255px;
-    padding: 25px 23px 34px;
+    min-height: 265px;
+    padding: 23px 20px 34px;
+  }
+
+  .tramite-superior {
+    margin-bottom: 19px;
+  }
+
+  .tramite-icono {
+    width: 49px;
+    height: 49px;
+  }
+
+  .tramite-icono svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .tramite-categoria {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .tramite-card h3 {
+    font-size: 17px;
+  }
+
+  .tramite-card p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .tramites-cierre {
+    margin-top: 38px;
   }
 }
 
-/* =========================================
-   MÓVIL
-========================================= */
-
+/* MÓVIL */
 @media (max-width: 600px) {
-  .tramites-etiqueta {
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    gap: 8px;
+  .seccion-tramites {
+    padding: 65px 6% 70px;
+  }
+
+  .tramites-contenido {
+    width: 100%;
   }
 
   .tramites-encabezado {
-    margin-bottom: 36px;
+    margin-bottom: 34px;
   }
 
   .tramites-etiqueta {
     font-size: 9px;
-    letter-spacing: 1.7px;
+    letter-spacing: 1.4px;
     gap: 8px;
   }
 
@@ -809,14 +956,14 @@ onBeforeUnmount(() => {
   }
 
   .tramites-encabezado h2 {
-    font-size: 2.5rem;
-    line-height: 1.05;
+    font-size: clamp(2.1rem, 8vw, 2.6rem);
+    line-height: 1.08;
   }
 
- .tramites-encabezado p {
-    margin-top: 14px;
-    font-size: 0.88rem;
-    line-height: 1.75;
+  .tramites-encabezado p {
+    margin-top: 15px;
+    font-size: 0.82rem;
+    line-height: 1.7;
   }
 
   .tramites-grid {
@@ -845,13 +992,19 @@ onBeforeUnmount(() => {
     height: 24px;
   }
 
+  .tramite-categoria {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
   .tramite-card h3 {
     font-size: 18px;
   }
 
   .tramite-card p {
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    text-align: left;
   }
 
   .tramites-cierre {
@@ -860,7 +1013,8 @@ onBeforeUnmount(() => {
   }
 
   .tramites-cierre p {
-    font-size: 11px;
+    font-size: 0.75rem;
+    line-height: 1.7;
   }
 
   .cierre-decoracion {
@@ -876,10 +1030,31 @@ onBeforeUnmount(() => {
   }
 }
 
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 380px) {
+  .seccion-tramites {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
 
+  .tramites-encabezado h2 {
+    font-size: 2rem;
+  }
+
+  .tramite-card {
+    padding: 20px 17px 29px;
+  }
+
+  .tramite-card h3 {
+    font-size: 17px;
+  }
+
+  .tramite-card p {
+    font-size: 0.76rem;
+  }
+}
+
+/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   .tramite-card {
     opacity: 1;
@@ -894,4 +1069,5 @@ onBeforeUnmount(() => {
     transition: none;
   }
 }
+
 </style>

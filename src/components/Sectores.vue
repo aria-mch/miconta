@@ -1297,4 +1297,173 @@ onBeforeUnmount(() => {
   text-align: justify;
   text-justify: inter-word;
 }
+
+/* ========================================
+   PANTALLA HORIZONTAL 1138 × 712
+======================================== */
+
+@media (min-width: 1101px) and (max-width: 1499px) and (max-height: 800px) {
+
+  .nucleo-sectores {
+    left: -250px;
+    width: 500px;
+    height: 500px;
+  }
+
+  .nucleo-anillo-uno {
+    width: 450px;
+    height: 450px;
+  }
+
+  .nucleo-anillo-dos {
+    width: 390px;
+    height: 390px;
+  }
+
+  .nucleo-anillo-tres {
+    width: 330px;
+    height: 330px;
+  }
+
+  .nucleo-marcas span:nth-child(1) {
+    transform: translateY(-240px);
+  }
+
+  .nucleo-marcas span:nth-child(2) {
+    transform: translateX(240px);
+  }
+
+  .nucleo-marcas span:nth-child(3) {
+    transform: translateY(240px);
+  }
+
+  .nucleo-marcas span:nth-child(4) {
+    transform: translateX(-240px);
+  }
+}
+/* ========================================
+   ESCRITORIO GRANDE
+   1920 × 1080
+======================================== */
+
+@media (min-width: 1800px) and (min-height: 801px) {
+
+  .seccion-sectores {
+    padding: 65px 0 45px;
+  }
+
+  .encabezado-sectores {
+    max-width: 1100px;
+    margin-bottom: 35px;
+  }
+
+  .encabezado-sectores h2 {
+    font-size: 3.6rem;
+  }
+
+  .encabezado-sectores p {
+    max-width: 750px;
+    font-size: .95rem;
+    margin-top: 18px;
+  }
+
+  .linea-encabezado {
+    margin-top: 18px;
+  }
+
+  .composicion-sectores {
+    min-height: 850px;
+  }
+
+  /* NÚCLEO CENTRAL */
+
+  .nucleo-sectores {
+    left: -325px;
+    width: 650px;
+    height: 650px;
+  }
+
+  .nucleo-anillo-uno {
+    width: 590px;
+    height: 590px;
+  }
+
+  .nucleo-anillo-dos {
+    width: 520px;
+    height: 520px;
+  }
+
+  .nucleo-anillo-tres {
+    width: 440px;
+    height: 440px;
+  }
+
+  .nucleo-marcas span:nth-child(1) {
+    transform: translateY(-310px);
+  }
+
+  .nucleo-marcas span:nth-child(2) {
+    transform: translateX(310px);
+  }
+
+  .nucleo-marcas span:nth-child(3) {
+    transform: translateY(310px);
+  }
+
+  .nucleo-marcas span:nth-child(4) {
+    transform: translateX(-310px);
+  }
+
+  .nucleo-centro {
+    right: 34px;
+    width: 190px;
+  }
+
+  /* LISTA DE SECTORES */
+
+  .lista-sectores {
+    width: 73%;
+    padding-right: 7%;
+    grid-template-rows: repeat(8, minmax(105px, auto));
+  }
+
+  .sector-radial {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 25px;
+    padding: 9px 0;
+  }
+
+  .icono-sector {
+    width: 70px;
+    height: 70px;
+  }
+
+  .icono-sector > div {
+    width: 38px;
+    height: 38px;
+  }
+
+  .informacion-sector {
+    max-width: 1050px;
+  }
+
+  .informacion-sector h3 {
+    font-size: 1.15rem;
+  }
+
+  .informacion-sector p {
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .numero-etiqueta {
+    margin-bottom: 4px;
+    font-size: .65rem;
+  }
+
+  .cierre-sectores {
+    margin-top: 25px;
+    padding-top: 16px;
+  }
+}
 </style>

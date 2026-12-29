@@ -1416,39 +1416,372 @@ onUnmounted(() => {
   letter-spacing: 0.12em;
 }
 
-/* TABLET */
-@media (max-width: 850px) {
+/* =========================================
+   PANTALLAS AMPLIAS
+   ========================================= */
+
+@media (min-width: 1800px) {
+
   .seccion-estadisticas {
-    padding: 90px 6%;
+    padding: 125px 7% 100px;
+  }
+
+  .contenido-estadisticas {
+    max-width: 1800px;
+  }
+
+  .encabezado-estadisticas {
+    max-width: 750px;
+    margin-bottom: 65px;
+  }
+
+  .encabezado-estadisticas h2 {
+    font-size: 4rem;
+  }
+
+  .encabezado-estadisticas p {
+    max-width: 530px;
+    font-size: 1rem;
   }
 
   .composicion-estadisticas {
-    grid-template-columns: 1fr 0.85fr;
-    gap: 18px;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 30px;
+  }
+
+  .indicador-principal,
+  .indicador-secundario {
+    min-height: 340px;
   }
 
   .indicador-principal {
-    padding: 30px;
+    padding: 42px 48px;
   }
 
   .indicador-secundario {
-    padding: 28px;
+    padding: 38px;
+  }
+
+  .indicador-cifra {
+    font-size: clamp(4.5rem, 5vw, 5.6rem);
+  }
+
+  .indicador-secundario-cifra {
+    font-size: 4rem;
   }
 
   .indicador-record {
-    padding: 28px;
+    min-height: 125px;
+    padding: 32px 45px;
+  }
+
+  .record-cifra {
+    font-size: 4rem;
   }
 
   .seccion-clientes {
-    padding: 65px 0 30px;
+    padding: 100px 0 45px;
+  }
+
+  .contenido-clientes {
+    max-width: 1500px;
+  }
+
+  .encabezado-clientes {
+    margin-bottom: 50px;
+  }
+
+  .tarjeta-cliente {
+    width: 370px;
+  }
+
+  .grupo-testimonios {
+    gap: 26px;
+    padding-right: 26px;
+  }
+}
+
+
+/* =========================================
+   LAPTOP
+   ========================================= */
+
+@media (min-width: 1101px) and (max-width: 1499px) {
+
+  .seccion-estadisticas {
+    padding: 75px 5% 70px;
+  }
+
+  .contenido-estadisticas {
+    width: 100%;
+    max-width: 1250px;
+  }
+
+  .encabezado-estadisticas {
+    max-width: 650px;
+    margin-bottom: 40px;
+  }
+
+  .etiqueta-estadisticas {
+    margin-bottom: 14px;
+    font-size: 0.7rem;
+  }
+
+  .encabezado-estadisticas h2 {
+    font-size: clamp(2.5rem, 3.8vw, 3.2rem);
+  }
+
+  .encabezado-estadisticas p {
+    max-width: 450px;
+    margin-top: 17px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .composicion-estadisticas {
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 18px;
+  }
+
+  .indicador-principal,
+  .indicador-secundario {
+    min-height: 250px;
+  }
+
+  .indicador-principal {
+    padding: 27px 28px;
+    border-top-right-radius: 65px;
+  }
+
+  .indicador-secundario {
+    padding: 25px 24px;
+    border-top-left-radius: 65px;
+  }
+
+  .indicador-cifra {
+    margin: 18px 0;
+    font-size: clamp(3rem, 4.2vw, 4.1rem);
+  }
+
+  .indicador-secundario-cifra {
+    font-size: clamp(2.5rem, 3.2vw, 3.2rem);
+  }
+
+  .indicador-pie {
+    font-size: 0.75rem;
+  }
+
+  .indicador-secundario-cabecera {
+    font-size: 0.65rem;
+  }
+
+  .indicador-secundario p {
+    font-size: 0.76rem;
+  }
+
+  .indicador-record {
+    min-height: 115px;
+    gap: 22px;
+    margin-top: 2px;
+    padding: 22px 28px;
+  }
+
+  .record-cabecera {
+    font-size: 0.68rem;
+  }
+
+  .record-titulo {
+    font-size: 0.65rem;
+  }
+
+  .record-cifra {
+    font-size: clamp(2.7rem, 3.4vw, 3.3rem);
+  }
+
+  .record-contenido p {
+    font-size: 0.7rem;
+  }
+
+  .cierre-estadisticas {
+    margin-top: 42px;
+  }
+
+  .cierre-estadisticas p {
+    font-size: 1.2rem;
+  }
+
+  .seccion-clientes {
+    padding: 70px 0 30px;
+  }
+
+  .contenido-clientes {
+    max-width: 1250px;
   }
 
   .encabezado-clientes {
     margin-bottom: 35px;
   }
 
+  .encabezado-clientes h2 {
+    font-size: clamp(2.5rem, 3.5vw, 3.1rem);
+  }
+
+  .tarjeta-cliente {
+    width: 330px;
+  }
+
+  .grupo-testimonios {
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .galeria-pista {
+    animation-duration: 38s;
+  }
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .seccion-estadisticas {
+    padding: 85px 6% 70px;
+  }
+
+  .contenido-estadisticas {
+    width: 100%;
+    max-width: 950px;
+  }
+
+  .encabezado-estadisticas {
+    max-width: 620px;
+    margin-bottom: 42px;
+  }
+
+  .etiqueta-estadisticas {
+    font-size: 0.7rem;
+  }
+
+  .encabezado-estadisticas h2 {
+    font-size: clamp(2.7rem, 5vw, 3.3rem);
+  }
+
+  .encabezado-estadisticas p {
+    max-width: 470px;
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+
+  .composicion-estadisticas {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 16px;
+  }
+
+  .indicador-principal,
+  .indicador-secundario {
+    min-height: 260px;
+  }
+
+  .indicador-principal {
+    padding: 26px 24px;
+    border-top-right-radius: 60px;
+  }
+
+  .indicador-secundario {
+    padding: 24px 20px;
+    border-top-left-radius: 60px;
+  }
+
+  .indicador-etiqueta {
+    font-size: 0.65rem;
+  }
+
+  .indicador-periodo {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .indicador-cifra {
+    font-size: clamp(2.8rem, 5.2vw, 3.8rem);
+  }
+
+  .indicador-pie {
+    font-size: 0.72rem;
+  }
+
+  .indicador-secundario-cabecera {
+    font-size: 0.62rem;
+  }
+
+  .indicador-secundario-cifra {
+    font-size: clamp(2.3rem, 4vw, 2.9rem);
+  }
+
+  .indicador-secundario p {
+    font-size: 0.74rem;
+  }
+
+  .indicador-record {
+    min-height: 110px;
+    padding: 22px 25px;
+  }
+
+  .record-cabecera {
+    font-size: 0.65rem;
+  }
+
+  .record-titulo {
+    font-size: 0.63rem;
+  }
+
+  .record-cifra {
+    font-size: clamp(2.5rem, 4vw, 3.2rem);
+  }
+
+  .record-contenido p {
+    font-size: 0.68rem;
+  }
+
+  .cierre-estadisticas {
+    gap: 15px;
+    margin-top: 40px;
+  }
+
+  .cierre-estadisticas p {
+    font-size: 1.2rem;
+  }
+
+  .seccion-clientes {
+    padding: 65px 0 30px;
+  }
+
+  .contenido-clientes {
+    max-width: 950px;
+  }
+
+  .encabezado-clientes {
+    margin-bottom: 35px;
+    padding: 0 20px;
+  }
+
+  .encabezado-clientes h2 {
+    font-size: clamp(2.5rem, 4.5vw, 3.1rem);
+  }
+
+  .encabezado-clientes p {
+    font-size: 0.84rem;
+  }
+
   .tarjeta-cliente {
     width: 310px;
+  }
+
+  .grupo-testimonios {
+    gap: 18px;
+    padding-right: 18px;
   }
 
   .galeria-pista {
@@ -1456,52 +1789,96 @@ onUnmounted(() => {
   }
 }
 
-/* MÓVIL */
-@media (max-width: 600px) {
+
+/* =========================================
+   TABLET PEQUEÑA Y MÓVIL
+   ========================================= */
+
+@media (max-width: 700px) {
+
   .seccion-estadisticas {
-    padding: 75px 6%;
+    padding: 75px 6% 55px;
+  }
+
+  .contenido-estadisticas {
+    width: 100%;
   }
 
   .encabezado-estadisticas {
-    margin-bottom: 42px;
+    margin-bottom: 38px;
+  }
+
+  .etiqueta-estadisticas {
+    margin-bottom: 14px;
+    font-size: 0.66rem;
   }
 
   .encabezado-estadisticas h2 {
-    font-size: 2.5rem;
+    font-size: clamp(2.4rem, 8vw, 2.8rem);
+  }
+
+  .encabezado-estadisticas p {
+    margin-top: 17px;
+    font-size: 0.82rem;
+    line-height: 1.7;
   }
 
   .composicion-estadisticas {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .indicador-principal {
-    min-height: 260px;
-    padding: 28px 24px;
-    border-top-right-radius: 65px;
+    min-height: 250px;
+    padding: 26px 23px;
+    border-top-right-radius: 60px;
   }
 
   .indicador-cifra {
-    font-size: clamp(2.8rem, 12vw, 4rem);
+    margin: 20px 0;
+    font-size: clamp(2.8rem, 11vw, 3.8rem);
+  }
+
+  .indicador-etiqueta {
+    font-size: 0.64rem;
+  }
+
+  .indicador-pie {
+    font-size: 0.72rem;
   }
 
   .indicador-secundario {
-    min-height: 230px;
-    padding: 28px 24px;
-    border-top-left-radius: 65px;
+    min-height: 220px;
+    padding: 25px 23px;
+    border-top-left-radius: 60px;
+  }
+
+  .indicador-secundario-cabecera {
+    font-size: 0.64rem;
   }
 
   .indicador-secundario-cifra {
-    font-size: 3.3rem;
+    font-size: clamp(2.6rem, 10vw, 3.2rem);
+  }
+
+  .indicador-secundario p {
+    font-size: 0.76rem;
   }
 
   .indicador-record {
     grid-column: auto;
+    min-height: 135px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-    padding: 27px 24px;
-    border-top-right-radius: 45px;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 0;
+    padding: 24px 22px;
+    border-top-right-radius: 40px;
+  }
+
+  .record-cabecera {
+    font-size: 0.65rem;
   }
 
   .record-contenido {
@@ -1509,18 +1886,26 @@ onUnmounted(() => {
     text-align: left;
   }
 
+  .record-titulo {
+    font-size: 0.62rem;
+  }
+
   .record-cifra {
     justify-content: flex-start;
-    font-size: 3rem;
+    font-size: clamp(2.6rem, 10vw, 3.1rem);
+  }
+
+  .record-contenido p {
+    font-size: 0.7rem;
   }
 
   .cierre-estadisticas {
-    gap: 12px;
-    margin-top: 38px;
+    gap: 10px;
+    margin-top: 35px;
   }
 
   .cierre-estadisticas p {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .cierre-linea {
@@ -1528,21 +1913,34 @@ onUnmounted(() => {
     flex-shrink: 0;
   }
 
+  /* EXPERIENCIAS */
+
   .seccion-clientes {
     padding: 55px 0 25px;
   }
 
+  .contenido-clientes {
+    max-width: 100%;
+  }
+
   .encabezado-clientes {
     margin-bottom: 30px;
-    padding: 0 7%;
+    padding: 0 6%;
+  }
+
+  .etiqueta-clientes {
+    margin-bottom: 14px;
+    font-size: 0.65rem;
   }
 
   .encabezado-clientes h2 {
-    font-size: 2.35rem;
+    font-size: clamp(2.2rem, 7.5vw, 2.6rem);
   }
 
   .encabezado-clientes p {
-    font-size: 0.82rem;
+    margin-top: 15px;
+    font-size: 0.8rem;
+    line-height: 1.7;
   }
 
   .tarjeta-cliente {
@@ -1566,7 +1964,73 @@ onUnmounted(() => {
     font-size: 2.15rem;
   }
 }
-/* UNIFICACIÓN TIPOGRÁFICA */
+
+
+/* =========================================
+   MÓVIL PEQUEÑO
+   ========================================= */
+
+@media (max-width: 380px) {
+
+  .seccion-estadisticas {
+    padding: 65px 5% 45px;
+  }
+
+  .encabezado-estadisticas h2 {
+    font-size: 2.25rem;
+  }
+
+  .indicador-principal {
+    padding: 23px 19px;
+  }
+
+  .indicador-cifra {
+    font-size: 2.65rem;
+  }
+
+  .indicador-secundario {
+    padding: 22px 19px;
+  }
+
+  .indicador-secundario-cifra {
+    font-size: 2.5rem;
+  }
+
+  .indicador-record {
+    padding: 22px 19px;
+  }
+
+  .record-cifra {
+    font-size: 2.5rem;
+  }
+
+  .cierre-estadisticas p {
+    font-size: 1rem;
+  }
+
+  .encabezado-clientes h2 {
+    font-size: 2.1rem;
+  }
+
+  .tarjeta-cliente {
+    width: 270px;
+  }
+
+  .publicacion-acciones {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .acciones-izquierda {
+    gap: 13px;
+  }
+}
+
+
+/* =========================================
+   UNIFICACIÓN TIPOGRÁFICA
+   ========================================= */
+
 .encabezado-estadisticas p,
 .encabezado-clientes p {
   font-family: var(--fuente-principal);
@@ -1589,8 +2053,14 @@ onUnmounted(() => {
 .publicacion-fecha {
   font-family: var(--fuente-principal);
 }
-/* ACCESIBILIDAD */
+
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
   .indicador-record,
   .tarjeta-cliente,
   .publicacion-acciones svg {
@@ -1601,4 +2071,5 @@ onUnmounted(() => {
     animation: none;
   }
 }
+
 </style>

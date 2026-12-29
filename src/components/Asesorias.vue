@@ -798,45 +798,201 @@ onBeforeUnmount(() => {
   opacity: .5;
 }
 
-/* TABLET */
-@media (max-width: 950px) and (min-width: 651px) {
+
+/* ========================================
+   MONITOR AMPLIO — 1500px EN ADELANTE
+======================================== */
+
+@media (min-width: 1800px) {
+  .asesorias {
+    padding: 55px 4% 85px;
+  }
+
+  .contenido-asesorias {
+    max-width: 1550px;
+  }
+
+  .intro-asesorias {
+    max-width: 850px;
+    margin-bottom: 40px;
+  }
+
+  .intro-asesorias h2 {
+    font-size: 4.2rem;
+  }
+
+  .intro-asesorias p {
+    max-width: 600px;
+    font-size: 1rem;
+  }
+
   .universo-asesorias {
-    height: 650px;
-    transform: scale(.9);
-    transform-origin: top center;
-    margin-bottom: -65px;
+    height: 680px;
+  }
+
+  .orbita-externa {
+    width: 600px;
+    height: 600px;
+  }
+
+  .orbita-media {
+    width: 465px;
+    height: 465px;
+  }
+
+  .orbita-interna {
+    width: 320px;
+    height: 320px;
   }
 
   .nodo {
-    width: 255px;
-    min-height: 105px;
-    padding: 13px 15px;
-    gap: 11px;
+    width: 330px;
+    min-height: 125px;
+    padding: 19px 22px;
+    gap: 17px;
+  }
+
+  .nodo-icono {
+    width: 60px;
+    height: 60px;
+  }
+
+  .nodo-icono svg {
+    width: 30px;
+    height: 30px;
   }
 
   .nodo h3 {
-    font-size: 17px;
+    font-size: 21px;
   }
 
   .nodo p {
-    font-size: 11px;
+    font-size: 13px;
+  }
+
+  .nodo-categoria {
+    font-size: 10px;
   }
 
   .nodo-personalizada,
   .nodo-actualizacion {
-    left: 2%;
+    left: 7%;
   }
 
   .nodo-grupales,
   .nodo-institucionales {
-    right: 2%;
+    right: 7%;
+  }
+
+  .pie-asesorias {
+    margin-top: 20px;
   }
 }
 
-/* CELULAR */
-@media (max-width: 650px) {
+/* ========================================
+   LAPTOP — 1101px A 1499px
+======================================== */
+
+@media (min-width: 1101px) and (max-width: 1499px) {
+  .contenido-asesorias {
+    max-width: 1300px;
+  }
+
+  .universo-asesorias {
+    height: 610px;
+  }
+
+  .nodo {
+    width: 300px;
+  }
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
+    left: 3%;
+  }
+
+  .nodo-grupales,
+  .nodo-institucionales {
+    right: 3%;
+  }
+}
+
+/* ========================================
+   TABLET HORIZONTAL — 951px A 1100px
+======================================== */
+
+@media (min-width: 951px) and (max-width: 1100px) {
   .asesorias {
-    padding: 65px 20px 55px;
+    padding: 45px 3% 65px;
+  }
+
+  .universo-asesorias {
+    height: 560px;
+  }
+
+  .orbita-externa {
+    width: 470px;
+    height: 470px;
+  }
+
+  .orbita-media {
+    width: 370px;
+    height: 370px;
+  }
+
+  .orbita-interna {
+    width: 260px;
+    height: 260px;
+  }
+
+  .nodo {
+    width: 250px;
+    min-height: 105px;
+    padding: 13px 14px;
+    gap: 10px;
+  }
+
+  .nodo-icono {
+    width: 45px;
+    height: 45px;
+  }
+
+  .nodo-icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .nodo h3 {
+    font-size: 16px;
+  }
+
+  .nodo p {
+    font-size: 10px;
+  }
+
+  .nodo-categoria {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
+    left: 1%;
+  }
+
+  .nodo-grupales,
+  .nodo-institucionales {
+    right: 1%;
+  }
+}
+
+/* ========================================
+   TABLET — 651px A 950px
+======================================== */
+
+@media (min-width: 651px) and (max-width: 950px) {
+  .asesorias {
+    padding: 50px 25px 65px;
   }
 
   .intro-asesorias {
@@ -844,23 +1000,136 @@ onBeforeUnmount(() => {
   }
 
   .intro-asesorias h2 {
-  font-size: 2.5rem;
+    font-size: 3rem;
+  }
+
+  .intro-asesorias p {
+    font-size: .86rem;
+  }
+
+  .universo-asesorias {
+    height: 620px;
+    transform: none;
+    margin-bottom: 0;
+  }
+
+  .orbita-externa {
+    width: 390px;
+    height: 390px;
+  }
+
+  .orbita-media {
+    width: 310px;
+    height: 310px;
+  }
+
+  .orbita-interna {
+    width: 225px;
+    height: 225px;
+  }
+
+  .centro-asesorias {
+    width: 145px;
+    height: 145px;
+  }
+
+  .centro-monograma {
+    font-size: 48px;
+  }
+
+  .nodo {
+    width: 245px;
+    min-height: 105px;
+    padding: 12px 13px;
+    gap: 9px;
+  }
+
+  .nodo-icono {
+    width: 43px;
+    height: 43px;
+  }
+
+  .nodo-icono svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nodo h3 {
+    font-size: 15px;
+  }
+
+  .nodo p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .nodo-categoria {
+    font-size: 8px;
+    letter-spacing: .4px;
+  }
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
+    left: 0;
+  }
+
+  .nodo-grupales,
+  .nodo-institucionales {
+    right: 0;
+  }
+
+  .pie-asesorias {
+    margin-top: 10px;
+  }
 }
 
-.intro-asesorias p {
-  font-size: 0.88rem;
-  line-height: 1.75;
-}
+/* ========================================
+   CELULAR — HASTA 650px
+======================================== */
+
+@media (max-width: 650px) {
+  .asesorias {
+    padding: 55px 17px 50px;
+  }
+
+  .contenido-asesorias {
+    width: 100%;
+  }
+
+  .intro-asesorias {
+    margin-bottom: 23px;
+  }
+
+  .sobrelinea {
+    gap: 8px;
+    font-size: .66rem;
+    letter-spacing: .12em;
+  }
+
+  .sobrelinea i {
+    width: 17px;
+  }
+
+  .intro-asesorias h2 {
+    font-size: 2.4rem;
+  }
+
+  .intro-asesorias p {
+    max-width: 100%;
+    margin-top: 16px;
+    font-size: .84rem;
+    line-height: 1.7;
+  }
 
   .universo-asesorias {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 17px;
+    gap: 16px;
     height: auto;
-    padding: 20px 0;
-    transform: none;
+    padding: 18px 0;
     margin: 0;
+    transform: none;
   }
 
   .orbita,
@@ -876,8 +1145,20 @@ onBeforeUnmount(() => {
     left: auto;
     width: 145px;
     height: 145px;
-    margin: 5px 0 18px;
+    margin: 5px 0 15px;
     transform: none;
+    flex-shrink: 0;
+  }
+
+  .centro-monograma {
+    font-size: 48px;
+  }
+
+  .centro-descripcion {
+    max-width: 85%;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
   }
 
   .nodo {
@@ -886,9 +1167,9 @@ onBeforeUnmount(() => {
     right: auto;
     bottom: auto;
     left: auto;
-    width: min(100%, 340px);
-    min-height: 90px;
-    padding: 12px 15px;
+    width: min(100%, 380px);
+    min-height: 92px;
+    padding: 13px 15px;
     gap: 12px;
     animation: none !important;
     transition: none !important;
@@ -899,8 +1180,8 @@ onBeforeUnmount(() => {
   }
 
   .nodo-icono {
-    width: 46px;
-    height: 46px;
+    width: 45px;
+    height: 45px;
   }
 
   .nodo-icono svg {
@@ -908,8 +1189,14 @@ onBeforeUnmount(() => {
     height: 23px;
   }
 
+  .nodo-numero {
+    left: 53px;
+    font-size: 9px;
+  }
+
   .nodo-categoria {
     font-size: 8px;
+    letter-spacing: .5px;
   }
 
   .nodo h3 {
@@ -918,6 +1205,7 @@ onBeforeUnmount(() => {
 
   .nodo p {
     font-size: 10px;
+    line-height: 1.5;
   }
 
   .nodo:hover,
@@ -932,12 +1220,12 @@ onBeforeUnmount(() => {
 
   .pie-asesorias {
     gap: 10px;
-    margin-top: 25px;
+    margin-top: 20px;
   }
 
   .pie-asesorias p {
     font-size: 11px;
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
   .pie-linea {
@@ -946,22 +1234,51 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ELEMENTOS DECORATIVOS */
-.orbita,
-.centro-anillo {
-  animation: none !important;
+/* ========================================
+   CELULARES PEQUEÑOS — HASTA 380px
+======================================== */
+
+@media (max-width: 380px) {
+  .asesorias {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .intro-asesorias h2 {
+    font-size: 2.15rem;
+  }
+
+  .nodo {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .nodo-icono {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nodo h3 {
+    font-size: 14px;
+  }
+
+  .nodo p {
+    font-size: 9px;
+  }
+
+  .nodo-categoria {
+    font-size: 7px;
+  }
+
+  .pie-asesorias p {
+    font-size: 10px;
+  }
 }
 
-.decoracion-a {
-  display: none;
-}
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
 
-.decoracion {
-  animation: none !important;
-  transform: none;
-}
-
-/* ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   .asesorias *,
   .asesorias *::before,
@@ -971,13 +1288,15 @@ onBeforeUnmount(() => {
     scroll-behavior: auto !important;
   }
 }
-@media (max-width: 480px) {
-  .centro-descripcion {
-    font-size: 0.72rem;
-    line-height: 1.2;
-    max-width: 85%;
-    text-align: center;
-    overflow-wrap: break-word;
+/* TABLET VERTICAL — AJUSTE DE ESPACIO */
+@media (min-width: 1001px) and (max-width: 1100px)
+  and (orientation: portrait) {
+
+  .asesorias {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
   }
+
 }
 </style>

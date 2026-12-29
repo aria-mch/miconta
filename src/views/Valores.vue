@@ -635,33 +635,442 @@ onUnmounted(() => {
   font-weight: 700;
   letter-spacing: 2px;
 }
-
 /* ========================================
-   TABLET
+   PANTALLAS GRANDES — 1500px EN ADELANTE
 ======================================== */
 
-@media (max-width: 900px) {
+@media (min-width: 1800px) {
+  .seccion-valores {
+    padding: 100px 5%;
+  }
+
+  .contenedor-valores {
+    max-width: 1800px;
+  }
+
   .encabezado-valores {
-    gap: 30px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 90px;
+    margin-bottom: 65px;
+  }
+
+  .encabezado-valores h2 {
+    font-size: clamp(3.6rem, 4vw, 4.5rem);
+  }
+
+  .encabezado-valores > p {
+    max-width: 550px;
+    font-size: 1rem;
   }
 
   .bloque-valores {
-    padding: 38px 35px 20px;
+    padding: 50px 70px 28px;
+  }
+
+  .encabezado-bloque {
+    margin: -50px -70px 35px;
+    padding: 24px 32px;
   }
 
   .lista-valores {
-    column-gap: 35px;
+    column-gap: 85px;
+  }
+
+  .valor-item {
+    padding: 27px 0;
+  }
+
+  .valor-item h4,
+  .contenido-principio h4 {
+    font-size: 1.1rem;
+  }
+
+  .valor-item p,
+  .contenido-principio p {
+    max-width: 500px;
+    font-size: 0.92rem;
+    line-height: 1.8;
   }
 
   .bloque-principios {
-    grid-template-columns: 0.75fr 1.25fr;
-    gap: 35px;
-    margin-top: 40px;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 100px;
+    margin-top: 65px;
+    padding: 0 35px;
+  }
+
+  .intro-principios h3 {
+    max-width: 460px;
+    font-size: 3.5rem;
+  }
+
+  .intro-principios > p {
+    max-width: 430px;
+    font-size: 0.95rem;
+  }
+
+  .principio-item {
+    grid-template-columns: 50px 1fr 22px;
+    gap: 22px;
+    padding: 28px 0;
+  }
+
+  .cierre-valores {
+    margin-top: 85px;
+  }
+}
+
+/* ========================================
+   LAPTOP — 1101px A 1499px
+======================================== */
+
+@media (min-width: 1101px) and (max-width: 1499px) {
+  .contenedor-valores {
+    max-width: 1250px;
+  }
+
+  .encabezado-valores {
+    gap: 45px;
+  }
+
+  .bloque-principios {
+    gap: 45px;
+  }
+}
+
+/* ========================================
+   TABLET GRANDE — 901px A 1100px
+======================================== */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .seccion-valores {
+    padding: 75px 35px;
+  }
+
+  .encabezado-valores {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .encabezado-valores h2 {
+    font-size: 3rem;
+  }
+
+  .bloque-valores {
+    padding: 38px 30px 22px;
+  }
+
+  .encabezado-bloque {
+    margin: -38px -30px 28px;
+  }
+
+  .lista-valores {
+    column-gap: 28px;
+  }
+
+  .bloque-principios {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+    padding: 0;
+  }
+
+  .intro-principios h3 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ========================================
+   TABLET — 601px A 900px
+======================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .seccion-valores {
+    padding: 70px 30px;
+  }
+
+  .contenedor-valores {
+    max-width: 760px;
+  }
+
+  .encabezado-valores {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+
+  .encabezado-valores h2 {
+    font-size: 3.1rem;
+  }
+
+  .encabezado-valores > p {
+    max-width: 650px;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .bloque-valores {
+    padding: 35px 30px 22px;
+  }
+
+  .encabezado-bloque {
+    margin: -35px -30px 25px;
+  }
+
+  .lista-valores {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+  }
+
+  .valor-item {
+    grid-template-columns: 27px 1fr 16px;
+    gap: 9px;
+  }
+
+  .valor-item p {
+    font-size: 0.8rem;
+  }
+
+  .pie-bloque-valores {
+    flex-wrap: wrap;
+  }
+
+  .bloque-principios {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 45px;
     padding: 0 5px;
   }
 
   .intro-principios {
     position: static;
+  }
+
+  .intro-principios h3 {
+    max-width: 550px;
+    font-size: 2.8rem;
+  }
+
+  .intro-principios > p {
+    max-width: 650px;
+  }
+
+  .principio-item {
+    grid-template-columns: 40px 1fr 18px;
+  }
+
+  .contenido-principio p {
+    max-width: 600px;
+  }
+}
+
+/* ========================================
+   CELULAR — HASTA 600px
+======================================== */
+
+@media (max-width: 600px) {
+  .seccion-valores {
+    padding: 55px 17px;
+  }
+
+  .contenedor-valores {
+    max-width: 100%;
+  }
+
+  .encabezado-valores {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  .etiqueta-valores,
+  .etiqueta-principios {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+
+  .encabezado-valores h2 {
+    font-size: 2.5rem;
+  }
+
+  .encabezado-valores > p {
+    max-width: 100%;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .bloque-valores {
+    padding: 30px 20px 20px;
+  }
+
+  .decoracion-valores {
+    top: -20px;
+    right: -15px;
+  }
+
+  .decoracion-valores > span {
+    font-size: 140px;
+  }
+
+  .encabezado-bloque {
+    gap: 12px;
+    margin: -30px -20px 22px;
+    padding: 17px 20px;
+  }
+
+  .numero-seccion {
+    font-size: 32px;
+  }
+
+  .sobrelinea {
+    font-size: 0.65rem;
+  }
+
+  .encabezado-bloque h3 {
+    font-size: 1.45rem;
+  }
+
+  .lista-valores {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .valor-item {
+    grid-template-columns: 28px minmax(0, 1fr) 16px;
+    gap: 10px;
+    padding: 19px 0;
+  }
+
+  .valor-item h4 {
+    font-size: 0.95rem;
+  }
+
+  .valor-item p {
+    max-width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .pie-bloque-valores {
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.59rem;
+    line-height: 1.5;
+  }
+
+  .bloque-principios {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 38px;
+    padding: 0 3px;
+  }
+
+  .intro-principios {
+    position: static;
+  }
+
+  .intro-principios h3 {
+    max-width: 100%;
+    font-size: 2.25rem;
+  }
+
+  .intro-principios > p {
+    max-width: 100%;
+    margin-top: 13px;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .principio-item {
+    grid-template-columns: 32px minmax(0, 1fr) 16px;
+    gap: 10px;
+    padding: 19px 0;
+  }
+
+  .numero-principio {
+    font-size: 21px;
+  }
+
+  .contenido-principio h4 {
+    font-size: 0.92rem;
+  }
+
+  .contenido-principio p {
+    max-width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .cierre-valores {
+    gap: 10px;
+    margin-top: 42px;
+  }
+
+  .cierre-valores p {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .linea-cierre {
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .marca-cierre {
+    display: none;
+  }
+}
+
+/* ========================================
+   CELULARES PEQUEÑOS — HASTA 380px
+======================================== */
+
+@media (max-width: 380px) {
+  .seccion-valores {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .bloque-valores {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .encabezado-bloque {
+    margin-right: -15px;
+    margin-left: -15px;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .valor-item {
+    grid-template-columns: 24px minmax(0, 1fr) 14px;
+    gap: 7px;
+  }
+
+  .principio-item {
+    grid-template-columns: 28px minmax(0, 1fr) 14px;
+    gap: 8px;
+  }
+
+  .intro-principios h3 {
+    font-size: 2rem;
+  }
+
+  .cierre-valores p {
+    font-size: 1.05rem;
+  }
+}
+
+/* ========================================
+   MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .valor-item,
+  .principio-item,
+  .simbolo-item,
+  .flecha-principio {
+    transition: none;
   }
 }
 

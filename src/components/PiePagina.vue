@@ -433,5 +433,21 @@
     padding-left: 312px;
   }
 }
+/* ========================================
+   CENTRADO EN TABLETS
+======================================== */
+
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .pie-logo-contenedor,
+  .pie-contacto {
+    transform: none;
+  }
+
+  .pie-copyright {
+    padding-left: 0;
+  }
+
+}
 </style>
 ```

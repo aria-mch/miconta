@@ -469,39 +469,157 @@ onUnmounted(() => {
   margin-top: 22px;
 }
 
-@media (max-width: 768px) {
+/* ========================================
+   MONITOR AMPLIO — 1500px EN ADELANTE
+======================================== */
+
+@media (min-width: 1800px) {
   .seccion-servicios {
-    padding: 65px 4% 50px;
+    padding: 90px 5% 70px;
   }
 
   .encabezado-servicios {
-    margin-bottom: 25px;
+    max-width: 900px;
+    margin-bottom: 45px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 4.2rem;
+  }
+
+  .encabezado-servicios p {
+    max-width: 650px;
+    font-size: 1rem;
   }
 
   .carrusel-servicios {
-    height: 450px;
+    max-width: 1450px;
+    height: 560px;
   }
 
   .tarjeta-servicio {
-    left: 12%;
-    width: 76%;
-    height: 410px;
+    top: 25px;
+    left: 26%;
+    width: 48%;
+    height: 490px;
   }
 
   .contenido-servicio {
-    padding: 24px;
+    padding: 38px 45px 30px;
+  }
+
+  .informacion-servicio {
+    max-width: 680px;
+    margin: 0 auto;
   }
 
   .informacion-servicio h3 {
-    font-size: 1.9rem;
+    font-size: 3rem;
   }
 
   .descripcion-servicio {
-    font-size: 0.92rem;
+    font-size: 1.1rem;
+  }
+
+  .detalle-servicio {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .flecha-anterior {
+    left: 4%;
+  }
+
+  .flecha-siguiente {
+    right: 4%;
+  }
+
+  .nota-servicios {
+    font-size: 0.95rem;
+    margin-top: 25px;
+  }
+}
+
+/* ========================================
+   LAPTOP — 1101px A 1499px
+======================================== */
+
+@media (min-width: 1101px) and (max-width: 1499px) {
+  .seccion-servicios {
+    padding: 75px 4% 60px;
+  }
+
+  .carrusel-servicios {
+    max-width: 1200px;
+    height: 490px;
+  }
+
+  .tarjeta-servicio {
+    left: 26%;
+    width: 48%;
+    height: 430px;
+  }
+
+  .contenido-servicio {
+    padding: 30px 32px 25px;
+  }
+
+  .detalle-servicio {
+    font-size: 0.86rem;
+  }
+}
+
+/* ========================================
+   TABLET HORIZONTAL — 769px A 1100px
+======================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .seccion-servicios {
+    min-height: auto;
+    padding: 70px 30px 55px;
+  }
+
+  .encabezado-servicios {
+    max-width: 680px;
+    margin-bottom: 30px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 3.1rem;
+  }
+
+  .carrusel-servicios {
+    max-width: 900px;
+    height: 460px;
+  }
+
+  .tarjeta-servicio {
+    top: 20px;
+    left: 19%;
+    width: 62%;
+    height: 420px;
+  }
+
+  .contenido-servicio {
+    padding: 27px 30px 24px;
+  }
+
+  .informacion-servicio {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 2.1rem;
+  }
+
+  .descripcion-servicio {
+    font-size: 0.94rem;
   }
 
   .detalle-servicio {
     font-size: 0.84rem;
+    line-height: 1.55;
   }
 
   .flecha-anterior {
@@ -513,76 +631,228 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 480px) {
+/* ========================================
+   TABLET VERTICAL — 601px A 768px
+======================================== */
+
+@media (min-width: 601px) and (max-width: 768px) {
+  .seccion-servicios {
+    min-height: auto;
+    padding: 65px 25px 50px;
+  }
+
+  .encabezado-servicios {
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+
   .encabezado-servicios h2 {
-  font-size: 2.5rem;
+    font-size: 3rem;
+  }
+
+  .encabezado-servicios p {
+    font-size: 0.86rem;
+  }
+
+  .carrusel-servicios {
+    max-width: 680px;
+    height: 450px;
+  }
+
+  .tarjeta-servicio {
+    top: 20px;
+    left: 12%;
+    width: 76%;
+    height: 410px;
+  }
+
+  .contenido-servicio {
+    padding: 25px 28px 22px;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 2rem;
+  }
+
+  .descripcion-servicio {
+    font-size: 0.9rem;
+  }
+
+  .detalle-servicio {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .flecha-anterior {
+    left: 0;
+  }
+
+  .flecha-siguiente {
+    right: 0;
+  }
 }
 
-.encabezado-servicios p {
-  font-size: 0.88rem;
-  line-height: 1.75;
-}
+/* ========================================
+   CELULAR — HASTA 600px
+======================================== */
+
+@media (max-width: 600px) {
   .seccion-servicios {
-    padding-left: 16px;
-    padding-right: 16px;
+    min-height: auto;
+    padding: 55px 16px 45px;
+  }
+
+  .encabezado-servicios {
+    margin-bottom: 25px;
+  }
+
+  .etiqueta-servicios {
+    font-size: 0.67rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 2.5rem;
+  }
+
+  .encabezado-servicios p {
+    max-width: 100%;
+    margin-top: 16px;
+    font-size: 0.84rem;
+    line-height: 1.7;
   }
 
   .carrusel-servicios {
     width: 100%;
+    height: 440px;
     overflow: hidden;
   }
 
   .tarjeta-servicio {
+    top: 15px;
     left: 8%;
     width: 84%;
+    height: 410px;
+    border-radius: 15px;
   }
 
   .contenido-servicio {
-    padding: 20px;
+    padding: 21px 19px 20px;
   }
 
-  .informacion-servicio h3 {
-    font-size: 1.7rem;
+  .numero-servicio {
+    font-size: 0.78rem;
+  }
+
+  .informacion-servicio {
+    width: 100%;
   }
 
   .categoria-servicio {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 1.75rem;
+    margin-bottom: 12px;
   }
 
   .descripcion-servicio {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     line-height: 1.5;
+    margin-bottom: 10px;
   }
 
   .detalle-servicio {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     line-height: 1.5;
+    text-align: left;
   }
 
   .pie-servicio {
-    font-size: 0.62rem;
-  }
-
-  .nota-servicios {
-    font-size: 0.78rem;
-    padding: 0 8px;
+    font-size: 0.58rem;
+    letter-spacing: 1.2px;
   }
 
   .flecha-servicios {
     width: 32px;
     height: 32px;
-    font-size: 0.8rem;
-    background: rgba(255, 255, 255, 0.95);
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.96);
   }
 
   .flecha-anterior {
-    left: 2px;
+    left: 1px;
   }
 
   .flecha-siguiente {
-    right: 2px;
+    right: 1px;
+  }
+
+  .indicadores-servicios {
+    margin-top: 10px;
+  }
+
+  .nota-servicios {
+    padding: 0 8px;
+    margin-top: 18px;
+    font-size: 0.76rem;
+    line-height: 1.5;
   }
 }
+
+/* ========================================
+   CELULARES PEQUEÑOS — HASTA 380px
+======================================== */
+
+@media (max-width: 380px) {
+  .seccion-servicios {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 2.25rem;
+  }
+
+  .carrusel-servicios {
+    height: 450px;
+  }
+
+  .tarjeta-servicio {
+    left: 6%;
+    width: 88%;
+    height: 420px;
+  }
+
+  .contenido-servicio {
+    padding: 18px 15px;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 1.55rem;
+  }
+
+  .descripcion-servicio {
+    font-size: 0.82rem;
+  }
+
+  .detalle-servicio {
+    font-size: 0.74rem;
+  }
+
+  .pie-servicio {
+    font-size: 0.53rem;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* ========================================
+   MOVIMIENTO REDUCIDO
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .tarjeta-servicio,
@@ -591,4 +861,5 @@ onUnmounted(() => {
     transition: none;
   }
 }
+
 </style>

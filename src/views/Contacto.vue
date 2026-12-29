@@ -839,4 +839,18 @@ onUnmounted(() => {
 .boton-whatsapp:hover .whatsapp-texto {
   color: #FFFFFF;
 }
+/* ========================================
+   TABLET VERTICAL 1080 × 1920
+======================================== */
+
+@media (min-width: 1001px) and (max-width: 1100px)
+  and (orientation: portrait) {
+
+  .proceso-contacto {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
