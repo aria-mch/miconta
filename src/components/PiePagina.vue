@@ -419,5 +419,19 @@
     font-size: 9px;
   }
 }
+/* ========================================
+   CENTRADO EN PC CON MENÚ LATERAL
+======================================== */
+
+@media (min-width: 769px) {
+  .pie-logo-contenedor,
+  .pie-contacto {
+    transform: translateX(156px);
+  }
+
+  .pie-copyright {
+    padding-left: 312px;
+  }
+}
 </style>
 ```
