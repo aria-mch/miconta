@@ -1292,4 +1292,9 @@ onBeforeUnmount(() => {
     font-size: .82rem;
   }
 }
+/* JUSTIFICACIÓN DE DESCRIPCIONES */
+.informacion-sector p {
+  text-align: justify;
+  text-justify: inter-word;
+}
 </style>
