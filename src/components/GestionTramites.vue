@@ -1004,7 +1004,7 @@ onBeforeUnmount(() => {
   .tramite-card p {
     font-size: 0.8rem;
     line-height: 1.75;
-    text-align: left;
+    text-align: justify;
   }
 
   .tramites-cierre {
@@ -1069,5 +1069,225 @@ onBeforeUnmount(() => {
     transition: none;
   }
 }
+/* =========================================
+   CELULAR HORIZONTAL
+========================================= */
 
+@media (orientation: landscape)
+  and (min-width: 601px)
+  and (max-width: 1100px)
+  and (max-height: 650px) {
+
+  .seccion-tramites {
+    padding: 30px 4% 40px;
+  }
+
+  .tramites-contenido {
+    max-width: 950px;
+  }
+
+  .tramites-encabezado {
+    margin-bottom: 25px;
+  }
+
+  .tramites-etiqueta {
+    font-size: .65rem;
+    margin-bottom: 10px;
+  }
+
+  .tramites-encabezado h2 {
+    font-size: 2.2rem;
+    line-height: 1.08;
+  }
+
+  .tramites-encabezado p {
+    margin-top: 12px;
+    font-size: .76rem;
+    line-height: 1.45;
+  }
+
+  .tramites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .tramite-card {
+    min-height: 0;
+    padding: 17px 18px 27px;
+    border-radius: 13px;
+  }
+
+  .tramite-superior {
+    margin-bottom: 12px;
+  }
+
+  .tramite-numero {
+    font-size: 10px;
+  }
+
+  .tramite-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .tramite-icono svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .tramite-categoria {
+    font-size: 8px;
+    letter-spacing: .8px;
+    margin-bottom: 5px;
+  }
+
+  .tramite-card h3 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .tramite-card p {
+    font-size: .72rem;
+    line-height: 1.5;
+    text-align: justify;
+  }
+
+  .tramite-linea {
+    right: 18px;
+    left: 18px;
+  }
+
+  .tramites-cierre {
+    margin-top: 25px;
+    gap: 12px;
+  }
+
+  .tramites-cierre p {
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+
+  .cierre-decoracion {
+    width: 22px;
+  }
+}
+/* =========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+========================================= */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .seccion-tramites {
+    padding: 125px 5% 125px;
+  }
+
+  .tramites-contenido {
+    max-width: 1900px;
+  }
+
+  /* ENCABEZADO */
+
+  .tramites-encabezado {
+    max-width: 1100px;
+    margin-bottom: 80px;
+  }
+
+  .tramites-etiqueta {
+    gap: 16px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+  }
+
+  .tramites-etiqueta i {
+    width: 38px;
+  }
+
+  .tramites-encabezado h2 {
+    font-size: 5rem;
+    line-height: 1.08;
+  }
+
+  .tramites-encabezado p {
+    max-width: 750px;
+    margin-top: 30px;
+    font-size: 1.2rem;
+    line-height: 1.85;
+  }
+
+  /* CUADRÍCULA */
+
+  .tramites-grid {
+    gap: 32px;
+  }
+
+  /* TARJETAS */
+
+  .tramite-card {
+    min-height: 355px;
+    padding: 38px 36px 48px;
+    border-radius: 20px;
+  }
+
+  .tramite-superior {
+    margin-bottom: 32px;
+  }
+
+  .tramite-numero {
+    font-size: 16px;
+    letter-spacing: 2.5px;
+  }
+
+  .tramite-icono {
+    width: 68px;
+    height: 68px;
+    border-radius: 19px;
+  }
+
+  .tramite-icono svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .tramite-categoria {
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .tramite-card h3 {
+    margin-bottom: 17px;
+    font-size: 25px;
+    line-height: 1.4;
+  }
+
+  .tramite-card p {
+    font-size: 1.08rem;
+    line-height: 1.85;
+  }
+
+  .tramite-linea {
+    right: 36px;
+    left: 36px;
+  }
+
+  /* CIERRE */
+
+  .tramites-cierre {
+    gap: 30px;
+    margin-top: 70px;
+  }
+
+  .tramites-cierre p {
+    max-width: 950px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  .cierre-decoracion {
+    width: 55px;
+  }
+}
 </style>

@@ -338,3 +338,26 @@ select {
     line-height: 1.65;
   }
 }
+
+/* ========================================
+   MONITORES GRANDES: 2200px EN ADELANTE
+======================================== */
+
+@media (min-width: 2200px) {
+  :root {
+    font-size: 19px;
+  }
+
+  .sitio-web main section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .sitio-web h2 {
+    font-size: 46px;
+  }
+
+  .sitio-web p {
+    font-size: 1rem;
+  }
+}

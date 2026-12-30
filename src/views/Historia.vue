@@ -1240,5 +1240,287 @@ const etapas = [
   }
 
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* CONTENEDOR GENERAL */
+
+  .seccion-historia {
+    padding: 145px 6% 130px;
+  }
+
+  .historia-contenedor {
+    max-width: 2050px;
+  }
+
+  /* ENCABEZADO PRINCIPAL */
+
+  .historia-encabezado {
+    min-height: 430px;
+    padding: 75px 90px;
+    gap: 100px;
+    margin-bottom: 125px;
+    border-radius: 5px;
+  }
+
+  .historia-encabezado::before {
+    top: -170px;
+    right: -110px;
+    width: 570px;
+    height: 570px;
+  }
+
+  .historia-encabezado::after {
+    top: -95px;
+    right: -45px;
+    width: 430px;
+    height: 430px;
+  }
+
+  .encabezado-contenido {
+    max-width: 1100px;
+  }
+
+  .historia-etiqueta {
+    margin-bottom: 24px;
+    font-size: .95rem;
+  }
+
+  .historia-encabezado h2 {
+    max-width: 1000px;
+    margin-bottom: 25px;
+    font-size: 5rem;
+  }
+
+  .historia-encabezado p {
+    max-width: 900px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* ANIVERSARIO */
+
+  .encabezado-aniversario {
+    min-width: 230px;
+    gap: 15px;
+  }
+
+  .encabezado-aniversario > span {
+    font-size: 3.4rem;
+  }
+
+  .encabezado-aniversario strong {
+    font-size: 4.3rem;
+  }
+
+  .aniversario-trazos {
+    width: 135px;
+    gap: 7px;
+    margin: 5px 0;
+  }
+
+  .trazo {
+    height: 4px;
+  }
+
+  .trazo-1 { width: 30px; }
+  .trazo-2 { width: 50px; }
+  .trazo-3 { width: 75px; }
+  .trazo-4 { width: 100px; }
+  .trazo-5 { width: 125px; }
+
+  .encabezado-aniversario small {
+    font-size: .7rem;
+  }
+
+  /* ENCABEZADO DE TRAYECTORIA */
+
+  .galeria-encabezado {
+    gap: 90px;
+    margin-bottom: 110px;
+  }
+
+  .galeria-etiqueta {
+    font-size: .95rem;
+  }
+
+  .galeria-encabezado h3 {
+    margin-top: 14px;
+    font-size: 4rem;
+  }
+
+  .galeria-encabezado p {
+    max-width: 550px;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  /* LÍNEA DEL TIEMPO */
+
+  .historia-linea-tiempo {
+    gap: 150px;
+    padding-top: 25px;
+  }
+
+  .historia-linea-tiempo::before {
+    top: 55px;
+    bottom: 45px;
+    width: 3px;
+  }
+
+  /* ETAPAS */
+
+  .etapa {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      90px
+      minmax(0, 1.1fr);
+    gap: 85px;
+    min-height: 430px;
+  }
+
+  .etapa-derecha .etapa-informacion {
+    padding-left: 20px;
+  }
+
+  .etapa-izquierda .etapa-informacion {
+    padding-right: 20px;
+  }
+
+  /* NODOS */
+
+  .eje-punto {
+    width: 24px;
+    height: 24px;
+    border-width: 5px;
+    box-shadow: 0 0 0 9px rgba(191, 0, 0, .08);
+  }
+
+  .eje-punto::after {
+    inset: 4px;
+  }
+
+  /* FOTOGRAFÍAS */
+
+  .etapa-visual,
+  .etapa-1 .etapa-visual,
+  .etapa-2 .etapa-visual,
+  .etapa-3 .etapa-visual,
+  .etapa-4 .etapa-visual,
+  .etapa-5 .etapa-visual {
+    height: 410px;
+  }
+
+  .etapa-fotografia {
+    inset: 0 50px 28px 20px;
+  }
+
+  .fotografia-marco {
+    inset: 22px 20px 0 50px;
+    border-width: 2px;
+  }
+
+  .etapa-izquierda .etapa-fotografia {
+    inset: 0 20px 28px 50px;
+  }
+
+  .etapa-izquierda .fotografia-marco {
+    inset: 22px 50px 0 20px;
+  }
+
+  .fotografia-numero {
+    right: 5px;
+    bottom: -10px;
+    padding: 8px 15px;
+    font-size: 2rem;
+  }
+
+  .etapa-izquierda .fotografia-numero {
+    right: auto;
+    left: 5px;
+  }
+
+  /* INFORMACIÓN */
+
+  .etapa-informacion {
+    max-width: 700px;
+  }
+
+  .etapa-anio {
+    margin-bottom: 15px;
+    font-size: 5rem;
+  }
+
+  .etapa-etiqueta {
+    margin-bottom: 18px;
+    font-size: .75rem;
+    letter-spacing: .17em;
+  }
+
+  .etapa-informacion h4 {
+    margin-bottom: 18px;
+    font-size: 2.8rem;
+  }
+
+  .etapa-informacion p {
+    max-width: 650px;
+    font-size: 1.08rem;
+    line-height: 1.9;
+  }
+
+  /* CONTINUACIÓN */
+
+  .linea-continuacion {
+    gap: 16px;
+    margin-top: -85px;
+    padding: 25px 0 15px;
+  }
+
+  .continuacion-punto {
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+    box-shadow: 0 0 0 8px rgba(191, 0, 0, .08);
+  }
+
+  .continuacion-flecha {
+    font-size: 2.2rem;
+  }
+
+  .continuacion-texto {
+    padding: 12px 25px;
+    font-size: .9rem;
+  }
+
+  .continuacion-anio {
+    font-size: 7rem;
+  }
+
+  .continuacion-detalle {
+    font-size: .8rem;
+  }
+
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-historia {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
 ```

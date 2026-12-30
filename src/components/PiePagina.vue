@@ -449,5 +449,89 @@
   }
 
 }
+
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* PIE DE PÁGINA */
+
+  .pie-contenido {
+    padding: 30px 30px 20px;
+    gap: 20px;
+  }
+
+  /* LOGOTIPO */
+
+  .pie-logo {
+    width: 250px;
+    height: 250px;
+  }
+
+  /* CONTACTO */
+
+  .pie-contacto {
+    gap: 20px;
+  }
+
+  .pie-telefono {
+    gap: 18px;
+    padding: 16px 28px;
+  }
+
+  .telefono-icono {
+    width: 46px;
+    height: 46px;
+  }
+
+  .telefono-icono svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .telefono-informacion {
+    gap: 5px;
+  }
+
+  .telefono-etiqueta {
+    font-size: .75rem;
+  }
+
+  .telefono-numero {
+    font-size: 1.15rem;
+  }
+
+  .telefono-flecha {
+    font-size: 1.5rem;
+  }
+
+  /* REDES SOCIALES */
+
+  .pie-redes {
+    gap: 18px;
+  }
+
+  .red-social {
+    width: 48px;
+    height: 48px;
+  }
+
+  .red-social svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  /* DERECHOS RESERVADOS */
+
+  .pie-copyright {
+    padding-top: 18px;
+    font-size: .85rem;
+    line-height: 1.7;
+  }
+
+}
 </style>
 ```

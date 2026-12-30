@@ -185,9 +185,7 @@ onBeforeUnmount(() => {
         <div class="destello destello-dos"></div>
         <div class="destello destello-tres"></div>
 
-        <span class="decoracion decoracion-a">B</span>
-        <span class="decoracion decoracion-b">+</span>
-        <span class="decoracion decoracion-c">✳</span>
+        
 
         <svg
           class="conexiones"
@@ -1290,6 +1288,353 @@ onBeforeUnmount(() => {
 }
 /* TABLET VERTICAL — AJUSTE DE ESPACIO */
 @media (min-width: 1001px) and (max-width: 1100px)
+  and (orientation: portrait) {
+
+  .asesorias {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
+/* ========================================
+   CELULAR HORIZONTAL
+   ======================================== */
+
+@media (orientation: landscape)
+  and (min-width: 651px)
+  and (max-width: 1100px)
+  and (max-height: 650px) {
+
+  .asesorias {
+    padding: 25px 3% 35px;
+  }
+
+  .intro-asesorias {
+    margin-bottom: 15px;
+  }
+
+  .sobrelinea {
+    font-size: .62rem;
+    margin-bottom: 8px;
+  }
+
+  .intro-asesorias h2 {
+    font-size: 2.1rem;
+  }
+
+  .intro-asesorias p {
+    margin-top: 10px;
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  .universo-asesorias {
+    height: 440px;
+    margin-bottom: 0;
+  }
+
+  .orbita-externa {
+    width: 340px;
+    height: 340px;
+  }
+
+  .orbita-media {
+    width: 270px;
+    height: 270px;
+  }
+
+  .orbita-interna {
+    width: 200px;
+    height: 200px;
+  }
+
+  .centro-asesorias {
+    width: 125px;
+    height: 125px;
+  }
+
+  .centro-monograma {
+    font-size: 40px;
+  }
+
+  .centro-nombre {
+    font-size: 8px;
+    margin-top: 6px;
+  }
+
+  .centro-descripcion {
+    font-size: 9px;
+    margin-top: 5px;
+  }
+
+  .nodo {
+    width: 220px;
+    min-height: 85px;
+    padding: 10px 12px;
+    gap: 9px;
+  }
+
+  .nodo-icono {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nodo-icono svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nodo-numero {
+    font-size: 9px;
+    left: 47px;
+  }
+
+  .nodo-categoria {
+    font-size: 7px;
+    margin-bottom: 3px;
+  }
+
+  .nodo h3 {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .nodo p {
+    font-size: 9px;
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
+    left: 2%;
+  }
+
+  .nodo-grupales,
+  .nodo-institucionales {
+    right: 2%;
+  }
+
+  .pie-asesorias {
+    margin-top: 5px;
+  }
+
+  .pie-asesorias p {
+    font-size: 11px;
+  }
+}
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .asesorias {
+    padding: 85px 3% 100px;
+  }
+
+  .contenido-asesorias {
+    max-width: 2250px;
+  }
+
+  .intro-asesorias {
+    max-width: 1100px;
+    margin-bottom: 55px;
+  }
+
+  .sobrelinea {
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+  }
+
+  .sobrelinea i {
+    width: 42px;
+  }
+
+  .intro-asesorias h2 {
+    font-size: 5.6rem;
+  }
+
+  .intro-asesorias p {
+    max-width: 750px;
+    margin-top: 32px;
+    font-size: 1.3rem;
+    line-height: 1.85;
+  }
+
+  .universo-asesorias {
+    width: 100%;
+    max-width: 2200px;
+    height: 850px;
+  }
+
+  /* ÓRBITAS */
+
+  .orbita-externa {
+    width: 800px;
+    height: 800px;
+  }
+
+  .orbita-media {
+    width: 620px;
+    height: 620px;
+  }
+
+  .orbita-interna {
+    width: 440px;
+    height: 440px;
+  }
+
+  /* CENTRO */
+
+  .centro-asesorias {
+    width: 225px;
+    height: 225px;
+  }
+
+  .centro-anillo {
+    inset: -15px;
+  }
+
+  .centro-anillo-dos {
+    inset: -28px;
+  }
+
+  .centro-monograma {
+    font-size: 82px;
+  }
+
+  .centro-nombre {
+    margin-top: 14px;
+    font-size: 14px;
+    letter-spacing: 2.4px;
+  }
+
+  .centro-descripcion {
+    margin-top: 11px;
+    font-size: 16px;
+  }
+
+  .centro-punto {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* NODOS */
+
+  .nodo {
+    width: 460px;
+    min-height: 165px;
+    padding: 28px 32px;
+    gap: 24px;
+    border-radius: 90px;
+  }
+
+  .nodo-icono {
+    width: 78px;
+    height: 78px;
+  }
+
+  .nodo-icono svg {
+    width: 39px;
+    height: 39px;
+  }
+
+  .nodo-numero {
+    top: -11px;
+    left: 85px;
+    font-size: 15px;
+  }
+
+  .nodo-categoria {
+    margin-bottom: 10px;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+  }
+
+  .nodo h3 {
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  .nodo p {
+    margin-top: 9px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .nodo-indicador {
+    right: 22px;
+    width: 11px;
+    height: 11px;
+  }
+
+  /* POSICIONES */
+
+  .nodo-personalizada,
+  .nodo-actualizacion {
+    left: 5%;
+  }
+
+  .nodo-grupales,
+  .nodo-institucionales {
+    right: 5%;
+  }
+
+  .nodo-personalizada,
+  .nodo-grupales {
+    top: 4%;
+  }
+
+  .nodo-institucionales,
+  .nodo-actualizacion {
+    bottom: 1%;
+  }
+
+  /* DECORACIÓN */
+
+  .decoracion-a {
+    font-size: 110px;
+  }
+
+  .decoracion-b {
+    font-size: 60px;
+  }
+
+  .decoracion-c {
+    font-size: 48px;
+  }
+
+  .destello {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* PIE */
+
+  .pie-asesorias {
+    gap: 35px;
+    margin-top: 30px;
+  }
+
+  .pie-asesorias p {
+    font-size: 19px;
+  }
+
+  .pie-linea {
+    width: 60px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
   and (orientation: portrait) {
 
   .asesorias {

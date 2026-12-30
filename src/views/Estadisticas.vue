@@ -2071,5 +2071,347 @@ onUnmounted(() => {
     animation: none;
   }
 }
+/* =========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+========================================= */
 
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN GENERAL */
+
+  .seccion-estadisticas {
+    padding: 145px 6% 115px;
+  }
+
+  .contenido-estadisticas {
+    max-width: 2050px;
+  }
+
+  .decoracion-uno {
+    width: 680px;
+    height: 680px;
+    top: -300px;
+    right: -230px;
+  }
+
+  .decoracion-dos {
+    width: 470px;
+    height: 470px;
+    bottom: -270px;
+    left: -170px;
+  }
+
+  /* ENCABEZADO */
+
+  .encabezado-estadisticas {
+    max-width: 900px;
+    margin-bottom: 85px;
+  }
+
+  .etiqueta-estadisticas {
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+
+  .encabezado-estadisticas h2 {
+    font-size: 5rem;
+  }
+
+  .encabezado-estadisticas p {
+    max-width: 680px;
+    margin-top: 30px;
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* COMPOSICIÓN DE ESTADÍSTICAS */
+
+  .composicion-estadisticas {
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 38px;
+  }
+
+  .indicador-principal,
+  .indicador-secundario {
+    min-height: 410px;
+  }
+
+  .indicador-principal {
+    padding: 52px 60px;
+    border-top-right-radius: 105px;
+  }
+
+  .indicador-secundario {
+    padding: 48px;
+    border-top-left-radius: 105px;
+  }
+
+  .indicador-etiqueta {
+    font-size: 0.9rem;
+  }
+
+  .indicador-periodo {
+    padding: 9px 17px;
+    font-size: 0.95rem;
+  }
+
+  .indicador-cifra {
+    margin: 30px 0;
+    font-size: 6.3rem;
+  }
+
+  .indicador-pie {
+    font-size: 1rem;
+  }
+
+  .simbolo-grafico {
+    font-size: 2.5rem;
+  }
+
+  .linea-decorativa {
+    width: 330px;
+    height: 240px;
+    right: -55px;
+    bottom: -120px;
+  }
+
+  .indicador-secundario-cabecera {
+    font-size: 0.9rem;
+  }
+
+  .indicador-secundario-cifra {
+    font-size: 4.8rem;
+  }
+
+  .indicador-secundario p {
+    max-width: 340px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .trazo-secundario {
+    height: 5px;
+    margin-top: 15px;
+  }
+
+  /* CIFRA DESTACADA */
+
+  .indicador-record {
+    min-height: 155px;
+    gap: 35px;
+    margin-top: 12px;
+    padding: 38px 55px;
+  }
+
+  .record-cabecera {
+    font-size: 0.9rem;
+  }
+
+  .record-icono {
+    font-size: 2rem;
+  }
+
+  .record-titulo {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  .record-cifra {
+    font-size: 4.8rem;
+  }
+
+  .record-contenido p {
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+
+  /* CIERRE */
+
+  .cierre-estadisticas {
+    gap: 32px;
+    margin-top: 75px;
+  }
+
+  .cierre-estadisticas p {
+    font-size: 1.8rem;
+  }
+
+  .cierre-linea {
+    width: 75px;
+  }
+
+  /* EXPERIENCIAS DE CLIENTES */
+
+  .seccion-clientes {
+    padding: 125px 0 55px;
+  }
+
+  .contenido-clientes {
+    max-width: 1900px;
+  }
+
+  .encabezado-clientes {
+    max-width: 950px;
+    margin-bottom: 65px;
+    padding: 0 30px;
+  }
+
+  .etiqueta-clientes {
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+
+  .encabezado-clientes h2 {
+    font-size: 4.7rem;
+  }
+
+  .encabezado-clientes p {
+    max-width: 700px;
+    margin-top: 28px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* CARRUSEL */
+
+  .galeria-pista {
+    animation-duration: 48s;
+  }
+
+  .grupo-testimonios {
+    gap: 32px;
+    padding-right: 32px;
+  }
+
+  /* TARJETAS */
+
+  .tarjeta-cliente {
+    width: 430px;
+    border-radius: 17px;
+  }
+
+  .publicacion-cabecera {
+    padding: 19px 20px;
+  }
+
+  .publicacion-perfil {
+    gap: 13px;
+  }
+
+  .publicacion-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .publicacion-identidad strong {
+    font-size: 0.9rem;
+  }
+
+  .publicacion-identidad span {
+    font-size: 0.75rem;
+  }
+
+  .publicacion-menu {
+    font-size: 2rem;
+  }
+
+  .publicacion-imagen {
+    padding: 0 15px;
+  }
+
+  .imagen-fondo {
+    min-height: 290px;
+    padding: 25px 20px;
+  }
+
+  .imagen-etiqueta {
+    font-size: 0.75rem;
+  }
+
+  .imagen-centro {
+    gap: 10px;
+    padding: 18px 0;
+  }
+
+  .imagen-superior {
+    font-size: 0.72rem;
+  }
+
+  .imagen-monto > span {
+    font-size: 1.8rem;
+  }
+
+  .imagen-monto strong {
+    font-size: 3.1rem;
+  }
+
+  .imagen-moneda {
+    font-size: 0.8rem;
+  }
+
+  .imagen-linea {
+    width: 65px;
+    height: 3px;
+    margin: 8px 0;
+  }
+
+  .imagen-servicio {
+    font-size: 0.8rem;
+  }
+
+  .publicacion-acciones {
+    padding: 18px 21px 9px;
+  }
+
+  .acciones-izquierda {
+    gap: 21px;
+  }
+
+  .publicacion-acciones svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .publicacion-acciones .icono-guardar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .publicacion-me-gusta {
+    padding: 5px 21px 10px;
+    font-size: 0.8rem;
+  }
+
+  .publicacion-contenido {
+    gap: 12px;
+    padding: 3px 21px 22px;
+  }
+
+  .publicacion-opinion {
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .publicacion-fecha {
+    font-size: 0.65rem;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-estadisticas {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

@@ -1237,5 +1237,192 @@ onUnmounted(() => {
 .principio-item:hover .flecha-principio {
   transform: translate(3px, -3px);
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .seccion-valores {
+    padding: 120px 5% 135px;
+  }
+
+  .contenedor-valores {
+    max-width: 1950px;
+  }
+
+  /* ENCABEZADO */
+
+  .encabezado-valores {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 110px;
+    margin-bottom: 75px;
+  }
+
+  .etiqueta-valores,
+  .etiqueta-principios {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .encabezado-valores h2 {
+    font-size: 5rem;
+  }
+
+  .encabezado-valores > p {
+    max-width: 700px;
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* BLOQUE DE VALORES */
+
+  .bloque-valores {
+    padding: 60px 85px 35px;
+  }
+
+  .encabezado-bloque {
+    margin: -60px -85px 45px;
+    padding: 30px 40px;
+  }
+
+  .numero-seccion {
+    font-size: 55px;
+  }
+
+  .sobrelinea {
+    font-size: 0.9rem;
+  }
+
+  .encabezado-bloque h3 {
+    font-size: 2.3rem;
+  }
+
+  .decoracion-valores > span {
+    font-size: 290px;
+  }
+
+  /* LISTA DE VALORES */
+
+  .lista-valores {
+    column-gap: 110px;
+  }
+
+  .valor-item {
+    grid-template-columns: 42px minmax(0, 1fr) 24px;
+    gap: 18px;
+    padding: 32px 0;
+  }
+
+  .numero-item {
+    font-size: 21px;
+  }
+
+  .valor-item h4 {
+    font-size: 1.3rem;
+    margin-bottom: 13px;
+  }
+
+  .valor-item p {
+    max-width: 620px;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .simbolo-item {
+    font-size: 21px;
+  }
+
+  .pie-bloque-valores {
+    margin-top: 28px;
+    padding-top: 22px;
+    font-size: 0.8rem;
+  }
+
+  /* BLOQUE DE PRINCIPIOS */
+
+  .bloque-principios {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 125px;
+    margin-top: 85px;
+    padding: 0 50px;
+  }
+
+  .intro-principios {
+    top: 120px;
+  }
+
+  .intro-principios h3 {
+    max-width: 560px;
+    font-size: 4.2rem;
+  }
+
+  .intro-principios > p {
+    max-width: 500px;
+    margin-top: 28px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* LISTA DE PRINCIPIOS */
+
+  .principio-item {
+    grid-template-columns: 58px minmax(0, 1fr) 24px;
+    gap: 25px;
+    padding: 35px 0;
+  }
+
+  .numero-principio {
+    font-size: 31px;
+  }
+
+  .contenido-principio h4 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .contenido-principio p {
+    max-width: 650px;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .flecha-principio {
+    font-size: 21px;
+  }
+
+  /* CIERRE */
+
+  .cierre-valores {
+    gap: 35px;
+    margin-top: 105px;
+  }
+
+  .linea-cierre {
+    width: 75px;
+  }
+
+  .cierre-valores p {
+    font-size: 2.1rem;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-valores {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
 ```

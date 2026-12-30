@@ -1682,4 +1682,154 @@ onUnmounted(() => {
   }
 
 }
+/* ========================================
+   MONITORES ULTRA GRANDES
+   2200px EN ADELANTE
+======================================== */
+
+@media (min-width: 2200px) and (min-height: 1200px) {
+
+  /* CONTENIDO GENERAL */
+
+  .presentacion-contenido {
+    width: 100%;
+    max-width: 2200px;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 120px;
+    padding: 110px 7%;
+  }
+
+  /* TEXTO PRINCIPAL */
+
+  .presentacion-texto {
+    max-width: 950px;
+  }
+
+  .presentacion-texto h1 {
+    font-size: 100px;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 35px;
+  }
+
+  .concepto-animado {
+    font-size: 40px;
+    min-height: 55px;
+  }
+
+  .presentacion-texto p {
+    max-width: 850px;
+    font-size: 21px;
+    line-height: 1.9;
+    margin-top: 35px;
+  }
+
+  /* FIRMA */
+
+  .presentacion-firma {
+    margin-top: 50px;
+    gap: 20px;
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  .firma-linea {
+    width: 55px;
+  }
+
+  .firma-telefono {
+    font-size: 14px;
+  }
+
+  /* GRÁFICO CENTRAL */
+
+  .presentacion-grafico {
+    min-height: 760px;
+  }
+
+  .orbita-externa {
+    width: 620px;
+    height: 620px;
+  }
+
+  .orbita-media {
+    width: 500px;
+    height: 500px;
+  }
+
+  .orbita-interna {
+    width: 380px;
+    height: 380px;
+  }
+
+  .grafico-logo {
+    width: 350px;
+    height: 410px;
+  }
+
+  .grafico-rayo {
+    width: 85px;
+    height: 135px;
+    left: calc(50% + 130px);
+  }
+
+  /* IDENTIDAD INFERIOR */
+
+  .grafico-iniciales {
+    bottom: 30px;
+  }
+
+  .grafico-iniciales span:first-child {
+    font-size: 38px;
+    letter-spacing: 6px;
+  }
+
+  .grafico-iniciales span:last-child {
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+
+  /* ELEMENTOS DECORATIVOS */
+
+  .circulo-grande {
+    width: 1150px;
+    height: 1150px;
+    right: -340px;
+  }
+
+  .circulo-mediano {
+    width: 880px;
+    height: 880px;
+    right: -240px;
+  }
+
+  .circulo-pequeno {
+    width: 630px;
+    height: 630px;
+    right: -110px;
+  }
+
+  .fondo-brillo {
+    width: 1000px;
+    height: 1000px;
+    right: -320px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .presentacion {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

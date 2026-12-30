@@ -1435,5 +1435,160 @@ onUnmounted(() => {
     margin-bottom: 12px;
   }
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .seccion-perfil {
+    padding: 105px 5% 115px;
+  }
+
+  .perfil-contenido {
+    max-width: 1950px;
+  }
+
+  .perfil-encabezado {
+    max-width: 1150px;
+    margin-bottom: 40px;
+  }
+
+  .perfil-etiqueta {
+    font-size: .9rem;
+    gap: 20px;
+  }
+
+  .perfil-etiqueta span {
+    width: 65px;
+  }
+
+  .perfil-encabezado h2 {
+    font-size: 5rem;
+  }
+
+  .perfil-encabezado p {
+    max-width: 900px;
+    font-size: 1.1rem;
+  }
+
+  /* ESCENARIO */
+
+  .perfil-escenario {
+    max-width: 1850px;
+    height: 790px;
+  }
+
+  /* FOTOGRAFÍA */
+
+  .perfil-marco {
+    width: 590px;
+    height: 740px;
+    padding: 13px;
+    border-radius: 300px 300px 0 0;
+  }
+
+  .perfil-fotografia {
+    border-radius: 285px 285px 0 0;
+  }
+
+  /* FICHAS */
+
+  .perfil-tarjeta {
+    width: 285px;
+    min-height: 320px;
+    padding: 32px 25px 27px;
+    border-radius: 20px;
+  }
+
+  .tarjeta-numero {
+    font-size: .75rem;
+  }
+
+  .perfil-tarjeta svg {
+    width: 58px;
+    height: 58px;
+    margin: 22px 0 17px;
+  }
+
+  .perfil-tarjeta h3 {
+    font-size: 1.18rem;
+    line-height: 1.4;
+  }
+
+  .perfil-tarjeta p {
+    font-size: .98rem;
+    line-height: 1.7;
+  }
+
+  /* SEPARACIÓN HORIZONTAL */
+
+  .tarjeta-formacion,
+  .tarjeta-especializacion {
+    left: 70px;
+  }
+
+  .tarjeta-experiencia,
+  .tarjeta-enfoque {
+    right: 70px;
+  }
+
+  /* POSICIÓN VERTICAL */
+
+  .tarjeta-formacion,
+  .tarjeta-experiencia {
+    top: 55px;
+  }
+
+  .tarjeta-especializacion,
+  .tarjeta-enfoque {
+    top: 455px;
+  }
+
+  .perfil-sello {
+    bottom: -12px;
+    padding: 15px 36px 17px;
+  }
+
+  .sello-nombre {
+    font-size: 2.2rem;
+  }
+
+  .sello-profesion {
+    font-size: .8rem;
+  }
+
+  /* DESCRIPCIÓN */
+
+  .perfil-descripcion {
+    max-width: 1150px;
+    margin-top: 95px;
+    padding: 18px 50px;
+  }
+
+  .perfil-descripcion p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-perfil {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
+
 </style>
 ```

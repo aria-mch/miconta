@@ -590,5 +590,125 @@ const tiposColaboracion = [
   }
 
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN Y CONTENEDOR */
+
+  .seccion-colaboraciones {
+    padding: 125px 6% 110px;
+  }
+
+  .colaboraciones-contenedor {
+    max-width: 2050px;
+  }
+
+  /* ENCABEZADO */
+
+  .colaboraciones-encabezado {
+    max-width: 1250px;
+    margin-bottom: 85px;
+  }
+
+  .colaboraciones-etiqueta {
+    margin-bottom: 25px;
+    font-size: .95rem;
+  }
+
+  .colaboraciones-encabezado h2 {
+    font-size: 5rem;
+    line-height: 1.1;
+  }
+
+  .colaboraciones-encabezado h2 span {
+    margin-top: 8px;
+  }
+
+  /* TARJETAS */
+
+  .colaboraciones-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+    margin-bottom: 85px;
+  }
+
+  .colaboracion-item {
+    min-height: 290px;
+    padding: 48px 42px;
+  }
+
+  .colaboracion-numero {
+    margin-bottom: 32px;
+    font-size: 3rem;
+  }
+
+  .colaboracion-item h3 {
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+    line-height: 1.3;
+  }
+
+  .colaboracion-item p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* INVITACIÓN */
+
+  .colaboraciones-contacto {
+    gap: 65px;
+    padding: 65px 75px;
+  }
+
+  .contacto-texto {
+    max-width: 1000px;
+  }
+
+  .contacto-texto h3 {
+    margin-bottom: 15px;
+    font-size: 2.8rem;
+  }
+
+  .contacto-texto p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* BOTÓN WHATSAPP */
+
+  .colaboraciones-boton {
+    min-height: 68px;
+    padding: 0 38px;
+    gap: 16px;
+    font-size: 1rem;
+  }
+
+  .whatsapp-icono {
+    width: 27px;
+    height: 27px;
+  }
+
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-colaboraciones {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
 ```

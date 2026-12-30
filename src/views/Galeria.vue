@@ -1210,6 +1210,226 @@ onUnmounted(() => {
   }
 
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
 
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN GENERAL */
+
+  .galeria-seccion {
+    padding: 145px 6%;
+  }
+
+  .galeria-contenedor {
+    max-width: 2050px;
+  }
+
+  /* ENCABEZADO */
+
+  .galeria-encabezado {
+    max-width: 1100px;
+    margin-bottom: 100px;
+  }
+
+  .galeria-etiqueta {
+    margin-bottom: 25px;
+    font-size: .95rem;
+  }
+
+  .galeria-encabezado h2 {
+    font-size: 5rem;
+  }
+
+  .galeria-encabezado h2 span {
+    margin-top: 20px;
+    font-size: .95rem;
+  }
+
+  /* DISTRIBUCIÓN PRINCIPAL */
+
+  .galeria-contenido {
+    grid-template-columns:
+      minmax(0, 1.8fr)
+      minmax(420px, .85fr);
+    gap: 65px;
+  }
+
+  /* FOTOGRAFÍA PRINCIPAL */
+
+  .galeria-fotografia {
+    height: 720px;
+  }
+
+  .fotografia-marca {
+    right: 38px;
+    bottom: 38px;
+  }
+
+  .fotografia-logo {
+    width: 165px;
+    max-height: 85px;
+  }
+
+  .fotografia-contador {
+    left: 38px;
+    bottom: 38px;
+    gap: 12px;
+    padding: 13px 18px;
+    font-size: .9rem;
+  }
+
+  .fotografia-contador i {
+    width: 23px;
+  }
+
+  /* FLECHAS */
+
+  .galeria-flecha {
+    width: 62px;
+    height: 62px;
+    font-size: 1.1rem;
+  }
+
+  .galeria-anterior {
+    left: 30px;
+  }
+
+  .galeria-siguiente {
+    right: 30px;
+  }
+
+  /* INDICADORES */
+
+  .galeria-controles {
+    padding: 25px 4px;
+  }
+
+  .galeria-control-etiqueta {
+    font-size: .85rem;
+  }
+
+  .galeria-indicadores {
+    gap: 12px;
+  }
+
+  .galeria-indicadores button {
+    width: 10px;
+    height: 10px;
+  }
+
+  .galeria-indicadores button.activo {
+    width: 32px;
+  }
+
+  /* MINIATURAS */
+
+  .galeria-miniaturas {
+    gap: 15px;
+    margin-top: 22px;
+  }
+
+  .miniatura {
+    height: 120px;
+    border-width: 3px;
+  }
+
+  /* PANEL LATERAL */
+
+  .galeria-panel {
+    min-height: 720px;
+    padding: 48px 42px 40px;
+  }
+
+  .panel-superior {
+    padding-bottom: 30px;
+  }
+
+  .panel-etiqueta {
+    font-size: .85rem;
+  }
+
+  .panel-acento {
+    width: 42px;
+    height: 3px;
+  }
+
+  /* ACTIVIDADES */
+
+  .galeria-lista {
+    padding: 20px 0;
+  }
+
+  .galeria-actividad {
+    grid-template-columns: 48px minmax(0, 1fr) 26px;
+    gap: 18px;
+    min-height: 85px;
+  }
+
+  .actividad-numero {
+    width: 39px;
+    height: 39px;
+    font-size: .8rem;
+  }
+
+  .actividad-titulo {
+    font-size: .95rem;
+    letter-spacing: .1em;
+  }
+
+  .actividad-flecha {
+    font-size: 1.25rem;
+  }
+
+  /* PIE DEL PANEL */
+
+  .panel-decoracion {
+    gap: 18px;
+    padding-top: 28px;
+  }
+
+  .decoracion-linea {
+    width: 50px;
+  }
+
+  .decoracion-texto {
+    font-size: .78rem;
+  }
+
+  /* FRASE DE CIERRE */
+
+  .galeria-cierre {
+    gap: 40px;
+    margin-top: 105px;
+  }
+
+  .galeria-cierre p {
+    font-size: 2.2rem;
+  }
+
+  .cierre-linea {
+    width: 85px;
+  }
+
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .galeria-seccion {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
 ```

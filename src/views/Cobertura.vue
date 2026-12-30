@@ -993,5 +993,216 @@ onUnmounted(() => {
 .leaflet-popup-content {
   margin: 12px 15px;
 }
+/* =========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+========================================= */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN GENERAL */
+
+  .seccion-cobertura {
+    padding: 145px 6% 115px;
+  }
+
+  /* INTRODUCCIÓN */
+
+  .intro-cobertura {
+    max-width: 1150px;
+    margin-bottom: 85px;
+  }
+
+  .sobrelinea-cobertura {
+    margin-bottom: 25px;
+    font-size: .95rem;
+  }
+
+  .intro-cobertura h2 {
+    font-size: 5rem;
+  }
+
+  .intro-cobertura p {
+    max-width: 900px;
+    margin-top: 32px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* CONTENEDOR DEL MAPA */
+
+  .contenedor-mapa {
+    max-width: 2050px;
+    border-radius: 18px;
+  }
+
+  .cabecera-mapa {
+    padding: 40px 50px 30px;
+  }
+
+  .etiqueta-mapa {
+    font-size: .95rem;
+  }
+
+  .cabecera-mapa h3 {
+    margin-top: 12px;
+    font-size: 3rem;
+  }
+
+  .estado-mapa {
+    gap: 12px;
+    font-size: .95rem;
+  }
+
+  .estado-mapa span {
+    width: 9px;
+    height: 9px;
+  }
+
+  /* FILTROS */
+
+  .filtros-mapa {
+    gap: 14px;
+    padding: 0 50px 28px;
+  }
+
+  .filtros-mapa button {
+    gap: 11px;
+    padding: 15px 21px;
+    font-size: .9rem;
+  }
+
+  .punto-filtro {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* MAPA */
+
+  .area-mapa {
+    margin: 0 28px;
+    border-radius: 10px;
+  }
+
+  .mapa-interactivo {
+    height: 720px;
+  }
+
+  /* PIE DEL MAPA */
+
+  .pie-mapa {
+    grid-template-columns: .7fr 1.3fr;
+    gap: 55px;
+    padding: 45px 50px;
+  }
+
+  .instruccion-mapa {
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .icono-instruccion {
+    width: 45px;
+    height: 45px;
+    font-size: 1.4rem;
+  }
+
+  .instruccion-mapa p {
+    max-width: 330px;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  /* DIRECTORIO */
+
+  .encabezado-localidades {
+    padding-bottom: 22px;
+  }
+
+  .titulo-directorio {
+    gap: 8px;
+  }
+
+  .titulo-directorio > span {
+    font-size: .9rem;
+  }
+
+  .titulo-directorio strong {
+    font-size: 2.4rem;
+  }
+
+  .detalle-directorio {
+    gap: 15px;
+  }
+
+  .flecha-directorio {
+    width: 34px;
+    height: 34px;
+    font-size: 1.4rem;
+  }
+
+  .lista-localidades {
+    gap: 11px;
+  }
+
+  .localidad-item {
+    gap: 14px;
+    padding: 16px 15px;
+    border-radius: 6px;
+  }
+
+  .punto-localidad {
+    width: 11px;
+    height: 11px;
+  }
+
+  .nombre-localidad {
+    gap: 6px;
+  }
+
+  .nombre-localidad strong {
+    font-size: .98rem;
+  }
+
+  .nombre-localidad small {
+    font-size: .85rem;
+  }
+
+  .flecha-localidad {
+    font-size: 1.1rem;
+  }
+
+  /* CIERRE */
+
+  .cierre-cobertura {
+    gap: 30px;
+    margin-top: 75px;
+  }
+
+  .cierre-cobertura p {
+    font-size: 2rem;
+  }
+
+  .linea-cierre {
+    width: 70px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-cobertura {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
 ```

@@ -903,4 +903,158 @@ onUnmounted(() => {
   }
 
 }
+/* =========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+========================================= */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN GENERAL */
+
+  .proceso-contacto {
+    padding: 145px 6% 120px;
+  }
+
+  .contacto-contenido {
+    max-width: 1950px;
+  }
+
+  /* ENCABEZADO */
+
+  .contacto-encabezado {
+    max-width: 950px;
+    margin-bottom: 110px;
+  }
+
+  .contacto-etiqueta {
+    margin-bottom: 25px;
+    font-size: .95rem;
+  }
+
+  .contacto-encabezado h2 {
+    font-size: 5rem;
+  }
+
+  .contacto-encabezado p {
+    max-width: 750px;
+    margin-top: 28px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* RECORRIDO */
+
+  .recorrido-linea {
+    height: 180px;
+  }
+
+  .linea-base,
+  .linea-animada {
+    stroke-width: 2.3;
+  }
+
+  /* PASOS */
+
+  .pasos {
+    gap: 55px;
+  }
+
+  .paso {
+    padding: 0 22px;
+  }
+
+  .paso-numero {
+    margin-bottom: 28px;
+    font-size: .85rem;
+  }
+
+  /* ICONOS */
+
+  .paso-icono {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 35px;
+    border-radius: 28px;
+  }
+
+  .paso-icono svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* TÍTULOS Y DESCRIPCIONES */
+
+  .paso h3 {
+    min-height: 65px;
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .paso p {
+    min-height: 100px;
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  /* ENLACES */
+
+  .paso-enlace {
+    font-size: .95rem;
+  }
+
+  /* WHATSAPP */
+
+  .boton-whatsapp {
+    max-width: 310px;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 12px;
+  }
+
+  .boton-whatsapp .whatsapp-texto {
+    font-size: .88rem;
+    line-height: 1.6;
+  }
+
+  /* PIE DE CONTACTO */
+
+  .contacto-footer {
+    gap: 16px;
+    margin-top: 110px;
+    padding-top: 35px;
+    font-size: 1rem;
+  }
+
+  .enlace-instagram {
+    font-size: 1rem;
+  }
+
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   AJUSTE DE ALTURA DE CONTACTO
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .proceso-contacto {
+    height: fit-content !important;
+    min-height: 0 !important;
+    align-self: start !important;
+    padding-top: 110px !important;
+    padding-bottom: 55px !important;
+  }
+
+  .contacto-contenido {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+}
 </style>

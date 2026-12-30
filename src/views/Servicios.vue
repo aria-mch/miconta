@@ -861,5 +861,262 @@ onUnmounted(() => {
     transition: none;
   }
 }
+/* ========================================
+   CELULAR HORIZONTAL
+   PANTALLAS DE 601px A 950px
+======================================== */
 
+@media (orientation: landscape)
+  and (min-width: 601px)
+  and (max-width: 950px) {
+
+  .seccion-servicios {
+    min-height: auto;
+    padding: 30px 4% 35px;
+  }
+
+  .encabezado-servicios {
+    margin-bottom: 18px;
+  }
+
+  .etiqueta-servicios {
+    font-size: 0.65rem;
+    margin-bottom: 8px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 2rem;
+  }
+
+  .encabezado-servicios p {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .carrusel-servicios {
+    max-width: 680px;
+    height: 340px;
+  }
+
+  .tarjeta-servicio {
+    top: 10px;
+    left: 19%;
+    width: 62%;
+    height: 310px;
+    border-radius: 14px;
+  }
+
+  .contenido-servicio {
+    padding: 17px 22px 15px;
+  }
+
+  .numero-servicio {
+    font-size: 0.7rem;
+  }
+
+  .categoria-servicio {
+    font-size: 0.65rem;
+    margin-bottom: 5px;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .descripcion-servicio {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    margin-bottom: 7px;
+  }
+
+  .detalle-servicio {
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .pie-servicio {
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+  }
+
+  .flecha-servicios {
+    width: 34px;
+    height: 34px;
+    font-size: 0.75rem;
+  }
+
+  .indicadores-servicios {
+    margin-top: 5px;
+  }
+
+  .nota-servicios {
+    margin-top: 12px;
+    font-size: 0.68rem;
+  }
+}
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .seccion-servicios {
+    min-height: 100vh;
+    padding: 120px 5% 90px;
+  }
+
+  /* ENCABEZADO */
+
+  .encabezado-servicios {
+    max-width: 1100px;
+    margin-bottom: 60px;
+  }
+
+  .etiqueta-servicios {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .encabezado-servicios h2 {
+    font-size: 5rem;
+  }
+
+  .encabezado-servicios p {
+    max-width: 750px;
+    margin-top: 30px;
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* CARRUSEL */
+
+  .carrusel-servicios {
+    max-width: 1850px;
+    height: 720px;
+  }
+
+  .tarjeta-servicio {
+    top: 30px;
+    left: 26%;
+    width: 48%;
+    height: 650px;
+    border-radius: 25px;
+  }
+
+  /* CONTENIDO */
+
+  .contenido-servicio {
+    padding: 48px 60px 38px;
+  }
+
+  .numero-servicio {
+    font-size: 1.1rem;
+  }
+
+  .informacion-servicio {
+    max-width: 950px;
+  }
+
+  .categoria-servicio {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+  }
+
+  .informacion-servicio h3 {
+    font-size: 4rem;
+    margin-bottom: 22px;
+  }
+
+  .descripcion-servicio {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .detalle-servicio {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    letter-spacing: 0;
+  }
+
+  .pie-servicio {
+    font-size: 0.9rem;
+    letter-spacing: 2.5px;
+  }
+
+  /* FLECHAS */
+
+  .flecha-servicios {
+    width: 58px;
+    height: 58px;
+    font-size: 1.3rem;
+  }
+
+  .flecha-anterior {
+    left: 4%;
+  }
+
+  .flecha-siguiente {
+    right: 4%;
+  }
+
+  /* INDICADORES */
+
+  .indicadores-servicios {
+    gap: 13px;
+    margin-top: 18px;
+  }
+
+  .indicador {
+    width: 10px;
+    height: 10px;
+  }
+
+  .indicador.activo {
+    width: 36px;
+  }
+
+  .nota-servicios {
+    margin-top: 30px;
+    font-size: 1.05rem;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-tramites {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-servicios {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

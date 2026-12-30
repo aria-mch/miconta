@@ -513,4 +513,124 @@ onUnmounted(() => {
     transition: none;
   }
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .proceso-contacto {
+    padding: 120px 5% 135px;
+  }
+
+  .contacto-contenido {
+    max-width: 1950px;
+  }
+
+  /* ENCABEZADO */
+
+  .contacto-encabezado {
+    max-width: 950px;
+    margin-bottom: 110px;
+  }
+
+  .contacto-etiqueta {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .contacto-encabezado h2 {
+    font-size: 5rem;
+  }
+
+  .contacto-encabezado p {
+    max-width: 700px;
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* RECORRIDO */
+
+  .pasos {
+    gap: 55px;
+  }
+
+  .paso {
+    padding: 0 20px;
+  }
+
+  .paso-numero {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .paso-icono {
+    width: 95px;
+    height: 95px;
+    margin-bottom: 35px;
+    border-radius: 28px;
+  }
+
+  .paso-icono svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .paso h3 {
+    min-height: 65px;
+    font-size: 1.3rem;
+  }
+
+  .paso p {
+    min-height: 100px;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .paso-enlace {
+    font-size: 1rem;
+  }
+
+  .boton-whatsapp {
+    max-width: 310px;
+    padding: 18px 22px;
+    font-size: 0.95rem;
+  }
+
+  /* LÍNEA DEL RECORRIDO */
+
+  .recorrido-linea {
+    top: 30px;
+    height: 260px;
+  }
+
+  /* CIERRE */
+
+  .contacto-footer {
+    gap: 18px;
+    margin-top: 110px;
+    padding-top: 35px;
+    font-size: 1.05rem;
+  }
+
+}
+
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .proceso-contacto {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

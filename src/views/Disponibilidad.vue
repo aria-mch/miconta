@@ -830,4 +830,212 @@ const textoFechaSeleccionada = computed(() => {
   }
 
 }
+/* =========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+========================================= */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* SECCIÓN GENERAL */
+
+  .seccion-disponibilidad {
+    padding: 145px 6% 115px;
+  }
+
+  .disponibilidad-contenido {
+    max-width: 1950px;
+  }
+
+  /* ENCABEZADO */
+
+  .disponibilidad-encabezado {
+    max-width: 1150px;
+    margin-bottom: 65px;
+  }
+
+  .disponibilidad-etiqueta {
+    gap: 20px;
+    font-size: .95rem;
+  }
+
+  .disponibilidad-etiqueta span {
+    width: 70px;
+  }
+
+  .disponibilidad-encabezado h2 {
+    margin-top: 18px;
+    font-size: 5rem;
+  }
+
+  .disponibilidad-encabezado p {
+    max-width: 850px;
+    margin-top: 22px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  /* PANEL DE AGENDA */
+
+  .agenda-panel {
+    max-width: 1100px;
+    padding: 0 55px 40px;
+    border-radius: 17px;
+    box-shadow: 0 20px 45px rgba(90, 25, 25, .12);
+  }
+
+  .agenda-encabezado {
+    gap: 25px;
+    padding: 32px 0;
+  }
+
+  .agenda-identidad {
+    gap: 13px;
+    font-size: .85rem;
+  }
+
+  .agenda-marca {
+    width: 9px;
+    height: 9px;
+  }
+
+  .agenda-leyenda {
+    gap: 24px;
+  }
+
+  .leyenda-item {
+    gap: 9px;
+    font-size: .85rem;
+  }
+
+  .leyenda-punto {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* CALENDARIO */
+
+  .calendario {
+    max-width: 680px;
+    margin: 38px auto 30px;
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  .calendario :deep(.vc-title) {
+    padding: 10px 15px;
+    font-size: 1.25rem;
+  }
+
+  .calendario :deep(.vc-arrow) {
+    width: 42px;
+    height: 42px;
+  }
+
+  .calendario :deep(.vc-weekday) {
+    padding-bottom: 17px;
+    font-size: .85rem;
+  }
+
+  .calendario :deep(.vc-day-content) {
+    width: 43px;
+    height: 43px;
+    margin: 4px auto;
+    font-size: .95rem;
+  }
+
+  /* PIE DEL CALENDARIO */
+
+  .agenda-pie {
+    gap: 18px;
+    padding-top: 24px;
+  }
+
+  .mes-visible {
+    gap: 11px;
+    font-size: .95rem;
+  }
+
+  .mes-punto {
+    width: 8px;
+    height: 8px;
+  }
+
+  .instruccion {
+    font-size: .85rem;
+  }
+
+  /* FECHA SELECCIONADA */
+
+  .detalle-fecha {
+    gap: 20px;
+    margin-top: 28px;
+    padding: 23px;
+  }
+
+  .detalle-fecha-icono {
+    width: 48px;
+    height: 48px;
+  }
+
+  .detalle-fecha-icono svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .detalle-fecha-texto {
+    gap: 7px;
+  }
+
+  .detalle-fecha-texto span {
+    font-size: .78rem;
+  }
+
+  .detalle-fecha-texto strong {
+    font-size: 1rem;
+  }
+
+  .detalle-estado {
+    gap: 9px;
+    font-size: .85rem;
+  }
+
+  .detalle-estado-punto {
+    width: 9px;
+    height: 9px;
+  }
+
+  /* NOTA INFERIOR */
+
+  .nota-disponibilidad {
+    gap: 20px;
+    margin-top: 38px;
+  }
+
+  .nota-disponibilidad p {
+    font-size: .9rem;
+    line-height: 1.8;
+  }
+
+  .nota-decoracion {
+    width: 40px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-disponibilidad {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>

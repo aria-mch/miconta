@@ -898,4 +898,158 @@ button {
     display: none;
   }
 }
+
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  /* MENÚ LATERAL */
+  .indice-lateral {
+    width: 300px;
+    padding: 35px 28px 30px;
+  }
+
+  /* IDENTIDAD */
+  .marca {
+    gap: 10px;
+  }
+
+  .logo {
+    width: 165px;
+    height: 100px;
+  }
+
+  .marca-descripcion {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .marca-separador {
+    margin: 27px 0;
+  }
+
+  /* TÍTULO DE NAVEGACIÓN */
+  .navegacion-titulo {
+    margin-bottom: 22px;
+    font-size: 13px;
+    letter-spacing: 1.8px;
+  }
+
+  /* ENLACES */
+  .navegacion-desktop {
+    gap: 9px;
+  }
+
+  .enlace-navegacion {
+    min-height: 58px;
+    gap: 15px;
+    padding: 0 13px;
+    border-radius: 7px;
+  }
+
+  .numero-enlace {
+    min-width: 30px;
+    font-size: 14px;
+  }
+
+  .nombre-enlace {
+    font-size: 16px;
+  }
+
+  .indicador-activo {
+    width: 4px;
+    height: 28px;
+  }
+
+  /* PIE */
+  .lateral-inferior {
+    margin-top: 22px;
+  }
+
+  .progreso-fondo {
+    height: 4px;
+  }
+
+  .lateral-pie {
+    margin-top: 23px;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   AJUSTAR NAVEGACIÓN LATERAL
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .indice-lateral {
+    width: 260px;
+    padding: 30px 22px 25px;
+  }
+
+  .logo {
+    width: 155px;
+    height: 95px;
+  }
+
+  .marca-descripcion {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .marca-separador {
+    margin: 22px 0;
+  }
+
+  .navegacion-titulo {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .navegacion-desktop {
+    gap: 9px;
+  }
+
+  .enlace-navegacion {
+    min-height: 55px;
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .numero-enlace {
+    min-width: 27px;
+    font-size: 13px;
+  }
+
+  .nombre-enlace {
+    font-size: 15px;
+  }
+
+  .indicador-activo {
+    width: 4px;
+    height: 25px;
+  }
+
+  .lateral-inferior {
+    margin-top: 20px;
+  }
+
+  .progreso-fondo {
+    height: 4px;
+  }
+
+  .lateral-pie {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+}
 </style>

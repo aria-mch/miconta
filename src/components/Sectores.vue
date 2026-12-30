@@ -1474,4 +1474,196 @@ onBeforeUnmount(() => {
     padding-top: 16px;
   }
 }
+/* ========================================
+   MONITOR ULTRA GRANDE
+   2560 × 1440
+======================================== */
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+
+  .seccion-sectores {
+    padding: 100px 0 80px;
+  }
+
+  .encabezado-sectores {
+    max-width: 1250px;
+    margin-bottom: 65px;
+  }
+
+  .sobretitulo {
+    font-size: .95rem;
+    margin-bottom: 24px;
+  }
+
+  .encabezado-sectores h2 {
+    font-size: 5rem;
+  }
+
+  .encabezado-sectores p {
+    max-width: 900px;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  .linea-encabezado {
+    width: 65px;
+    margin-top: 30px;
+  }
+
+  .composicion-sectores {
+    min-height: 1150px;
+  }
+
+  /* NÚCLEO CENTRAL */
+
+  .nucleo-sectores {
+    left: -390px;
+    width: 780px;
+    height: 780px;
+  }
+
+  .nucleo-anillo-uno {
+    width: 710px;
+    height: 710px;
+  }
+
+  .nucleo-anillo-dos {
+    width: 625px;
+    height: 625px;
+  }
+
+  .nucleo-anillo-tres {
+    width: 530px;
+    height: 530px;
+  }
+
+  .nucleo-marcas span:nth-child(1) {
+    transform: translateY(-375px);
+  }
+
+  .nucleo-marcas span:nth-child(2) {
+    transform: translateX(375px);
+  }
+
+  .nucleo-marcas span:nth-child(3) {
+    transform: translateY(375px);
+  }
+
+  .nucleo-marcas span:nth-child(4) {
+    transform: translateX(-375px);
+  }
+
+  .nucleo-centro {
+    right: 42px;
+    width: 220px;
+  }
+
+  .nucleo-etiqueta {
+    font-size: .9rem;
+  }
+
+  .nucleo-emblema {
+    width: 90px;
+    height: 90px;
+    margin: 12px 0;
+  }
+
+  .grafico-logo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .nucleo-centro h3 {
+    font-size: 2.6rem;
+  }
+
+  .nucleo-centro p {
+    max-width: 190px;
+    font-size: .9rem;
+  }
+
+  /* LISTA DE SECTORES */
+
+  .lista-sectores {
+    width: 73%;
+    padding-right: 7%;
+    grid-template-rows: repeat(8, minmax(132px, auto));
+  }
+
+  .sector-radial {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 30px;
+    padding: 15px 0;
+  }
+
+  .icono-sector {
+    width: 86px;
+    height: 86px;
+  }
+
+  .icono-sector > div {
+    width: 46px;
+    height: 46px;
+  }
+
+  .numero-sector {
+    font-size: .72rem;
+  }
+
+  .informacion-sector {
+    max-width: 1100px;
+  }
+
+  .numero-etiqueta {
+    margin-bottom: 9px;
+    font-size: .82rem;
+    letter-spacing: 1.5px;
+  }
+
+  .informacion-sector h3 {
+    margin-bottom: 9px;
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+
+  .informacion-sector p {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  /* CIERRE */
+
+  .cierre-sectores {
+    gap: 20px;
+    margin-top: 45px;
+    padding-top: 25px;
+  }
+
+  .cierre-sectores p {
+    font-size: 1.05rem;
+  }
+
+  .punto-cierre {
+    width: 8px;
+    height: 8px;
+  }
+}
+/* ========================================
+   PANTALLA 1440 × 2560
+   ELIMINAR ESPACIO INFERIOR
+======================================== */
+
+@media (min-width: 1200px)
+  and (max-width: 1600px)
+  and (min-height: 2200px)
+  and (orientation: portrait) {
+
+  .seccion-sectores {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
 </style>
