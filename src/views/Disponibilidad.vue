@@ -805,8 +805,23 @@ const textoFechaSeleccionada = computed(() => {
    CORREGIR ALTURA DE DISPONIBILIDAD
 ======================================== */
 
-@media (min-width: 1001px) and (max-width: 1100px)
+@media (min-width: 1800px) and (max-width: 1800px)
   and (orientation: portrait) {
+
+  .seccion-disponibilidad {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 55px !important;
+  }
+
+}
+/* ========================================
+   ESCRITORIO 1920 × 1080
+   CORREGIR ALTURA DE DISPONIBILIDAD
+======================================== */
+
+@media (min-width: 1900px) and (max-width: 1950px)
+  and (orientation: landscape) {
 
   .seccion-disponibilidad {
     height: auto !important;

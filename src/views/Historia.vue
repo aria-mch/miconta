@@ -1106,5 +1106,139 @@ const etapas = [
     animation: none;
   }
 }
+/* ========================================
+   PANTALLAS GRANDES
+   TABLET GRANDE Y ESCRITORIO
+======================================== */
+
+@media (min-width: 1800px) {
+
+  /* CONTENEDOR */
+
+  .seccion-historia {
+    padding: clamp(90px, 6vw, 130px) 5%;
+  }
+
+  .historia-contenedor {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+  }
+
+  /* ENCABEZADO PRINCIPAL */
+
+  .historia-encabezado {
+    min-height: clamp(320px, 22vw, 390px);
+    padding: clamp(55px, 4.5vw, 85px);
+    gap: clamp(60px, 7vw, 120px);
+    margin-bottom: clamp(85px, 6vw, 115px);
+  }
+
+  .encabezado-contenido {
+    width: 100%;
+    max-width: 950px;
+  }
+
+  .historia-encabezado h2 {
+    max-width: 850px;
+    font-size: clamp(3.2rem, 4.2vw, 4.5rem);
+  }
+
+  .historia-encabezado p {
+    max-width: 800px;
+    font-size: clamp(.95rem, 1vw, 1.1rem);
+  }
+
+  .encabezado-aniversario {
+    min-width: 180px;
+  }
+
+  .encabezado-aniversario > span {
+    font-size: clamp(2.5rem, 3vw, 3.2rem);
+  }
+
+  .encabezado-aniversario strong {
+    font-size: clamp(3.5rem, 4vw, 4.3rem);
+  }
+
+  /* ENCABEZADO DE TRAYECTORIA */
+
+  .galeria-encabezado {
+    gap: 70px;
+    margin-bottom: clamp(75px, 6vw, 105px);
+  }
+
+  .galeria-encabezado h3 {
+    font-size: clamp(3rem, 3.5vw, 3.8rem);
+  }
+
+  .galeria-encabezado p {
+    max-width: 450px;
+    font-size: clamp(.95rem, 1vw, 1.1rem);
+  }
+
+  /* LÍNEA DEL TIEMPO */
+
+  .historia-linea-tiempo {
+    gap: clamp(110px, 8vw, 145px);
+  }
+
+  /* ETAPAS */
+
+  .etapa {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      80px
+      minmax(0, 1.1fr);
+    gap: clamp(45px, 5vw, 85px);
+    min-height: 370px;
+  }
+
+  /* FOTOGRAFÍAS */
+
+  .etapa-visual {
+    height: clamp(320px, 23vw, 410px);
+  }
+
+  .etapa-1 .etapa-visual,
+  .etapa-2 .etapa-visual,
+  .etapa-3 .etapa-visual,
+  .etapa-4 .etapa-visual,
+  .etapa-5 .etapa-visual {
+    height: clamp(320px, 23vw, 410px);
+  }
+
+  /* INFORMACIÓN */
+
+  .etapa-informacion {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .etapa-anio {
+    font-size: clamp(3.6rem, 4vw, 4.5rem);
+  }
+
+  .etapa-informacion h4 {
+    font-size: clamp(2.2rem, 2.5vw, 2.8rem);
+  }
+
+  .etapa-informacion p {
+    max-width: 560px;
+    font-size: clamp(.95rem, 1vw, 1.1rem);
+    line-height: 1.8;
+  }
+
+  .etapa-etiqueta {
+    font-size: clamp(.6rem, .7vw, .75rem);
+  }
+
+  /* CONTINUACIÓN */
+
+  .linea-continuacion {
+    margin-top: -75px;
+  }
+
+}
 </style>
 ```

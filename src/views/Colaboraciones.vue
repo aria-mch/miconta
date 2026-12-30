@@ -118,7 +118,7 @@ const tiposColaboracion = [
 
 .colaboraciones-contenedor {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1800px;
   margin: 0 auto;
 }
 
@@ -417,13 +417,176 @@ const tiposColaboracion = [
    TABLET VERTICAL 1080 × 1920
 ======================================== */
 
-@media (min-width: 1001px) and (max-width: 1100px)
+@media (min-width: 1800px) and (max-width: 1800px)
   and (orientation: portrait) {
 
   .seccion-colaboraciones {
     height: auto !important;
     min-height: 0 !important;
     padding-bottom: 55px !important;
+  }
+
+}
+/* ========================================
+   PANTALLAS GRANDES
+   TABLET GRANDE Y ESCRITORIO
+   1001px EN ADELANTE
+======================================== */
+
+@media (min-width: 1800px) {
+
+  /* ========================================
+     SECCIÓN Y CONTENEDOR
+  ======================================== */
+
+  .seccion-colaboraciones {
+    width: 100%;
+    padding: clamp(90px, 6vw, 135px) 5%;
+  }
+
+  .colaboraciones-contenedor {
+    width: 100%;
+    max-width: 1650px;
+    margin: 0 auto;
+  }
+
+  /* ========================================
+     ENCABEZADO
+  ======================================== */
+
+  .colaboraciones-encabezado {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto clamp(55px, 4.5vw, 85px);
+  }
+
+  .colaboraciones-etiqueta {
+    font-size: clamp(.76rem, .85vw, .9rem);
+    margin-bottom: 22px;
+  }
+
+  .colaboraciones-encabezado h2 {
+    font-size: clamp(3.3rem, 4.2vw, 4.7rem);
+    line-height: 1.1;
+  }
+
+  .colaboraciones-encabezado p {
+    max-width: 750px;
+    font-size: clamp(.95rem, 1vw, 1.08rem);
+    line-height: 1.8;
+  }
+
+  /* ========================================
+     TARJETAS
+  ======================================== */
+
+  .colaboraciones-lista {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(25px, 2.5vw, 45px);
+    margin-bottom: clamp(55px, 5vw, 85px);
+  }
+
+  .colaboracion-item {
+    min-width: 0;
+    padding: clamp(32px, 3vw, 50px);
+  }
+
+  .colaboracion-numero {
+    margin-bottom: clamp(22px, 2vw, 32px);
+    font-size: clamp(2.1rem, 2.5vw, 2.8rem);
+  }
+
+  .colaboracion-item h3 {
+    font-size: clamp(1.6rem, 1.8vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 17px;
+  }
+
+  .colaboracion-item p {
+    font-size: clamp(.9rem, .95vw, 1.05rem);
+    line-height: 1.8;
+  }
+
+  /* ========================================
+     INVITACIÓN
+  ======================================== */
+
+  .colaboraciones-contacto {
+    width: 100%;
+    gap: clamp(35px, 4vw, 65px);
+    padding: clamp(38px, 4vw, 65px);
+  }
+
+  .contacto-texto {
+    width: 100%;
+    max-width: 850px;
+  }
+
+  .contacto-texto h3 {
+    font-size: clamp(2rem, 2.3vw, 2.7rem);
+    margin-bottom: 12px;
+  }
+
+  .contacto-texto p {
+    font-size: clamp(.9rem, .95vw, 1.05rem);
+    line-height: 1.8;
+  }
+
+  /* ========================================
+     BOTÓN WHATSAPP
+  ======================================== */
+
+  .colaboraciones-boton {
+    min-height: clamp(54px, 4vw, 65px);
+    padding: 0 clamp(25px, 2.5vw, 40px);
+    gap: 13px;
+    font-size: clamp(.8rem, .9vw, .95rem);
+  }
+
+  .whatsapp-icono {
+    width: clamp(21px, 1.5vw, 25px);
+    height: clamp(21px, 1.5vw, 25px);
+  }
+
+}
+
+/* ========================================
+   ESCRITORIO AMPLIO
+   1600px EN ADELANTE
+======================================== */
+
+@media (min-width: 1600px) {
+
+  .colaboraciones-contenedor {
+    max-width: 1750px;
+  }
+
+  .colaboraciones-encabezado {
+    max-width: 1200px;
+    margin-bottom: 90px;
+  }
+
+  .colaboraciones-lista {
+    gap: 45px;
+    margin-bottom: 85px;
+  }
+
+  .colaboracion-item {
+    padding: 50px;
+  }
+
+  .colaboracion-item h3 {
+    font-size: 2rem;
+  }
+
+  .colaboracion-item p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .colaboraciones-contacto {
+    padding: 60px 65px;
   }
 
 }

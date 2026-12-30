@@ -346,13 +346,15 @@ onBeforeUnmount(() => {
 }
 
 .encabezado-sectores p {
-  max-width: 470px;
+    max-width: 620px;
   margin: 23px auto 0;
   color: var(--color-texto-secundario);
   font-family: var(--fuente-principal);
   font-size: .88rem;
   font-weight: 400;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .linea-encabezado {
@@ -722,6 +724,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   line-height: 1.35;
   transition: color .3s ease;
+  
 }
 
 .informacion-sector p {
@@ -731,6 +734,8 @@ onBeforeUnmount(() => {
   font-size: .88rem;
   font-weight: 400;
   line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* INTERACCIÓN */
@@ -1257,6 +1262,7 @@ onBeforeUnmount(() => {
   .encabezado-sectores p {
     font-size: .88rem;
     line-height: 1.75;
+    text-align: justify;
   }
 }
 
@@ -1278,6 +1284,7 @@ onBeforeUnmount(() => {
     margin-top: 23px;
     font-size: .88rem;
     line-height: 1.75;
+    text-align: justify;
   }
 
   .informacion-sector h3 {
@@ -1365,6 +1372,7 @@ onBeforeUnmount(() => {
     max-width: 750px;
     font-size: .95rem;
     margin-top: 18px;
+    text-align: justify;
   }
 
   .linea-encabezado {

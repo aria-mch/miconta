@@ -782,8 +782,9 @@ onUnmounted(() => {
   margin: 0;
   color: var(--color-texto-secundario);
   font-family: var(--fuente-marca);
-  font-size: 1.5rem;
   text-align: center;
+  line-height: 1.4;
+  font-size: clamp(1.5rem, 2vw, 2rem);
 }
 
 .galeria-cierre strong {
@@ -933,6 +934,279 @@ onUnmounted(() => {
   .actividad-titulo,
   .actividad-flecha {
     transition: none;
+  }
+
+}
+/* ========================================
+   PANTALLAS GRANDES
+   TABLET GRANDE Y ESCRITORIO
+   1001px EN ADELANTE
+======================================== */
+
+@media (min-width: 1800px) {
+
+  /* ========================================
+     SECCIÓN Y CONTENEDOR
+  ======================================== */
+
+  .galeria-seccion {
+    padding: clamp(100px, 6vw, 145px) 5%;
+  }
+
+  .galeria-contenedor {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+  }
+
+  /* ========================================
+     ENCABEZADO
+  ======================================== */
+
+  .galeria-encabezado {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto clamp(65px, 5vw, 95px);
+  }
+
+  .galeria-etiqueta {
+    font-size: clamp(.76rem, .85vw, .9rem);
+  }
+
+  .galeria-encabezado h2 {
+    font-size: clamp(3.4rem, 4.5vw, 5rem);
+  }
+
+  .galeria-encabezado h2 span {
+    margin-top: 16px;
+    font-size: clamp(.8rem, .9vw, .95rem);
+  }
+
+  /* ========================================
+     DISTRIBUCIÓN PRINCIPAL
+  ======================================== */
+
+  .galeria-contenido {
+    width: 100%;
+    grid-template-columns:
+      minmax(0, 1.8fr)
+      minmax(340px, .85fr);
+    gap: clamp(35px, 3.5vw, 65px);
+    align-items: stretch;
+  }
+
+  .galeria-visor {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* ========================================
+     FOTOGRAFÍA PRINCIPAL
+  ======================================== */
+
+  .galeria-fotografia {
+    width: 100%;
+    height: clamp(500px, 34vw, 650px);
+  }
+
+  .fotografia-principal {
+    width: 100%;
+    height: 100%;
+  }
+
+  .fotografia-marca {
+    right: clamp(22px, 2vw, 35px);
+    bottom: clamp(22px, 2vw, 35px);
+  }
+
+  .fotografia-logo {
+    width: clamp(115px, 9vw, 155px);
+    max-height: 75px;
+  }
+
+  .fotografia-contador {
+    left: clamp(22px, 2vw, 35px);
+    bottom: clamp(22px, 2vw, 35px);
+    font-size: clamp(.7rem, .8vw, .82rem);
+    padding: 10px 15px;
+  }
+
+  /* ========================================
+     FLECHAS
+  ======================================== */
+
+  .galeria-flecha {
+    width: clamp(45px, 3.2vw, 58px);
+    height: clamp(45px, 3.2vw, 58px);
+    font-size: clamp(.85rem, .9vw, 1rem);
+  }
+
+  .galeria-anterior {
+    left: clamp(20px, 2vw, 32px);
+  }
+
+  .galeria-siguiente {
+    right: clamp(20px, 2vw, 32px);
+  }
+
+  /* ========================================
+     INDICADORES
+  ======================================== */
+
+  .galeria-controles {
+    padding: 21px 4px;
+  }
+
+  .galeria-control-etiqueta {
+    font-size: clamp(.65rem, .75vw, .78rem);
+  }
+
+  .galeria-indicadores {
+    gap: 10px;
+  }
+
+  .galeria-indicadores button {
+    width: 8px;
+    height: 8px;
+  }
+
+  .galeria-indicadores button.activo {
+    width: 27px;
+  }
+
+  /* ========================================
+     MINIATURAS
+  ======================================== */
+
+  .galeria-miniaturas {
+    gap: clamp(10px, 1vw, 16px);
+    margin-top: 19px;
+  }
+
+  .miniatura {
+    height: clamp(75px, 6vw, 105px);
+  }
+
+  /* ========================================
+     PANEL LATERAL
+  ======================================== */
+
+  .galeria-panel {
+    min-width: 0;
+    min-height: clamp(500px, 34vw, 650px);
+    padding: clamp(30px, 3vw, 48px);
+  }
+
+  .panel-superior {
+    padding-bottom: 25px;
+  }
+
+  .panel-etiqueta {
+    font-size: clamp(.7rem, .8vw, .85rem);
+  }
+
+  .panel-acento {
+    width: clamp(30px, 2.5vw, 42px);
+  }
+
+  /* ========================================
+     ACTIVIDADES
+  ======================================== */
+
+  .galeria-lista {
+    padding: 15px 0;
+  }
+
+  .galeria-actividad {
+    grid-template-columns: 42px minmax(0, 1fr) 24px;
+    gap: clamp(12px, 1.2vw, 20px);
+    min-height: clamp(62px, 5vw, 78px);
+  }
+
+  .actividad-numero {
+    width: 34px;
+    height: 34px;
+    font-size: .7rem;
+  }
+
+  .actividad-titulo {
+    font-size: clamp(.76rem, .85vw, .92rem);
+    letter-spacing: .09em;
+  }
+
+  .actividad-flecha {
+    font-size: 1.1rem;
+  }
+
+  /* ========================================
+     PIE DEL PANEL
+  ======================================== */
+
+  .panel-decoracion {
+    gap: 15px;
+    padding-top: 24px;
+  }
+
+  .decoracion-linea {
+    width: clamp(35px, 3vw, 48px);
+  }
+
+  .decoracion-texto {
+    font-size: clamp(.62rem, .7vw, .75rem);
+  }
+
+  /* ========================================
+     FRASE DE CIERRE
+  ======================================== */
+
+  .galeria-cierre {
+    gap: clamp(25px, 3vw, 45px);
+    margin-top: clamp(75px, 6vw, 105px);
+  }
+
+  .galeria-cierre p {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  .cierre-linea {
+    width: clamp(55px, 5vw, 85px);
+  }
+
+}
+
+/* ========================================
+   ESCRITORIO AMPLIO
+   1600px EN ADELANTE
+======================================== */
+
+@media (min-width: 1600px) {
+
+  .galeria-contenedor {
+    max-width: 1750px;
+  }
+
+  .galeria-contenido {
+    grid-template-columns:
+      minmax(0, 1.9fr)
+      minmax(390px, .85fr);
+    gap: 65px;
+  }
+
+  .galeria-fotografia {
+    height: 650px;
+  }
+
+  .galeria-panel {
+    min-height: 650px;
+    padding: 48px;
+  }
+
+  .galeria-actividad {
+    min-height: 78px;
+  }
+
+  .miniatura {
+    height: 105px;
   }
 
 }

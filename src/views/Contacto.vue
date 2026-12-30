@@ -853,4 +853,54 @@ onUnmounted(() => {
   }
 
 }
+/* ========================================
+   PANTALLAS GRANDES
+   TABLET GRANDE Y ESCRITORIO
+   1001px EN ADELANTE
+======================================== */
+
+@media (min-width: 1800px) {
+
+  .proceso-contacto {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: clamp(90px, 6vw, 130px) 5% !important;
+  }
+
+  .contacto-contenido {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+  }
+
+  .contacto-encabezado {
+    margin-bottom: clamp(65px, 5vw, 90px);
+  }
+
+  .pasos {
+    gap: clamp(25px, 3vw, 55px);
+  }
+
+  .paso {
+    padding: 0 15px;
+  }
+
+  .paso-icono {
+    width: clamp(78px, 5vw, 95px);
+    height: clamp(78px, 5vw, 95px);
+  }
+
+  .paso h3 {
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+  }
+
+  .paso p {
+    font-size: clamp(.82rem, .9vw, .95rem);
+  }
+
+  .contacto-footer {
+    margin-top: clamp(65px, 5vw, 90px);
+  }
+
+}
 </style>

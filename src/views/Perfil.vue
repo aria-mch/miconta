@@ -1066,5 +1066,205 @@ onUnmounted(() => {
   }
 
 }
+/* ========================================
+   ESCRITORIO COMPACTO
+   PANTALLAS COMO 1138 × 712
+======================================== */
+
+@media (min-width: 1101px) and (max-width: 1499px)
+  and (max-height: 800px) {
+
+  .perfil-contenido {
+    max-width: 1100px;
+  }
+
+  .perfil-escenario {
+    max-width: 1000px;
+    height: 600px;
+  }
+
+  /* FOTOGRAFÍA */
+
+  .perfil-marco {
+    width: 340px;
+    height: 560px;
+    padding: 9px;
+    border-radius: 175px 175px 0 0;
+  }
+
+  .perfil-fotografia {
+    border-radius: 165px 165px 0 0;
+  }
+
+  /* TARJETAS */
+
+  .perfil-tarjeta {
+    width: 195px;
+    min-height: 245px;
+    padding: 19px 14px 18px;
+  }
+
+  .tarjeta-numero {
+    font-size: .58rem;
+  }
+
+  .perfil-tarjeta svg {
+    width: 40px;
+    height: 40px;
+    margin: 12px 0 9px;
+  }
+
+  .perfil-tarjeta h3 {
+    font-size: .88rem;
+    margin-bottom: 9px;
+  }
+
+  .perfil-tarjeta p {
+    font-size: .74rem;
+    line-height: 1.6;
+  }
+
+  /* POSICIONES */
+
+  .tarjeta-formacion,
+  .tarjeta-experiencia {
+    top: 55px;
+  }
+
+  .tarjeta-especializacion,
+  .tarjeta-enfoque {
+    top: 335px;
+  }
+
+  .tarjeta-formacion,
+  .tarjeta-especializacion {
+    left: 15px;
+  }
+
+  .tarjeta-experiencia,
+  .tarjeta-enfoque {
+    right: 15px;
+  }
+
+  /* IDENTIFICACIÓN */
+
+  .perfil-sello {
+    bottom: -10px;
+    padding: 9px 22px 11px;
+  }
+
+  .sello-nombre {
+    font-size: 1.55rem;
+  }
+
+  .sello-profesion {
+    font-size: .58rem;
+  }
+
+  /* DESCRIPCIÓN */
+
+  .perfil-descripcion {
+    max-width: 800px;
+    margin-top: 75px;
+  }
+}/* ========================================
+   PANTALLAS COMPACTAS EN HORIZONTAL
+======================================== */
+
+@media (orientation: landscape)
+  and (max-height: 600px)
+  and (max-width: 1100px) {
+
+  .seccion-perfil {
+    padding: 35px 4% 45px;
+  }
+
+  .perfil-encabezado {
+    margin-bottom: 15px;
+  }
+
+  .perfil-etiqueta {
+    font-size: clamp(10px, 1.1vw, 12px);
+  }
+
+  .perfil-encabezado h2 {
+    font-size: clamp(25px, 3.2vw, 30px);
+    line-height: 1.15;
+  }
+
+  .perfil-encabezado p {
+    font-size: clamp(12px, 1.5vw, 14px);
+    line-height: 1.5;
+  }
+
+  .perfil-escenario {
+    height: 500px;
+  }
+
+  .perfil-marco {
+    width: 230px;
+    height: 360px;
+  }
+
+  .perfil-tarjeta {
+    width: 155px;
+    min-height: 190px;
+    padding: 12px 9px;
+  }
+
+  .tarjeta-numero {
+    font-size: 9px;
+  }
+
+  .perfil-tarjeta svg {
+    width: 30px;
+    height: 30px;
+    margin: 8px 0;
+  }
+
+  .perfil-tarjeta h3 {
+    font-size: clamp(11px, 1.3vw, 13px);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .perfil-tarjeta p {
+    font-size: clamp(10px, 1.15vw, 12px);
+    line-height: 1.45;
+  }
+
+  .tarjeta-formacion,
+  .tarjeta-experiencia {
+    top: 35px;
+  }
+
+  .tarjeta-especializacion,
+  .tarjeta-enfoque {
+    top: 260px;
+  }
+
+  .perfil-sello {
+    bottom: -10px;
+    padding: 7px 15px;
+  }
+
+  .sello-nombre {
+    font-size: 20px;
+  }
+
+  .sello-profesion {
+    font-size: 9px;
+  }
+
+  .perfil-descripcion {
+    margin-top: 35px;
+    padding: 8px 18px;
+  }
+
+  .perfil-descripcion p {
+    font-size: clamp(11px, 1.25vw, 13px);
+    line-height: 1.55;
+  }
+}
 </style>
 ```
