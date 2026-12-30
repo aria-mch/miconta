@@ -1,6 +1,6 @@
 
 export const contacto = {
-  whatsapp: '5210000000000',
+  whatsapp: '524941062512',
   instagram: 'https://www.instagram.com/mi_conta_brenda/',
 
   enlaces: {
